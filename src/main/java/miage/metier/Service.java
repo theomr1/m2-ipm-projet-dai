@@ -115,7 +115,8 @@ public class Service implements java.io.Serializable
 	@Override
 	public boolean equals (Object obj)
 		{
-		return (obj instanceof Service s) && s.codeS == this.codeS;
+		if (!(obj instanceof Service)) return false;
+		return ((Service) obj).codeS == this.codeS;
 		}
 
 } /*----- Fin de la classe Service -----*/

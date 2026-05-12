@@ -62,9 +62,9 @@ public class ValiderId implements java.io.Serializable
 	@Override
 	public boolean equals (Object obj)
 		{
-		return (obj instanceof ValiderId id) &&
-				id.codeDde == this.codeDde &&
-				id.codeServ == this.codeServ;
+		if (!(obj instanceof ValiderId)) return false;
+		ValiderId id = (ValiderId) obj;
+		return id.codeDde == this.codeDde && id.codeServ == this.codeServ;
 		}
 
 } /*----- Fin de la classe ValideId -----*/

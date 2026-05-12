@@ -90,7 +90,8 @@ public class Valider implements java.io.Serializable
 	@Override
 	public boolean equals (Object obj)
 		{
-		return (obj instanceof Valider v) && v.id.equals(this.id);
+		if (!(obj instanceof Valider)) return false;
+		return ((Valider) obj).id.equals(this.id);
 		}
 
 } /*----- Fin de la classe Valide -----*/
