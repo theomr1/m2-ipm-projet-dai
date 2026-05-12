@@ -4,54 +4,42 @@ import org.hibernate.HibernateException;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.cfg.Environment;
 import org.hibernate.service.ServiceRegistry;
 
+public class HibernateUtil {
 
-/**
- * Chargement de la configuration et création de la SessionFactory.
- * (hibernate.cfg.xml)
- */
-public class HibernateUtil
-{
-	private static final SessionFactory SESSION_FACTORY;
+    private static final SessionFactory SESSION_FACTORY;
 
-	static
-		{
-		try	{
+    static {
+        try {
             Configuration configuration = new Configuration();
-            configuration.configure("hibernate.cfg.xml");
-            System.out.println("Hibernate Configuration loaded");
 
-			/**
-			 * Ajout des classes.
-			 * Pour miage.metier.Employe le fichier ressource hbm.xml
-			 * attaché est miage/metier/Employe.hbm.xml.
-			 */
-//			configuration.addClass(miage.metier.Employe.class);
+            // Programmatic config — avoids JAXB parsing XML in embedded Tomcat
+            configuration.setProperty(Environment.DIALECT, "org.hibernate.dialect.MySQL8Dialect");
+            configuration.setProperty(Environment.DRIVER, "com.mysql.cj.jdbc.Driver");
+            configuration.setProperty(Environment.URL,
+                    "jdbc:mysql://localhost:3307/app?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true");
+            configuration.setProperty(Environment.USER, "app");
+            configuration.setProperty(Environment.PASS, "mysqlpwd");
+            configuration.setProperty(Environment.SHOW_SQL, "true");
+            configuration.setProperty(Environment.CURRENT_SESSION_CONTEXT_CLASS, "thread");
+            configuration.setProperty(Environment.HBM2DDL_AUTO, "create");
+            configuration.setProperty("hibernate.query.factory_class",
+                    "org.hibernate.hql.internal.classic.ClassicQueryTranslatorFactory");
 
-			/**
-			 * Entité.
-			 */
-			configuration.addAnnotatedClass(miage.metier.Employe.class);
-			configuration.addAnnotatedClass(miage.metier.Service.class);
-			configuration.addAnnotatedClass(miage.metier.Demande.class);
-			configuration.addAnnotatedClass(miage.metier.Valider.class);
-			configuration.addAnnotatedClass(miage.metier.Administratif.class);
-			configuration.addAnnotatedClass(miage.metier.Technicien.class);
+            configuration.addAnnotatedClass(miage.metier.TestTable.class);
 
-            ServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-            System.out.println("Hibernate serviceRegistry created");
+            ServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder()
+                    .applySettings(configuration.getProperties()).build();
 
             SESSION_FACTORY = configuration.buildSessionFactory(serviceRegistry);
-			}
-		catch (HibernateException ex)
-			{
-			/*----- Exception -----*/
-			System.err.println("Initial SessionFactory creation failed.\n" + ex);
-			throw new ExceptionInInitializerError(ex);
-			}
-		}
+            System.out.println("Hibernate SessionFactory created");
+        } catch (HibernateException ex) {
+            System.err.println("Initial SessionFactory creation failed.\n" + ex);
+            throw new ExceptionInInitializerError(ex);
+        }
+    }
 
-	public static SessionFactory getSessionFactory () { return SESSION_FACTORY; }
-
-} /*----- Fin de la classe HibernateUtil -----*/
+    public static SessionFactory getSessionFactory() { return SESSION_FACTORY; }
+}
