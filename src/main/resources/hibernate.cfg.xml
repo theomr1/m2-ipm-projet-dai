@@ -1,32 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE hibernate-configuration PUBLIC
-        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
-        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
 
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
 <hibernate-configuration>
-    <session-factory>
+	<session-factory>
+		<property name="hibernate.dialect">org.hibernate.dialect.MySQL55Dialect</property>
+		<property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+		
+		<property name="hibernate.connection.url">jdbc:mysql://localhost:3307/app</property>
+		<property name="hibernate.connection.username">app</property>
+		<property name="hibernate.connection.password">mysqlpwd</property>
 
-        <!-- Database connection -->
-        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="hibernate.connection.url">jdbc:mysql://localhost:3307/app?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true</property>
-        <property name="hibernate.connection.username">app</property>
-        <property name="hibernate.connection.password">mysqlpwd</property>
+		<!-- Parseur HQL -->
+		<property name="hibernate.query.factory_class">org.hibernate.hql.internal.classic.ClassicQueryTranslatorFactory</property>
+		<property name="hibernate.show_sql">true</property>
 
-        <!-- Connection pool -->
-        <property name="hibernate.connection.pool_size">10</property>
+		<!-- Gestion des sessions par Hibernate lui-même - Pour getCurrentSession() -->
+		<property name="hibernate.current_session_context_class">thread</property>
+		
+		<!-- Mode de mise à jour de la base de données - create, validate, update, none -->
+		<property name="hibernate.hbm2ddl.auto">create</property>
 
-        <!-- SQL dialect -->
-        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
-
-        <!-- DDL: update = alter tables to match entities; use validate in production -->
-        <property name="hibernate.hbm2ddl.auto">update</property>
-
-        <!-- Logging -->
-        <property name="hibernate.show_sql">true</property>
-        <property name="hibernate.format_sql">true</property>
-
-        <!-- Register entity classes here -->
-        <!-- <mapping class="com.ipm.dai.model.MyEntity"/> -->
-
-    </session-factory>
+	</session-factory>
 </hibernate-configuration>
