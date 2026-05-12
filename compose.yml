@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
     db:
         image: mysql:8.4
@@ -13,7 +11,7 @@ services:
             - dbdata:/var/lib/mysql
             - ./initdb:/docker-entrypoint-initdb.d
         healthcheck:
-            test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pchange_me_root" ]
+            test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pmysqlpwdroot" ]
             interval: 5s
             retries: 20
         ports:
