@@ -183,6 +183,11 @@ build/
 
 CLAUDE.md
 
+### Tomcat (ne pas versionner l'installation locale)
+apache-tomcat*/
+tomcat*/
+tomcat.*
+
 ### Some additional ignores (sort later)
 *.DS_Store
 *.sw?
