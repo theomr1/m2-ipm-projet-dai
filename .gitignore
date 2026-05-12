@@ -179,7 +179,6 @@ build/
 ### VS Code ###
 # .vscode/ is tracked so the team shares extension recommendations and settings
 
-### Claude Code ###
 CLAUDE.md
 
 ### Some additional ignores (sort later)
