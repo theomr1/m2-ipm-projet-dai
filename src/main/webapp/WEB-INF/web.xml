@@ -24,4 +24,13 @@
         <url-pattern>/create-message</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>test</servlet-name>
+        <servlet-class>miage.controler.TestController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>test</servlet-name>
+        <url-pattern>/test</url-pattern>
+    </servlet-mapping>
+
 </web-app>
