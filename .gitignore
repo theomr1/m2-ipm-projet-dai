@@ -177,7 +177,7 @@ build/
 !**/src/test/**/build/
 
 ### VS Code ###
-.vscode/
+# .vscode/ is tracked so the team shares extension recommendations and settings
 
 ### Some additional ignores (sort later)
 *.DS_Store

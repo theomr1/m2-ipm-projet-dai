@@ -1,0 +1,38 @@
+{
+    // Java
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.server.launchMode": "Standard",
+    "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx2G -Xms100m",
+
+    // Maven
+    "maven.executable.preferMavenWrapper": false,
+    "maven.terminal.useJavaHome": true,
+
+    // XML: associate Hibernate and web descriptors to their schemas
+    "xml.fileAssociations": [
+        {
+            "pattern": "**/hibernate.cfg.xml",
+            "systemId": "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd"
+        },
+        {
+            "pattern": "**/WEB-INF/web.xml",
+            "systemId": "http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+        }
+    ],
+
+    // Editor
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "files.encoding": "utf8",
+
+    // Hide build output from explorer
+    "files.exclude": {
+        "**/target": true,
+        "**/.classpath": true,
+        "**/.project": true,
+        "**/.settings": true,
+        "**/.factorypath": true
+    }
+}
