@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Tells Tomcat 7's embedded scanner to skip JAR annotation scanning.
-  Prevents BCEL warnings caused by Hibernate JARs compiled with Java 11+ class files.
--->
-<Context>
-    <JarScanner scanClassPath="false" scanAllFiles="false" scanAllDirectories="false"/>
-</Context>
