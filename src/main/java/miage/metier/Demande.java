@@ -122,7 +122,8 @@ public class Demande implements java.io.Serializable
 	@Override
 	public boolean equals (Object obj)
 		{
-		return (obj instanceof Demande d) && d.codeD == this.codeD;
+		if (!(obj instanceof Demande)) return false;
+		return ((Demande) obj).codeD == this.codeD;
 		}
 
 } /*----- Fin de la classe Demande -----*/

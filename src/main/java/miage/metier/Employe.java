@@ -102,7 +102,8 @@ public class Employe implements java.io.Serializable
 	@Override
 	public boolean equals (Object obj)
 		{
-		return (obj instanceof Employe e) && e.codeE == this.codeE;
+		if (!(obj instanceof Employe)) return false;
+		return ((Employe) obj).codeE == this.codeE;
 		}
 
 } /*----- Fin de la classe Employe -----*/

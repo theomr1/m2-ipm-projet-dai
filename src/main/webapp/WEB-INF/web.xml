@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
-	<display-name>TpRtt</display-name>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+
+    <display-name>TpRtt</display-name>
+
+    <servlet>
+        <servlet-name>Home</servlet-name>
+        <servlet-class>miage.controler.HomeController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Home</servlet-name>
+        <url-pattern>/home</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>create-message</servlet-name>
+        <servlet-class>miage.controler.CreateMessageController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>create-message</servlet-name>
+        <url-pattern>/create-message</url-pattern>
+    </servlet-mapping>
+
 </web-app>
