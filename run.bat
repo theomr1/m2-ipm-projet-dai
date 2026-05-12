@@ -1,0 +1,6 @@
+@echo off
+echo Killing port 8080...
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":8080"') do taskkill /F /PID %%a 2>nul
+echo Starting server...
+mvn compile exec:java
+pause
