@@ -70,9 +70,10 @@ public class TestHibernate
 			session.beginTransaction();
 
 			/*
-			 * Faire "get" à la place de "load" et observer quand se fait la requête.
+			 * session.get() retourne directement l'objet (pas de proxy).
+			 * session.load() retourne un proxy — peut causer ClassCastException en Tomcat embarqué.
 			 */
-			Employe e = session.load(Employe.class, id);
+			Employe e = session.get(Employe.class, id);
 			System.out.println("----- Employé -----");
 			System.out.println(e.getPrenomE() + " " + e.getNomE());
 			session.close();

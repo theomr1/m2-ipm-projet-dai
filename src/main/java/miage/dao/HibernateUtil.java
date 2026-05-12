@@ -33,11 +33,11 @@ public class HibernateUtil
 			 * Entité.
 			 */
 			configuration.addAnnotatedClass(miage.metier.Employe.class);
-			/*configuration.addAnnotatedClass(miage.metier.Service.class);
+			configuration.addAnnotatedClass(miage.metier.Service.class);
 			configuration.addAnnotatedClass(miage.metier.Demande.class);
 			configuration.addAnnotatedClass(miage.metier.Valider.class);
 			configuration.addAnnotatedClass(miage.metier.Administratif.class);
-			configuration.addAnnotatedClass(miage.metier.Technicien.class);*/
+			configuration.addAnnotatedClass(miage.metier.Technicien.class);
 
             ServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
             System.out.println("Hibernate serviceRegistry created");
