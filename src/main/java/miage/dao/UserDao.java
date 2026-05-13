@@ -51,9 +51,30 @@ public class UserDao {
     public List<TestTable> list() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
-            List<TestTable> result = session.createQuery("from TestTable", TestTable.class).list();
+            List<TestTable> result = session.createQuery("from User", TestTable.class).list();
             session.getTransaction().commit();
             return result;
         }
+    }
+    
+    public User getByEmail(String email) {
+        Transaction transaction = null;
+        User user = null;
+
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            user = session.createQuery("from User where mail = :email", User.class)
+                          .setParameter("email", email)
+                          .uniqueResult();
+
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+        }
+
+        return user;
     }
 }
