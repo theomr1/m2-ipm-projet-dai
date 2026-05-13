@@ -10,14 +10,15 @@
 <body>
 	<div class="container">
 		<h1>Inscription</h1>
-		<form action="${pageContext.request.contextPath}/user"
+		<form action="${pageContext.request.contextPath}/registration"
 			method="post">
 			
-			<label for="prenom">Prénom:</label><input name="prenom" />
-			<label for="nom">Nom:</label><input name="nom"/>
-			<label for="mail">Mail:</label><input name="mail" type="email" />
-			<label for="pwd">Mot de Passe:</label><input name="pwd" type="password" />
-			<label for="picture">Photo:</label><input name="picture" type="file" accept="image/png, image/jpeg" />
+			<label for="prenom">Prénom:</label><input name="prenom" required/>
+			<label for="nom">Nom:</label><input name="nom" required/>
+			<label for="email">Mail:</label><input name="email" type="email" required/>
+			<label for="birthdate">Date de Naissance:</label><input name="birthdate" type="date" required/>
+			<label for="pwd">Mot de Passe:</label><input name="pwd" type="password" required/>
+			<label for="picture">Photo:</label><input name="picture" type="file" accept="image/png, image/jpeg"/>
 			<input type="submit" value="S'inscrire" />
 		</form>
 		<a href="${pageContext.request.contextPath}/home">Retour menu
