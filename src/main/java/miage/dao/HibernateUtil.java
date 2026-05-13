@@ -20,6 +20,8 @@ public class HibernateUtil {
 
             configuration.addAnnotatedClass(miage.metier.TestTable.class);
             configuration.addAnnotatedClass(miage.metier.User.class);
+            configuration.addAnnotatedClass(miage.metier.Classe.class);
+            configuration.addAnnotatedClass(miage.metier.Seance.class);
 
             // Build the ServiceRegistry using the properties loaded from the XML
             ServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder()

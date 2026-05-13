@@ -43,4 +43,22 @@
         <url-pattern>/test</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>classes</servlet-name>
+        <servlet-class>miage.controler.ClasseController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>classes</servlet-name>
+        <url-pattern>/classes</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>seances</servlet-name>
+        <servlet-class>miage.controler.SeanceController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>seances</servlet-name>
+        <url-pattern>/seances</url-pattern>
+    </servlet-mapping>
+
 </web-app>
