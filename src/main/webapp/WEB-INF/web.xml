@@ -32,6 +32,15 @@
         <servlet-name>UserRegistration</servlet-name>
         <url-pattern>/registration</url-pattern>
     </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>UserConnection</servlet-name>
+        <servlet-class>miage.controler.UserConnectionController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserConnection</servlet-name>
+        <url-pattern>/connection</url-pattern>
+    </servlet-mapping>
 
 
     <servlet>
@@ -42,5 +51,7 @@
         <servlet-name>test</servlet-name>
         <url-pattern>/test</url-pattern>
     </servlet-mapping>
+    
+    
 
 </web-app>
