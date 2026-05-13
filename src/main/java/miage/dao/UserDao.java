@@ -2,13 +2,15 @@ package miage.dao;
 
 import java.util.List;
 import miage.metier.TestTable;
+import miage.metier.User;
+
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
-public class Utilisateur {
+public class UserDao {
 
     /*----- CREATE -----*/
-    public void create(TestTable obj) {
+    public void create(User obj) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
             session.save(obj);
@@ -17,17 +19,17 @@ public class Utilisateur {
     }
 
     /*----- READ -----*/
-    public TestTable read(int id) {
+    public User read(int id) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
-            TestTable obj = session.get(TestTable.class, id);
+            User obj = session.get(User.class, id);
             session.getTransaction().commit();
             return obj;
         }
     }
 
     /*----- UPDATE -----*/
-    public void update(TestTable obj) {
+    public void update(User obj) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
             session.update(obj);
@@ -39,7 +41,7 @@ public class Utilisateur {
     public void delete(int id) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
-            TestTable obj = session.get(TestTable.class, id);
+            User obj = session.get(User.class, id);
             if (obj != null) session.delete(obj);
             t.commit();
         }

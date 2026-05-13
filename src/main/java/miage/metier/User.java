@@ -11,8 +11,8 @@ import javax.persistence.Table;
 import miage.utils.Hash;
 
 @Entity
-@Table(name = "Utilisateur")
-public class Utilisateur {
+@Table(name = "User")
+public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,9 +32,9 @@ public class Utilisateur {
     
     private Role role = null;
 
-    public Utilisateur() {}
+    public User() {}
 
-    public Utilisateur(String prenom, String nom, String mail, String photo, String mdp, Date dateN) {
+    public User(String prenom, String nom, String mail, String photo, String mdp, Date dateN) {
         this.prenom = prenom;
         this.nom = nom;
         this.mail = mail;
