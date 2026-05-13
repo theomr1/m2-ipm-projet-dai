@@ -23,6 +23,16 @@
         <servlet-name>create-message</servlet-name>
         <url-pattern>/create-message</url-pattern>
     </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>UserRegistration</servlet-name>
+        <servlet-class>miage.controler.UserRegistrationController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserRegistration</servlet-name>
+        <url-pattern>/registration</url-pattern>
+    </servlet-mapping>
+
 
     <servlet>
         <servlet-name>test</servlet-name>
