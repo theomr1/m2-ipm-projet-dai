@@ -1,9 +1,15 @@
 package miage.metier;
 
+import java.util.HashSet;
+import java.util.Set;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.JoinTable;
+import javax.persistence.ManyToMany;
 import javax.persistence.Table;
 
 @Entity
@@ -16,6 +22,14 @@ public class Classe {
 
     private String nomClasse;
 
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "CLASSE_ELEVE",
+        joinColumns = @JoinColumn(name = "idClasse"),
+        inverseJoinColumns = @JoinColumn(name = "idUser")
+    )
+    private Set<User> eleves = new HashSet<>();
+
     public Classe() {}
 
     public Classe(String nomClasse) {
@@ -27,6 +41,9 @@ public class Classe {
 
     public String getNomClasse() { return nomClasse; }
     public void setNomClasse(String nomClasse) { this.nomClasse = nomClasse; }
+
+    public Set<User> getEleves() { return eleves; }
+    public void setEleves(Set<User> eleves) { this.eleves = eleves; }
 
     @Override
     public String toString() {

@@ -27,17 +27,12 @@
     </form>
 
     <table>
-        <tr><th>ID</th><th>Nom</th><th>Modifier</th><th>Supprimer</th></tr>
+        <tr><th>Nom</th><th></th><th></th></tr>
         <c:forEach var="cl" items="${classes}">
             <tr>
-                <td>${cl.idClasse}</td>
+                <td>${cl.nomClasse}</td>
                 <td>
-                    <form method="post" action="${pageContext.request.contextPath}/classes" style="display:flex;gap:6px;">
-                        <input type="hidden" name="action" value="update"/>
-                        <input type="hidden" name="id" value="${cl.idClasse}"/>
-                        <input type="text" name="nomClasse" value="${cl.nomClasse}" required/>
-                        <button type="submit">Modifier</button>
-                    </form>
+                    <a href="${pageContext.request.contextPath}/classe?idClasse=${cl.idClasse}">Gérer →</a>
                 </td>
                 <td>
                     <form method="post" action="${pageContext.request.contextPath}/classes">
