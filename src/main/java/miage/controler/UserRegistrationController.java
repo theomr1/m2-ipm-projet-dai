@@ -18,7 +18,7 @@ import miage.metier.User;
 		name = "UserRegistration", 
 		urlPatterns = "/registration")
 public class UserRegistrationController extends HttpServlet {
-	private final String INSCRIPTION_FORM = "/WEB-INF/jsp/createUserForm.jsp";
+	private final String REGISTRATION_FORM = "/WEB-INF/jsp/createUserForm.jsp";
 	private final UserDao userDao = new UserDao();
 	 
 	 @Override
@@ -29,7 +29,7 @@ public class UserRegistrationController extends HttpServlet {
 		 User u = (User) s.getAttribute("user");
 		 
 		 if (u == null) {
-			 RequestDispatcher dispatcher = request.getRequestDispatcher(INSCRIPTION_FORM);
+			 RequestDispatcher dispatcher = request.getRequestDispatcher(REGISTRATION_FORM);
 			 dispatcher.forward(request, response);
 		 } else {
 			 response.sendRedirect(request.getContextPath() + "/home");
