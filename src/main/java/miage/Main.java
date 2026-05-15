@@ -7,6 +7,7 @@ import java.io.File;
 import org.apache.catalina.WebResourceRoot;
 import org.apache.catalina.webresources.DirResourceSet;
 import org.apache.catalina.webresources.StandardRoot;
+import org.apache.catalina.loader.WebappLoader;
 
 public class Main {
 
@@ -20,7 +21,11 @@ public class Main {
 
         String webappPath = new File("src/main/webapp").getAbsolutePath();
         Context ctx = tomcat.addWebapp("", webappPath);
-        
+
+        WebappLoader loader = new WebappLoader();
+        loader.setDelegate(true);
+        ctx.setLoader(loader);
+
         WebResourceRoot resources = new StandardRoot(ctx);
         resources.addPreResources(new DirResourceSet(
             resources,
