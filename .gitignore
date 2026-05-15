@@ -208,3 +208,6 @@ README.html
 *.iml
 .idea
 .exercism
+
+
+mail.properties

@@ -1,11 +1,12 @@
 package miage;
 
 import org.apache.catalina.Context;
-import org.apache.catalina.core.StandardContext;
 import org.apache.catalina.startup.Tomcat;
 
 import java.io.File;
-
+import org.apache.catalina.WebResourceRoot;
+import org.apache.catalina.webresources.DirResourceSet;
+import org.apache.catalina.webresources.StandardRoot;
 
 public class Main {
 
@@ -19,15 +20,22 @@ public class Main {
 
         String webappPath = new File("src/main/webapp").getAbsolutePath();
         Context ctx = tomcat.addWebapp("", webappPath);
+        
+        WebResourceRoot resources = new StandardRoot(ctx);
+        resources.addPreResources(new DirResourceSet(
+            resources,
+            "/WEB-INF/classes", 
+            new File("target/classes").getAbsolutePath(),
+            "/"
+        ));
+        ctx.setResources(resources);
 
         ctx.setParentClassLoader(Thread.currentThread().getContextClassLoader());
-        ((StandardContext) ctx).setDelegate(true);
 
         System.out.println("===========================================");
         System.out.println("  Application : http://localhost:" + PORT + "/home");
-        System.out.println("  Test DB     : http://localhost:" + PORT + "/create-message");
         System.out.println("===========================================");
-
+        
         tomcat.start();
         tomcat.getServer().await();
     }
