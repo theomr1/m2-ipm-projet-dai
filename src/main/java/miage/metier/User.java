@@ -94,7 +94,6 @@ public class User {
 		this.role = role;
 	}
 	
-	
 
 	public Date getDateNaissance() {
 		return dateNaissance;
@@ -106,7 +105,7 @@ public class User {
 
 	@Override
 	public String toString() {
-		return "Utilisateur [id=" + id + ", prenom=" + prenom + ", nom=" + nom + ", mail=" + mail + ", photo=" + photo
-				+ ", mdp=" + mdp + "]";
-	}	
+		return "User [id=" + id + ", prenom=" + prenom + ", nom=" + nom + ", mail=" + mail + ", dateNaissance="
+				+ dateNaissance + ", photo=" + photo + ", mdp=" + mdp + ", role=" + role + "]";
+	}
 }
