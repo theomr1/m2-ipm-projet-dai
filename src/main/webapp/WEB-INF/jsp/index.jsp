@@ -1,4 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java"%>
+<%@ page import="miage.metier.User" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,10 +9,23 @@
 </head>
 <body>
     <div class="container">
-        <h1>Le Livre d'or</h1>
+        <h1>Projet Miage 1</h1>
         <ul>
-            <li><a href="${pageContext.request.contextPath}/create-message">Saisir
-                    un message</a></li>
+            <% 
+
+                if (session.getAttribute("user") == null) { 
+            %>
+                <!-- Bloc exécuté si l'utilisateur n'est pas connecté -->
+                <li><a href="${pageContext.request.contextPath}/registration">S'inscrire</a></li>
+                <li><a href="${pageContext.request.contextPath}/connection">Se connecter</a></li>
+            <% 
+                } else { 
+            %>
+            	
+                <li><a href="${pageContext.request.contextPath}/create-message">Saisir un message</a></li>
+            <% 
+                } 
+            %>
         </ul>
     </div>
 </body>
