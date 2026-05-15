@@ -8,6 +8,7 @@ import org.apache.catalina.WebResourceRoot;
 import org.apache.catalina.webresources.DirResourceSet;
 import org.apache.catalina.webresources.StandardRoot;
 
+
 public class Main {
 
     private static final int PORT = 8080;
@@ -20,7 +21,7 @@ public class Main {
 
         String webappPath = new File("src/main/webapp").getAbsolutePath();
         Context ctx = tomcat.addWebapp("", webappPath);
-        
+
         WebResourceRoot resources = new StandardRoot(ctx);
         resources.addPreResources(new DirResourceSet(
             resources,
@@ -35,7 +36,7 @@ public class Main {
         System.out.println("===========================================");
         System.out.println("  Application : http://localhost:" + PORT + "/home");
         System.out.println("===========================================");
-        
+       
         tomcat.start();
         tomcat.getServer().await();
     }

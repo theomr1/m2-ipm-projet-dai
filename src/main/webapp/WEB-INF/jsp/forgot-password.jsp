@@ -10,7 +10,7 @@
 
     <div class="form-container">
         <h2>Réinitialiser le mot de passe</h2>
-        <p>Renseigner votre adresse email. Un mail de récupération vous sera envoyé./p>
+        <p>Renseigner votre adresse email. Un mail de récupération vous sera envoyé.</p>
 
         <form action="forgot-password" method="POST">
             <div class="form-group">
