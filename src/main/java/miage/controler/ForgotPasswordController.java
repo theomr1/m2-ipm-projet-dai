@@ -1,10 +1,7 @@
 package miage.controler;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
-import java.util.Date;
-import java.util.Properties;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import javax.servlet.RequestDispatcher;
@@ -14,14 +11,12 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import jakarta.mail.Authenticator;
-import jakarta.mail.Message;
-import jakarta.mail.MessagingException;
-import jakarta.mail.PasswordAuthentication;
-import jakarta.mail.Session;
-import jakarta.mail.Transport;
-import jakarta.mail.internet.InternetAddress;
-import jakarta.mail.internet.MimeMessage;
+import miage.dao.TokenDao;
+import miage.dao.UserDao;
+import miage.metier.PasswordResetToken;
+import miage.metier.User;
+
+import miage.service.EmailService;
 
 
 
@@ -29,40 +24,9 @@ import jakarta.mail.internet.MimeMessage;
 		name = "ForgotPassword", 
 		urlPatterns = "/forgot-password")
 public class ForgotPasswordController extends HttpServlet {
-
-    private Properties mailProperties;
-    private String senderEmail;
-    private String senderName;
-    private String senderPassword;
-    private String senderUser;
-
-    @Override
-    public void init() throws ServletException {
-        this.mailProperties = new Properties();
-        
-        try (InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream("mail.properties")) {
-            if (input != null) {
-                this.mailProperties.load(input);
-                System.out.println("INIT: Fichier mail.properties chargé avec succès.");
-            } else {
-                System.err.println("WARNING: Le fichier mail.properties est introuvable.");
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        this.senderEmail = mailProperties.getProperty("mail.smtp.email");
-        this.senderName = mailProperties.getProperty("mail.smtp.name");
-        this.senderPassword = mailProperties.getProperty("mail.smtp.pass");
-        this.senderUser = mailProperties.getProperty("mail.smtp.user");
-
-        if (this.senderEmail == null || this.senderPassword == null || this.senderName == null) {
-            System.err.println("CRITICAL: Variables d'environnement SMTP_EMAIL ou SMTP_PASSWORD manquantes !");
-        } else {
-            System.out.println("INIT: Compte expéditeur configuré -> " + this.senderEmail);
-        }
-    }
-    
+    private UserDao userDao = new UserDao();
+    private TokenDao tokenDao = new TokenDao();
+    private EmailService emailService = new EmailService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -77,12 +41,7 @@ public class ForgotPasswordController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
         
-        // Prevent execution if secrets are missing
-        if (this.senderPassword == null) {
-            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write("Server misconfiguration. Cannot process request.");
-            return;
-        }
+        /* ------ Manage the email and the token ------ */
 
         // Retrieve the email to send the link
         String userEmail = request.getParameter("email");
@@ -92,10 +51,20 @@ public class ForgotPasswordController extends HttpServlet {
             response.getWriter().write("Error: Email address is required.");
             return;
         }
+        
+        // Retrieve the user corresponding to the email
+        User user = userDao.getByEmail(userEmail);
 
         // Generate a secure reset token
-        String resetToken = UUID.randomUUID().toString();
-        
+        String resetTokenValue = UUID.randomUUID().toString();
+        PasswordResetToken resetToken = new PasswordResetToken();
+        resetToken.setToken(resetTokenValue);
+        resetToken.setUser(user);
+        resetToken.setExpiresAt(LocalDateTime.now().plusHours(1));  // expire in 1 hour
+        resetToken.setUsed(false); // not used for the moment
+        tokenDao.create(resetToken); // create the token into the bd
+       
+        /* ------ Manage link to send in the email ------ */       
         // Build the base URL
         String scheme = request.getScheme();             // http or https
         String serverName = request.getServerName();     // localhost or www.my-domain.com
@@ -109,57 +78,16 @@ public class ForgotPasswordController extends HttpServlet {
         if ((scheme.equals("http") && serverPort != 80) || (scheme.equals("https") && serverPort != 443)) {
             baseUrl.append(":").append(serverPort);
         }
-        String resetLink = baseUrl + "/reset-password?token=" + resetToken;
+        String resetLink = baseUrl + "/reset-password?token=" + resetTokenValue;
 
         // Execute the email sending process
-        boolean isEmailSent = sendPasswordResetEmail(userEmail, resetLink);
+        boolean isEmailSent = emailService.sendResetEmail(userEmail, resetLink);
 
         if (isEmailSent) {
-            response.getWriter().write("Success: A password reset link has been sent to your email.");
+            response.getWriter().write("Un lien de réinitialisation vous a été envoyé à l'email : " + userEmail);
         } else {
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write("Error: Failed to send the email. Please try again later.");
-        }
-    }
-
-    private boolean sendPasswordResetEmail(String recipientEmail, String resetLink) throws UnsupportedEncodingException {
-        
-        // Create an authenticated session using our properties and environment variables
-        Session session = Session.getInstance(this.mailProperties, new Authenticator() {
-            @Override
-            protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication(senderUser, senderPassword);
-            }
-        });
-
-
-        try {
-        	// Build the MimeMessage
-            Message message = new MimeMessage(session);
-            
-            message.setFrom(new InternetAddress(this.senderEmail, this.senderName));
-            InternetAddress[] toAddresses = { new InternetAddress(recipientEmail) };
-            message.setRecipients(Message.RecipientType.TO, toAddresses);
-            message.setSubject("Password Reset Request");
-            message.setSentDate(new Date());
-            
-            // Define the email body
-            String emailContent = "Hello,\n\n"
-                    + "You recently requested to reset your password. Click the link below to proceed:\n"
-                    + resetLink + "\n\n"
-                    + "If you did not request this change, please ignore this email.\n\n"
-                    + "Best regards,\nSecurity Team";
-            message.setText(emailContent);
-       
-             // sends the e-mail
-             Transport.send(message);
-             
-            return true;
-
-        } catch (MessagingException e) {
-            // Always log the exception stack trace to debug network or authentication issues
-            e.printStackTrace();
-            return false;
+            response.getWriter().write("Erreur durant l'envoie du lien de réinitialisation par mail.");
         }
     }
 }
