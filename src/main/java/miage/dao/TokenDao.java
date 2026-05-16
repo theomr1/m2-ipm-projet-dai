@@ -1,8 +1,6 @@
 package miage.dao;
 
-import java.util.List;
 import miage.metier.PasswordResetToken;
-import miage.metier.User;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;

@@ -29,6 +29,7 @@ public class User {
     private String photo;
     
     private String pwd;
+
     
     private Role role = null;
 
@@ -82,8 +83,8 @@ public class User {
 		return pwd;
 	}
 
-	public void setPwd(String mdp) {
-		this.pwd = mdp;
+	public void setPwd(String newPwd) {
+		this.pwd = newPwd;
 	}
 
 	public Role getRole() {
@@ -93,7 +94,6 @@ public class User {
 	public void setRole(Role role) {
 		this.role = role;
 	}
-	
 
 	public Date getDateNaissance() {
 		return dateNaissance;
