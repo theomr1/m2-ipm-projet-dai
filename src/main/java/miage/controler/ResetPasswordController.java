@@ -77,7 +77,7 @@ public class ResetPasswordController extends HttpServlet {
         }
 
         User user = resetToken.getUser();
-        user.setPwd(Hash.hash(password));
+        user.setMdp(Hash.hash(password));
         userDao.update(user);
 
         resetToken.setUsed(true); // token invalid

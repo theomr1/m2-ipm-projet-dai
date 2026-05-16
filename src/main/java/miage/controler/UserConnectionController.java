@@ -56,7 +56,7 @@ public class UserConnectionController extends HttpServlet {
 			return;
 		} 
 		
-		if (!u.getPwd().equals(hashedPwd)) {
+		if (!u.getMdp().equals(hashedPwd)) {
 			s.setAttribute("error_msg", wrongMessage);
 			request.getRequestDispatcher(CONNEXION_FORM).forward(request, response);
 			return;
