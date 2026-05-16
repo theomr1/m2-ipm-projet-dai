@@ -58,7 +58,7 @@ public class UserRegistrationController extends HttpServlet {
 		User existingUser = userDao.getByEmail(email);
 		
 		if (existingUser != null) {
-			// logique utilisateur existant
+			// the user exists, don't create it
 		} else {
 			userDao.create(user);
 			s.setAttribute("user", user);
