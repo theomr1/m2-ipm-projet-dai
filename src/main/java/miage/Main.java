@@ -44,7 +44,7 @@ public class Main {
         System.out.println("===========================================");
         System.out.println("  Application : http://localhost:" + PORT + "/home");
         System.out.println("===========================================");
-       
+        
         tomcat.start();
         tomcat.getServer().await();
     }
