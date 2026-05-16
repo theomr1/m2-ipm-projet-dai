@@ -54,4 +54,58 @@
     
     
 
+    <servlet>
+        <servlet-name>classes</servlet-name>
+        <servlet-class>miage.controler.ClasseController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>classes</servlet-name>
+        <url-pattern>/classes</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>seances</servlet-name>
+        <servlet-class>miage.controler.SeanceController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>seances</servlet-name>
+        <url-pattern>/seances</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>groupes</servlet-name>
+        <servlet-class>miage.controler.GroupeController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>groupes</servlet-name>
+        <url-pattern>/groupes</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>classe-eleves</servlet-name>
+        <servlet-class>miage.controler.ClasseElevesController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>classe-eleves</servlet-name>
+        <url-pattern>/classe-eleves</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>groupe-eleves</servlet-name>
+        <servlet-class>miage.controler.GroupeElevesController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>groupe-eleves</servlet-name>
+        <url-pattern>/groupe-eleves</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>classe</servlet-name>
+        <servlet-class>miage.controler.ClasseDetailController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>classe</servlet-name>
+        <url-pattern>/classe</url-pattern>
+    </servlet-mapping>
+
 </web-app>

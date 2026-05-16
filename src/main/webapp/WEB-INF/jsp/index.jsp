@@ -9,7 +9,7 @@
 </head>
 <body>
     <div class="container">
-        <h1>Le Livre d'or</h1>
+        <h1>Projet Miage 1</h1>
         <ul>
             <% 
 
