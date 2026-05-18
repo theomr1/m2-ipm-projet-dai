@@ -37,7 +37,6 @@
 			            	<a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
 						</c:if>
 
-                        <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
                         <c:if test="${sessionScope.user.role.getName() == 'ELEVEFI' || sessionScope.user.role.getName() == 'ELEVEFA'}">
                             | <a href="${pageContext.request.contextPath}/justificatif">Mes absences</a>
                         </c:if>
