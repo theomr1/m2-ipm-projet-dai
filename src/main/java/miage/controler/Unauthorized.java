@@ -8,7 +8,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 @WebServlet("/unauthorized")
-public class UnauthorizedController extends HttpServlet {
+public class Unauthorized extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     @Override
