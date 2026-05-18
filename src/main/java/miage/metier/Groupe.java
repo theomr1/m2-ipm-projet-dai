@@ -55,6 +55,16 @@ public class Groupe {
     public void setEleves(Set<User> eleves) { this.eleves = eleves; }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Groupe)) return false;
+        return idGroupe != 0 && idGroupe == ((Groupe) o).idGroupe;
+    }
+
+    @Override
+    public int hashCode() { return Integer.hashCode(idGroupe); }
+
+    @Override
     public String toString() {
         return "Groupe{id=" + idGroupe + ", nom='" + nomGroupe + "', classe=" + (classe != null ? classe.getNomClasse() : "null") + "}";
     }

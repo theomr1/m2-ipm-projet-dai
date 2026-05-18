@@ -167,6 +167,7 @@ $RECYCLE.BIN/
 *.iws
 *.iml
 *.ipr
+*.py
 
 ### NetBeans ###
 /nbproject/private/
@@ -182,7 +183,7 @@ build/
 # .vscode/ is tracked so the team shares extension recommendations and settings
 
 CLAUDE.md
-
+run.py
 ### Tomcat (ne pas versionner l'installation locale)
 apache-tomcat*/
 tomcat*/

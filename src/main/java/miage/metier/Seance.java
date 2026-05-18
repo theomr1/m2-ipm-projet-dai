@@ -1,12 +1,16 @@
 package miage.metier;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.JoinTable;
+import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
@@ -30,9 +34,21 @@ public class Seance {
     @JoinColumn(name = "idEnseignant")
     private User enseignant;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "idClasse")
-    private Classe classe;
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "SEANCE_CLASSE",
+        joinColumns = @JoinColumn(name = "idSeance"),
+        inverseJoinColumns = @JoinColumn(name = "idClasse")
+    )
+    private Set<Classe> classes = new HashSet<>();
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "SEANCE_GROUPE",
+        joinColumns = @JoinColumn(name = "idSeance"),
+        inverseJoinColumns = @JoinColumn(name = "idGroupe")
+    )
+    private Set<Groupe> groupes = new HashSet<>();
 
     public Seance() {}
 
@@ -54,8 +70,11 @@ public class Seance {
     public User getEnseignant() { return enseignant; }
     public void setEnseignant(User enseignant) { this.enseignant = enseignant; }
 
-    public Classe getClasse() { return classe; }
-    public void setClasse(Classe classe) { this.classe = classe; }
+    public Set<Classe> getClasses() { return classes; }
+    public void setClasses(Set<Classe> classes) { this.classes = classes; }
+
+    public Set<Groupe> getGroupes() { return groupes; }
+    public void setGroupes(Set<Groupe> groupes) { this.groupes = groupes; }
 
     @Override
     public String toString() {

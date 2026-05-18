@@ -11,9 +11,7 @@ import miage.dao.GroupeDao;
 import miage.metier.Classe;
 import miage.metier.Groupe;
 
-@WebServlet(
-		name = "Groupe", 
-		urlPatterns = "/groupes")
+@WebServlet(name = "Groupe", urlPatterns = "/groupes")
 public class GroupeController extends HttpServlet {
 
     private final GroupeDao groupeDao = new GroupeDao();
