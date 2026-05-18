@@ -11,7 +11,7 @@ import javax.persistence.Table;
 import miage.utils.Hash;
 
 @Entity
-@Table(name = "User")
+@Table(name = "USER")
 public class User {
 
     @Id

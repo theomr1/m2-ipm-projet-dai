@@ -7,6 +7,8 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
 import miage.dao.UserDao;
 import miage.metier.Role;
 import miage.metier.User;
@@ -20,9 +22,18 @@ public class UserController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        request.setAttribute("utilisateurs", userDao.list());
-        request.setAttribute("roles", Role.values());
-        request.getRequestDispatcher("/WEB-INF/jsp/utilisateurs.jsp").forward(request, response);
+    	
+		 HttpSession s = request.getSession(true);
+		 User u = (User) s.getAttribute("user");
+		 
+		 System.out.println("Role : " + );
+		 // Can only access if admin
+		 if (u.getRole() == Role.ADMIN) {
+	        request.setAttribute("utilisateurs", userDao.list());
+	        request.setAttribute("roles", Role.values());
+	        request.getRequestDispatcher("/WEB-INF/jsp/utilisateurs.jsp").forward(request, response);
+		 }
+		 // TODO : Else display unauthorized page
     }
 
     @Override

@@ -30,7 +30,9 @@
             <a href="${pageContext.request.contextPath}/seances">Séances</a> |
             <a href="${pageContext.request.contextPath}/classes">Classes</a> |
             <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
-            <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
+			<c:if test="${sessionScope.user.getRole() == 'ADMIN'}">
+            	<a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
+			</c:if>
         </p>
 
         <h2>Séances (<c:out value="${empty seances ? 0 : seances.size()}"/>)</h2>
