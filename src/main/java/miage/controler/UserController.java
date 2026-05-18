@@ -25,8 +25,7 @@ public class UserController extends HttpServlet {
     	
 		 HttpSession s = request.getSession(true);
 		 User u = (User) s.getAttribute("user");
-		 
-		 System.out.println("Role : " + );
+
 		 // Can only access if admin
 		 if (u.getRole() == Role.ADMIN) {
 	        request.setAttribute("utilisateurs", userDao.list());
