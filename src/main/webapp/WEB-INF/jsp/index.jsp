@@ -22,7 +22,7 @@
                 } else { 
             %>
             	
-                <li><a href="${pageContext.request.contextPath}/create-message">Saisir un message</a></li>
+                <li><a href="${pageContext.request.contextPath}/deconnection">Se deconnecter</a></li>
             <% 
                 } 
             %>
