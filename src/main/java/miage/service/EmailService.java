@@ -6,6 +6,8 @@ import java.io.UnsupportedEncodingException;
 import java.util.Date;
 import java.util.Properties;
 
+import org.apache.commons.validator.routines.EmailValidator;
+
 import jakarta.mail.Authenticator;
 import jakarta.mail.Message;
 import jakarta.mail.MessagingException;
@@ -14,6 +16,7 @@ import jakarta.mail.Session;
 import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
+
 
 public class EmailService {
 
@@ -112,5 +115,11 @@ public class EmailService {
                    "</p>" +
                "</body>" +
                "</html>";
+    }
+    
+    public static boolean isAValidEmail(String email) {
+    	return EmailValidator.getInstance()
+    	      .isValid(email);
+
     }
 }
