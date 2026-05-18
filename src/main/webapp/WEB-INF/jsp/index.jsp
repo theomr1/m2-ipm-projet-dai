@@ -33,12 +33,12 @@
                         <a href="${pageContext.request.contextPath}/classes">Classes</a> |
                         <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
 
-						<c:if test="${sessionScope.user.getName() == 'ADMIN'}">
+						<c:if test="${sessionScope.user.role.getName() == 'ADMIN'}">
 			            	<a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
 						</c:if>
 
                         <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
-                        <c:if test="${sessionScope.user.getName() == 'ELEVEFI' || sessionScope.user.getName() == 'ELEVEFA'}">
+                        <c:if test="${sessionScope.user.role.getName() == 'ELEVEFI' || sessionScope.user.role.getName() == 'ELEVEFA'}">
                             | <a href="${pageContext.request.contextPath}/justificatif">Mes absences</a>
                         </c:if>
                     </p>
