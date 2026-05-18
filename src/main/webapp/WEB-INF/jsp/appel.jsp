@@ -1,0 +1,80 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Appel — ${seance.nomSeance}</title>
+</head>
+<body style="padding: 24px;">
+    <nav>
+        <a href="${pageContext.request.contextPath}/home">← Accueil</a> |
+        <a href="${pageContext.request.contextPath}/seances">← Séances</a>
+    </nav>
+
+    <h2>Appel — ${seance.nomSeance}</h2>
+    <p>
+        <strong>Début :</strong> ${seance.heureDebut} &nbsp;&nbsp;
+        <strong>Fin :</strong> ${seance.heureFin}
+    </p>
+
+    <c:if test="${seance.appelFait}">
+        <p style="color: green; font-weight: bold;">✓ Appel déjà effectué — vous pouvez modifier les présences ci-dessous.</p>
+    </c:if>
+
+    <c:choose>
+        <c:when test="${empty etudiants}">
+            <p>Aucun étudiant inscrit dans les classes de cette séance.</p>
+        </c:when>
+        <c:otherwise>
+            <form method="post" action="${pageContext.request.contextPath}/appel">
+                <input type="hidden" name="idSeance" value="${seance.idSeance}"/>
+                <table border="1" cellpadding="8">
+                    <thead>
+                        <tr>
+                            <th>Étudiant</th>
+                            <th>Statut</th>
+                            <th>Annotation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <c:forEach var="e" items="${etudiants}">
+                            <c:set var="p" value="${presenceMap[e.id]}"/>
+                            <input type="hidden" name="idEtudiant" value="${e.id}"/>
+                            <tr>
+                                <td>${e.prenom} ${e.nom}</td>
+                                <td>
+                                    <label>
+                                        <input type="radio" name="statut_${e.id}" value="PRESENT"
+                                               ${(p == null || p.statut == 'PRESENT') ? 'checked' : ''}/>
+                                        Présent
+                                    </label>
+                                    &nbsp;
+                                    <label>
+                                        <input type="radio" name="statut_${e.id}" value="EN_RETARD"
+                                               ${(p != null && p.statut == 'EN_RETARD') ? 'checked' : ''}/>
+                                        En retard
+                                    </label>
+                                    &nbsp;
+                                    <label>
+                                        <input type="radio" name="statut_${e.id}" value="ABSENT"
+                                               ${(p != null && p.statut == 'ABSENT') ? 'checked' : ''}/>
+                                        Absent
+                                    </label>
+                                </td>
+                                <td>
+                                    <input type="text" name="annotation_${e.id}"
+                                           value="${p != null ? p.annotation : ''}"
+                                           placeholder="Commentaire (optionnel)"
+                                           style="width: 260px;"/>
+                                </td>
+                            </tr>
+                        </c:forEach>
+                    </tbody>
+                </table>
+                <p><button type="submit">Valider l'appel</button></p>
+            </form>
+        </c:otherwise>
+    </c:choose>
+</body>
+</html>
