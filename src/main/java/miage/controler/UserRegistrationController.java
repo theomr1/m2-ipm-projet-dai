@@ -1,9 +1,14 @@
 package miage.controler;
 
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Date;
 
+import javax.imageio.ImageIO;
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
@@ -53,14 +58,15 @@ public class UserRegistrationController extends HttpServlet {
 		String dateN = request.getParameter("birthdate");
 		String pwd = request.getParameter("pwd");
 		
-		// Récupérer image
+		// Récupérer et compresser image
 		byte[] picture = null;
 		Part filePart = request.getPart("picture");
 		if (filePart != null && filePart.getSize() > 0) {
 			InputStream fileStream = filePart.getInputStream();
-			picture = new byte[(int) filePart.getSize()];
-			fileStream.read(picture);
+			byte[] originalPicture = new byte[(int) filePart.getSize()];
+			fileStream.read(originalPicture);
 			fileStream.close();
+			picture = compressImage(originalPicture);
 		}
 		
 		// Convert String to Date
@@ -78,5 +84,33 @@ public class UserRegistrationController extends HttpServlet {
 		}
 
         response.sendRedirect(request.getContextPath() + "/home");
+	}
+	
+	private byte[] compressImage(byte[] imageData) {
+		try {
+			BufferedImage img = ImageIO.read(new ByteArrayInputStream(imageData));
+			if (img == null) return imageData;
+			
+			BufferedImage resized = new BufferedImage(150, 150, BufferedImage.TYPE_INT_RGB);
+			Graphics2D g2d = resized.createGraphics();
+			g2d.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,
+					java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+			g2d.drawImage(img, 0, 0, 150, 150, null);
+			g2d.dispose();
+			
+			ByteArrayOutputStream output = new ByteArrayOutputStream();
+			javax.imageio.ImageWriter writer = javax.imageio.ImageIO.getImageWritersByFormatName("jpg").next();
+			javax.imageio.ImageWriteParam writeParam = writer.getDefaultWriteParam();
+			writeParam.setCompressionMode(javax.imageio.ImageWriteParam.MODE_EXPLICIT);
+			writeParam.setCompressionQuality(0.90f);
+			
+			writer.setOutput(javax.imageio.ImageIO.createImageOutputStream(output));
+			writer.write(null, new javax.imageio.IIOImage(resized, null, null), writeParam);
+			writer.dispose();
+			
+			return output.toByteArray();
+		} catch (Exception e) {
+			return imageData;
+		}
 	}
 }

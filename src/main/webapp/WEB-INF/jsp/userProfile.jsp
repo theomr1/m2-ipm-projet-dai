@@ -31,55 +31,39 @@
                                 <% } %>
 
                                     <div class="profile-section">
-                                        <div class="profile-label">Prénom :</div>
-                                        <div class="profile-value">
-                                            <%= user.getPrenom() %>
+                                        <div class="profil-value">Prénom : <%= user.getPrenom() %>
                                         </div>
                                     </div>
 
                                     <div class="profile-section">
-                                        <div class="profile-label">Nom :</div>
-                                        <div class="profile-value">
-                                            <%= user.getNom() %>
+                                        <div class="profile-value">Nom : <%= user.getNom() %>
                                         </div>
                                     </div>
 
                                     <div class="profile-section">
-                                        <div class="profile-label">Email :</div>
-                                        <div class="profile-value">
-                                            <%= user.getMail() %>
+                                        <div class="profile-value">Email : <%= user.getMail() %>
                                         </div>
                                     </div>
 
                                     <div class="profile-section">
-                                        <div class="profile-label">Date de naissance :</div>
-                                        <div class="profile-value">
-                                            <% java.sql.Date dateNaissance=user.getDateNaissance(); if (dateNaissance
-                                                !=null) { SimpleDateFormat sdf=new SimpleDateFormat("dd/MM/yyyy");
+                                        <div class="profile-value">Date de naissance : <% java.sql.Date
+                                                dateNaissance=user.getDateNaissance(); if (dateNaissance !=null) {
+                                                SimpleDateFormat sdf=new SimpleDateFormat("dd/MM/yyyy");
                                                 out.print(sdf.format(new java.util.Date(dateNaissance.getTime()))); } %>
                                         </div>
                                     </div>
 
-                                    <% if (user.getRole() !=null) { %>
-                                        <div class="profile-section">
-                                            <div class="profile-label">Rôle :</div>
-                                            <div class="profile-value">
-                                                <%= user.getRole() %>
-                                            </div>
-                                        </div>
+                                    <div class="buttons">
+                                        <a href="${pageContext.request.contextPath}/home"
+                                            class="btn btn-secondary">Retour à l'accueil</a>
+                                    </div>
+
+                                    <% } else { %>
+                                        <p style="text-align: center; color: red;">Erreur : utilisateur non
+                                            trouvé. Veuillez <a
+                                                href="${pageContext.request.contextPath}/connection">vous
+                                                reconnecter</a>.</p>
                                         <% } %>
-
-                                            <div class="buttons">
-                                                <a href="${pageContext.request.contextPath}/home"
-                                                    class="btn btn-secondary">Retour à l'accueil</a>
-                                            </div>
-
-                                            <% } else { %>
-                                                <p style="text-align: center; color: red;">Erreur : utilisateur non
-                                                    trouvé. Veuillez <a
-                                                        href="${pageContext.request.contextPath}/connection">vous
-                                                        reconnecter</a>.</p>
-                                                <% } %>
                 </div>
             </body>
 
