@@ -30,26 +30,25 @@ public class UserRegistrationController extends HttpServlet {
 	private final String REGISTRATION_FORM = "/WEB-INF/jsp/createUserForm.jsp";
 	private final UserDao userDao = new UserDao();
 	 
-	 @Override
-	protected void 
-	doGet(HttpServletRequest request, HttpServletResponse response) 
+	@Override
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
 			throws ServletException, IOException {
-		 HttpSession s = request.getSession(true);
-		 User u = (User) s.getAttribute("user");
-		 
-		 if (u == null) {
-			 RequestDispatcher dispatcher = request.getRequestDispatcher(REGISTRATION_FORM);
-			 dispatcher.forward(request, response);
-		 } else {
-			 response.sendRedirect(request.getContextPath() + "/home");
-		 }
-
+		HttpSession s = request.getSession(true);
+		User u = (User) s.getAttribute("user");
+		
+		if (u == null) {
+			RequestDispatcher dispatcher = request.getRequestDispatcher(REGISTRATION_FORM);
+			dispatcher.forward(request, response);
+		} else {
+			response.sendRedirect(request.getContextPath() + "/home");
+		}
 	}
  
 	@Override
-	protected void 
-	doPost(HttpServletRequest request, HttpServletResponse response) 
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) 
 			throws ServletException, IOException {
+		String wrongMessage = "";
+		
 		HttpSession s = request.getSession(true);
 		
 		String prenom = request.getParameter("prenom");
@@ -76,14 +75,23 @@ public class UserRegistrationController extends HttpServlet {
 		User user = new User(prenom, nom, email, picture, pwd, realDateN);
 		User existingUser = userDao.getByEmail(email);
 		
-		if (existingUser != null) {
-			// the user exists, don't create it
-		} else {
-			userDao.create(user);
-			s.setAttribute("user", user);
+		if (pwd.length() < 8) {
+			wrongMessage = "Le mot de passe doit faire 8 caractères !";
 		}
-
-        response.sendRedirect(request.getContextPath() + "/home");
+		
+		if (existingUser != null) {
+			wrongMessage = "L'utilisateur existe déjà !";
+		}
+		
+		if (!wrongMessage.isEmpty()) {			
+			s.setAttribute("error_msg", wrongMessage);
+			request.getRequestDispatcher(REGISTRATION_FORM).forward(request, response);
+			return;
+		}
+		
+		userDao.create(user);
+		s.setAttribute("user", user);
+		response.sendRedirect(request.getContextPath() + "/home");
 	}
 	
 	private byte[] compressImage(byte[] imageData) {
