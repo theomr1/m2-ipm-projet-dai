@@ -6,6 +6,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 import javax.persistence.Table;
 
 import miage.utils.Hash;
@@ -26,7 +27,8 @@ public class User {
     
     private Date dateNaissance;
     
-    private String photo;
+    @Lob
+    private byte[] photo;
     
     private String mdp;
 
@@ -34,7 +36,7 @@ public class User {
 
     public User() {}
 
-    public User(String prenom, String nom, String mail, String photo, String motDePasse, Date dateN) {
+    public User(String prenom, String nom, String mail, byte[] photo, String motDePasse, Date dateN) {
         this.prenom = prenom;
         this.nom = nom;
         this.mail = mail;
@@ -70,11 +72,11 @@ public class User {
 		this.mail = mail;
 	}
 
-	public String getPhoto() {
+	public byte[] getPhoto() {
 		return photo;
 	}
 
-	public void setPhoto(String photo) {
+	public void setPhoto(byte[] photo) {
 		this.photo = photo;
 	}
 
