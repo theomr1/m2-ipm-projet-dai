@@ -27,7 +27,16 @@ public class SeanceDao {
     public void update(Seance obj) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
-            session.update(obj);
+            session.merge(obj);
+            t.commit();
+        }
+    }
+
+    public void setAppelFait(int idSeance, boolean value) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            Transaction t = session.beginTransaction();
+            Seance s = session.get(Seance.class, idSeance);
+            if (s != null) s.setAppelFait(value);
             t.commit();
         }
     }

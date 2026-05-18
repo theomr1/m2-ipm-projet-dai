@@ -32,9 +32,15 @@
                         <a href="${pageContext.request.contextPath}/seances">Séances</a> |
                         <a href="${pageContext.request.contextPath}/classes">Classes</a> |
                         <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
+
 						<c:if test="${sessionScope.user.getRole() == 'ADMIN'}">
 			            	<a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
 						</c:if>
+
+                        <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
+                        <c:if test="${sessionScope.user.role == 'ELEVEFI' || sessionScope.user.role == 'ELEVEFA'}">
+                            | <a href="${pageContext.request.contextPath}/justificatif">Mes absences</a>
+                        </c:if>
                     </p>
 
                     <h2>Séances (
