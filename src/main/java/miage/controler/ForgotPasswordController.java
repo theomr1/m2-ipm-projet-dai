@@ -18,8 +18,6 @@ import miage.metier.User;
 
 import miage.service.EmailService;
 
-
-
 @WebServlet(
 		name = "ForgotPassword", 
 		urlPatterns = "/forgot-password")

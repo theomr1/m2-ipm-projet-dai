@@ -2,6 +2,7 @@ package miage.controler;
 
 import java.io.IOException;
 import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -10,6 +11,9 @@ import miage.dao.GroupeDao;
 import miage.metier.Classe;
 import miage.metier.Groupe;
 
+@WebServlet(
+		name = "Groupe", 
+		urlPatterns = "/groupes")
 public class GroupeController extends HttpServlet {
 
     private final GroupeDao groupeDao = new GroupeDao();
