@@ -41,12 +41,13 @@ public class SeanceDao {
         }
     }
 
-    // JOIN FETCH loads enseignant and classe while session is open, avoiding LazyInitializationException
     public List<Seance> list() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
+            // DISTINCT avoids duplicate rows from the EAGER join on enseignant.
+            // classes and groupes (ManyToMany EAGER) are loaded via secondary selects.
             List<Seance> result = session.createQuery(
-                "SELECT s FROM Seance s LEFT JOIN FETCH s.enseignant LEFT JOIN FETCH s.classe",
+                "SELECT DISTINCT s FROM Seance s LEFT JOIN FETCH s.enseignant",
                 Seance.class
             ).list();
             session.getTransaction().commit();

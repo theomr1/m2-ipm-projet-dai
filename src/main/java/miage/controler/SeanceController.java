@@ -10,28 +10,30 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import miage.dao.ClasseDao;
+import miage.dao.GroupeDao;
 import miage.dao.HibernateUtil;
 import miage.dao.SeanceDao;
 import miage.metier.Classe;
+import miage.metier.Groupe;
 import miage.metier.Seance;
 import miage.metier.User;
 import org.hibernate.Session;
 
-@WebServlet(
-		name = "Séances", 
-		urlPatterns = "/seances")
+@WebServlet(name = "Seance", urlPatterns = "/seances")
 public class SeanceController extends HttpServlet {
 
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
 
     private final SeanceDao seanceDao = new SeanceDao();
     private final ClasseDao classeDao = new ClasseDao();
+    private final GroupeDao groupeDao = new GroupeDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setAttribute("seances", seanceDao.list());
         request.setAttribute("classes", classeDao.list());
+        request.setAttribute("groupes", groupeDao.list());
         request.setAttribute("utilisateurs", listUsers());
         request.getRequestDispatcher("/WEB-INF/jsp/seances.jsp").forward(request, response);
     }
@@ -52,9 +54,28 @@ public class SeanceController extends HttpServlet {
                 s.setEnseignant(getUser(Integer.parseInt(idEnseignant)));
             }
 
-            String idClasse = request.getParameter("idClasse");
-            if (idClasse != null && !idClasse.isEmpty()) {
-                s.setClasse(classeDao.read(Integer.parseInt(idClasse)));
+            String[] idClasses = request.getParameterValues("idClasses");
+            if (idClasses != null) {
+                for (String idClasse : idClasses) {
+                    if (!idClasse.isEmpty()) {
+                        Classe c = classeDao.read(Integer.parseInt(idClasse));
+                        if (c != null) s.getClasses().add(c);
+                    }
+                }
+            }
+
+            String[] idGroupes = request.getParameterValues("idGroupes");
+            if (idGroupes != null) {
+                for (String idGroupe : idGroupes) {
+                    if (!idGroupe.isEmpty()) {
+                        Groupe g = groupeDao.read(Integer.parseInt(idGroupe));
+                        if (g != null) {
+                            s.getGroupes().add(g);
+                            // Auto-associate the group's parent class
+                            if (g.getClasse() != null) s.getClasses().add(g.getClasse());
+                        }
+                    }
+                }
             }
 
             seanceDao.create(s);
