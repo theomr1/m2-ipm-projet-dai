@@ -31,8 +31,10 @@ public class UserController extends HttpServlet {
 	        request.setAttribute("utilisateurs", userDao.list());
 	        request.setAttribute("roles", Role.values());
 	        request.getRequestDispatcher("/WEB-INF/jsp/utilisateurs.jsp").forward(request, response);
+		 } else {
+			 // display unauthorized page
+			 request.getRequestDispatcher("/WEB-INF/jsp/unauthorized.jsp").forward(request, response);
 		 }
-		 // TODO : Else display unauthorized page
     }
 
     @Override
