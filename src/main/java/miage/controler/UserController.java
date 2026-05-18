@@ -25,16 +25,15 @@ public class UserController extends HttpServlet {
     	
 		 HttpSession s = request.getSession(true);
 		 User u = (User) s.getAttribute("user");
-
-		 // Can only access if admin
-		 if (u.getRole() == Role.ADMIN) {
-	        request.setAttribute("utilisateurs", userDao.list());
-	        request.setAttribute("roles", Role.values());
-	        request.getRequestDispatcher("/WEB-INF/jsp/utilisateurs.jsp").forward(request, response);
-		 } else {
-			 // display unauthorized page
-			 request.getRequestDispatcher("/WEB-INF/jsp/unauthorized.jsp").forward(request, response);
-		 }
+        
+		 if (u == null || u.getRole() != Role.ADMIN) {
+            request.getRequestDispatcher("/WEB-INF/jsp/unauthorized.jsp").forward(request, response);
+            return;
+        }
+        // Can only access if adm!n
+        request.setAttribute("utilisateurs", userDao.list());
+        request.setAttribute("roles", Role.values());
+        request.getRequestDispatcher("/WEB-INF/jsp/utilisateurs.jsp").forward(request, response);
     }
 
     @Override
