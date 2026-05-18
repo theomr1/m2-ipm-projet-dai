@@ -13,11 +13,10 @@ import miage.dao.ClasseDao;
 import miage.dao.HibernateUtil;
 import miage.metier.Classe;
 import miage.metier.User;
+import javax.servlet.annotation.WebServlet;
 import org.hibernate.Session;
 
-@WebServlet(
-		name = "DétailElevesClasse", 
-		urlPatterns = "/classe-eleves")
+@WebServlet(name = "ClasseEleves", urlPatterns = "/classe-eleves")
 public class ClasseElevesController extends HttpServlet {
 
     private final ClasseDao classeDao = new ClasseDao();

@@ -1,7 +1,6 @@
 package miage.dao;
 
 import java.util.List;
-import miage.metier.TestTable;
 import miage.metier.User;
 
 import org.hibernate.Session;
@@ -48,10 +47,10 @@ public class UserDao {
     }
 
     /*----- LIST ALL -----*/
-    public List<TestTable> list() {
+    public List<User> list() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
-            List<TestTable> result = session.createQuery("from User", TestTable.class).list();
+            List<User> result = session.createQuery("FROM User", User.class).list();
             session.getTransaction().commit();
             return result;
         }

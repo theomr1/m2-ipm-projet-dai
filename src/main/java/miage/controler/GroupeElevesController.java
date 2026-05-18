@@ -11,12 +11,11 @@ import javax.servlet.http.HttpServletResponse;
 import miage.dao.ClasseDao;
 import miage.dao.GroupeDao;
 import miage.metier.Classe;
+import javax.servlet.annotation.WebServlet;
 import miage.metier.Groupe;
 import miage.metier.User;
 
-@WebServlet(
-		name = "Groupe d'élèves", 
-		urlPatterns = "/groupe-eleves")
+@WebServlet(name = "GroupeEleves", urlPatterns = "/groupe-eleves")
 public class GroupeElevesController extends HttpServlet {
 
     private final GroupeDao groupeDao = new GroupeDao();

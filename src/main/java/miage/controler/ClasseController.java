@@ -10,9 +10,7 @@ import javax.servlet.http.HttpServletResponse;
 import miage.dao.ClasseDao;
 import miage.metier.Classe;
 
-@WebServlet(
-		name = "Classes", 
-		urlPatterns = "/classes")
+@WebServlet(name = "Classe", urlPatterns = "/classes")
 public class ClasseController extends HttpServlet {
 
     private final ClasseDao dao = new ClasseDao();

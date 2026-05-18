@@ -46,6 +46,16 @@ public class Classe {
     public void setEleves(Set<User> eleves) { this.eleves = eleves; }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Classe)) return false;
+        return idClasse != 0 && idClasse == ((Classe) o).idClasse;
+    }
+
+    @Override
+    public int hashCode() { return Integer.hashCode(idClasse); }
+
+    @Override
     public String toString() {
         return "Classe{id=" + idClasse + ", nom='" + nomClasse + "'}";
     }
