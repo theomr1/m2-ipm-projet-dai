@@ -16,7 +16,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private int idUtilisateur;
 
     private String prenom;
     
@@ -29,22 +29,22 @@ public class User {
     private String photo;
     
     private String mdp;
-    
+
     private Role role = null;
 
     public User() {}
 
-    public User(String prenom, String nom, String mail, String photo, String mdp, Date dateN) {
+    public User(String prenom, String nom, String mail, String photo, String motDePasse, Date dateN) {
         this.prenom = prenom;
         this.nom = nom;
         this.mail = mail;
         this.photo = photo;
-		this.mdp = Hash.hash(mdp);
+		this.mdp = Hash.hash(motDePasse);
 		this.dateNaissance = dateN;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public int getId() { return idUtilisateur; }
+    public void setId(int id) { this.idUtilisateur = id; }
 
     public String getPrenom() {
 		return prenom;
@@ -82,8 +82,8 @@ public class User {
 		return mdp;
 	}
 
-	public void setMdp(String mdp) {
-		this.mdp = mdp;
+	public void setMdp(String newMdp) {
+		this.mdp = newMdp;
 	}
 
 	public Role getRole() {
@@ -93,8 +93,6 @@ public class User {
 	public void setRole(Role role) {
 		this.role = role;
 	}
-	
-	
 
 	public Date getDateNaissance() {
 		return dateNaissance;
@@ -106,7 +104,7 @@ public class User {
 
 	@Override
 	public String toString() {
-		return "Utilisateur [id=" + id + ", prenom=" + prenom + ", nom=" + nom + ", mail=" + mail + ", photo=" + photo
-				+ ", mdp=" + mdp + "]";
-	}	
+		return "User [id=" + idUtilisateur + ", prenom=" + prenom + ", nom=" + nom + ", mail=" + mail + ", dateNaissance="
+				+ dateNaissance + ", photo=" + photo + ", mdp=" + mdp + ", role=" + role + "]";
+	}
 }
