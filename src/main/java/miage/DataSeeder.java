@@ -8,7 +8,10 @@ import javax.servlet.annotation.WebListener;
 import miage.dao.HibernateUtil;
 import miage.metier.Classe;
 import miage.metier.Groupe;
+import miage.metier.Justificatif;
+import miage.metier.Presence;
 import miage.metier.Seance;
+import miage.metier.StatutPresence;
 import miage.metier.User;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -18,6 +21,19 @@ public class DataSeeder implements ServletContextListener {
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
+        try (Session checkSession = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            checkSession.beginTransaction();
+            Long count = (Long) checkSession.createQuery("SELECT COUNT(u) FROM User u").uniqueResult();
+            checkSession.getTransaction().commit();
+            if (count != null && count > 0) {
+                System.out.println("[DataSeeder] Données déjà présentes (" + count + " users), skip.");
+                return;
+            }
+        } catch (Exception e) {
+            System.err.println("[DataSeeder] Erreur vérification : " + e.getMessage());
+            return;
+        }
+
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction tx = session.beginTransaction();
 
@@ -51,15 +67,54 @@ public class DataSeeder implements ServletContextListener {
             session.save(c1g2);
             session.save(c2g1);
 
-            // Séance
-            Seance s = new Seance();
-            s.setNomSeance("Maths TD1");
-            s.setEnseignant(admin);
-            s.setHeureDebut(LocalDateTime.of(2026, 5, 20, 9, 0));
-            s.setHeureFin(LocalDateTime.of(2026, 5, 20, 11, 0));
-            s.getClasses().add(c1);
-            s.getGroupes().add(c1g1);
-            session.save(s);
+            // Séances
+            Seance s1 = new Seance();
+            s1.setNomSeance("Maths TD1");
+            s1.setEnseignant(admin);
+            s1.setHeureDebut(LocalDateTime.of(2026, 5, 20, 9, 0));
+            s1.setHeureFin(LocalDateTime.of(2026, 5, 20, 11, 0));
+            s1.getClasses().add(c1);
+            s1.getGroupes().add(c1g1);
+            session.save(s1);
+
+            Seance s2 = new Seance();
+            s2.setNomSeance("Info TP1");
+            s2.setEnseignant(admin);
+            s2.setHeureDebut(LocalDateTime.of(2026, 5, 21, 14, 0));
+            s2.setHeureFin(LocalDateTime.of(2026, 5, 21, 16, 0));
+            s2.getClasses().add(c2);
+            s2.getGroupes().add(c2g1);
+            session.save(s2);
+
+            Seance s3 = new Seance();
+            s3.setNomSeance("Algo CM1");
+            s3.setEnseignant(admin);
+            s3.setHeureDebut(LocalDateTime.of(2026, 5, 22, 8, 0));
+            s3.setHeureFin(LocalDateTime.of(2026, 5, 22, 10, 0));
+            s3.getClasses().add(c1);
+            s3.getClasses().add(c2);
+            session.save(s3);
+
+            // Justificatifs (PDF simulé en bytes)
+            byte[] fakePdf = "%PDF-1.4 fake content".getBytes();
+            Justificatif j1 = new Justificatif("certificat_medical_carol.pdf", fakePdf,
+                    LocalDateTime.of(2026, 5, 22, 10, 30), carol);
+            Justificatif j2 = new Justificatif("justif_retard_bob.pdf", fakePdf,
+                    LocalDateTime.of(2026, 5, 20, 12, 0), bob);
+            session.save(j1);
+            session.save(j2);
+
+            // Présences — Maths TD1 (s1) : alice PRESENT, bob EN_RETARD avec justif
+            session.save(new Presence(alice, s1, StatutPresence.PRESENT, null, null));
+            session.save(new Presence(bob,   s1, StatutPresence.EN_RETARD, "Arrivé 15 min après le début", j2));
+
+            // Présences — Info TP1 (s2) : carol ABSENT avec justif médical
+            session.save(new Presence(carol, s2, StatutPresence.ABSENT, "Absence justifiée — certificat médical", j1));
+
+            // Présences — Algo CM1 (s3) : alice PRESENT, bob PRESENT, carol EN_RETARD sans justif
+            session.save(new Presence(alice, s3, StatutPresence.PRESENT, null, null));
+            session.save(new Presence(bob,   s3, StatutPresence.PRESENT, null, null));
+            session.save(new Presence(carol, s3, StatutPresence.EN_RETARD, "Problème de transport", null));
 
             tx.commit();
             System.out.println("[DataSeeder] Données de test insérées.");

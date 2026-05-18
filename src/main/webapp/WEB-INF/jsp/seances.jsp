@@ -108,9 +108,22 @@
                             <c:otherwise>—</c:otherwise>
                         </c:choose>
                     </td>
-                    <td>${s.appelFait ? 'Oui' : 'Non'}</td>
                     <td>
-                        <form method="post" action="${pageContext.request.contextPath}/seances">
+                        <c:choose>
+                            <c:when test="${s.appelFait}">
+                                <span style="color: green;">✓ Fait</span>
+                            </c:when>
+                            <c:otherwise>
+                                <span style="color: gray;">Non</span>
+                            </c:otherwise>
+                        </c:choose>
+                    </td>
+                    <td>
+                        <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}">
+                            ${s.appelFait ? 'Modifier l\'appel' : 'Faire l\'appel'}
+                        </a>
+                        &nbsp;
+                        <form method="post" action="${pageContext.request.contextPath}/seances" style="display:inline;">
                             <input type="hidden" name="action" value="delete"/>
                             <input type="hidden" name="id" value="${s.idSeance}"/>
                             <button type="submit">Supprimer</button>
