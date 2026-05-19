@@ -67,4 +67,9 @@ public class UserDao {
             return results.isEmpty() ? null : results.get(0);
         }
     }
+
+	public User getUser(int int1) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
