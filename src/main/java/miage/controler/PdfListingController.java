@@ -1,7 +1,8 @@
 package miage.controler;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
@@ -24,6 +25,7 @@ import com.itextpdf.text.pdf.PdfWriter;
 import miage.dao.PresenceDao;
 import miage.metier.Presence;
 import miage.metier.Role;
+import miage.metier.StatutPresence;
 import miage.metier.User;
 
 @WebServlet(name = "ListingPdf", urlPatterns = "/scolarite/listing-pdf")
@@ -41,18 +43,34 @@ public class PdfListingController extends HttpServlet {
             return;
         }
 
-        int year;
-        int month;
-        try {
-            year = Integer.parseInt(request.getParameter("year"));
-            month = Integer.parseInt(request.getParameter("month"));
-        } catch (Exception e) {
-            year = LocalDateTime.now().getYear();
-            month = LocalDateTime.now().getMonthValue();
+        Integer etudiantId = null;
+        String etudiantIdParam = request.getParameter("etudiantId");
+        if (etudiantIdParam != null && !etudiantIdParam.trim().isEmpty()) {
+            etudiantId = Integer.parseInt(etudiantIdParam);
+        }
+
+        String cours = request.getParameter("cours");
+
+        LocalDate jour = null;
+        String jourParam = request.getParameter("jour");
+        if (jourParam != null && !jourParam.trim().isEmpty()) {
+            jour = LocalDate.parse(jourParam);
+        }
+
+        YearMonth mois = null;
+        String moisParam = request.getParameter("mois");
+        if (moisParam != null && !moisParam.trim().isEmpty()) {
+            mois = YearMonth.parse(moisParam);
+        }
+
+        StatutPresence statut = null;
+        String statutParam = request.getParameter("statut");
+        if (statutParam != null && !statutParam.trim().isEmpty()) {
+            statut = StatutPresence.valueOf(statutParam);
         }
 
         response.setContentType("application/pdf");
-        response.setHeader("Content-Disposition", "attachment; filename=\"listing_presence_alternants_" + year + "_" + String.format("%02d", month) + ".pdf\"");
+        response.setHeader("Content-Disposition", "attachment; filename=\"listing_presence_personnalise.pdf\"");
 
         try {
             Document document = new Document();
@@ -60,15 +78,15 @@ public class PdfListingController extends HttpServlet {
             document.open();
 
             Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16);
-            Paragraph title = new Paragraph("Listing mensuel de présence des alternants (FCV2A) - " + String.format("%02d", month) + "/" + year, titleFont);
+            Paragraph title = new Paragraph("Listing de présence personnalisé", titleFont);
             title.setAlignment(Element.ALIGN_CENTER);
             title.setSpacingAfter(20);
             document.add(title);
 
-            List<Presence> presences = presenceDao.listByRoleAndMonth(Role.ELEVEFA, year, month);
+            List<Presence> presences = presenceDao.listByFilters(etudiantId, cours, jour, mois, statut);
 
             if (presences.isEmpty()) {
-                document.add(new Paragraph("Aucune présence enregistrée pour les alternants ce mois-ci."));
+                document.add(new Paragraph("Aucune présence enregistrée correspondant à ces filtres."));
             } else {
                 PdfPTable table = new PdfPTable(6);
                 table.setWidthPercentage(100);

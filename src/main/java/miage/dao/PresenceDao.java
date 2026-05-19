@@ -131,4 +131,43 @@ public class PresenceDao {
         }
         return filtered;
     }
+
+    public List<Presence> listByFilters(Integer etudiantId, String cours, java.time.LocalDate jour, java.time.YearMonth mois, miage.metier.StatutPresence statut) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            StringBuilder hql = new StringBuilder("SELECT DISTINCT p FROM Presence p LEFT JOIN FETCH p.etudiant LEFT JOIN FETCH p.seance LEFT JOIN FETCH p.justificatif WHERE 1=1");
+            
+            if (etudiantId != null) {
+                hql.append(" AND p.etudiant.idUtilisateur = :etudiantId");
+            }
+            if (statut != null) {
+                hql.append(" AND p.statut = :statut");
+            }
+            if (cours != null && !cours.trim().isEmpty()) {
+                hql.append(" AND lower(p.seance.nomSeance) LIKE :cours");
+            }
+            hql.append(" ORDER BY p.seance.heureDebut DESC, p.etudiant.nom, p.etudiant.prenom");
+            
+            org.hibernate.query.Query<Presence> query = session.createQuery(hql.toString(), Presence.class);
+            
+            if (etudiantId != null) query.setParameter("etudiantId", etudiantId);
+            if (statut != null) query.setParameter("statut", statut);
+            if (cours != null && !cours.trim().isEmpty()) query.setParameter("cours", "%" + cours.trim().toLowerCase() + "%");
+            
+            List<Presence> result = query.list();
+            session.getTransaction().commit();
+
+            if (jour != null || mois != null) {
+                result.removeIf(p -> {
+                    if (p.getSeance() == null || p.getSeance().getHeureDebut() == null) return true;
+                    java.time.LocalDateTime dt = p.getSeance().getHeureDebut();
+                    boolean matchJour = (jour == null) || dt.toLocalDate().equals(jour);
+                    boolean matchMois = (mois == null) || (dt.getYear() == mois.getYear() && dt.getMonth() == mois.getMonth());
+                    
+                    return !(matchJour && matchMois);
+                });
+            }
+            return result;
+        }
+    }
 }
