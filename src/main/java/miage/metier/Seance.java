@@ -22,8 +22,6 @@ public class Seance {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idSeance;
 
-    private String nomSeance;
-
     private boolean appelFait = false;
 
     private LocalDateTime heureDebut;
@@ -59,19 +57,6 @@ public class Seance {
     public int getIdSeance() { return idSeance; }
     public void setIdSeance(int idSeance) { this.idSeance = idSeance; }
 
-    public String getNomSeance() { return nomSeance; }
-    
-    public void setNomSeance(String nomSeance) { 
-    	Cours c = this.getCours();
-    	
-        if (c != null && nomSeance.isEmpty()) {
-        	this.setNomSeance(c.getNomCours());
-        } else {        		
-        	this.nomSeance = nomSeance; 
-        }
-        
-    }
-
     public boolean isAppelFait() { return appelFait; }
     public void setAppelFait(boolean appelFait) { this.appelFait = appelFait; }
 
@@ -101,6 +86,11 @@ public class Seance {
 	
     @Override
     public String toString() {
-        return "Seance{id=" + idSeance + ", nom='" + nomSeance + "', debut=" + heureDebut + "}";
+    	Cours c = this.getCours();
+    	String nomCours = "";
+    	if (c != null) {
+    		nomCours = c.getNomCours();
+    	}
+        return "Seance{id=" + idSeance + ", cours='" + nomCours + "', debut=" + heureDebut + "}";
     }
 }

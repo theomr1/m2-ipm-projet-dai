@@ -69,7 +69,6 @@ public class SeanceController extends HttpServlet {
 
         if ("create".equals(action)) {
             Seance s = new Seance();
-            s.setNomSeance(request.getParameter("nomSeance"));
             s.setHeureDebut(parseDateTime(request.getParameter("heureDebut")));
             s.setHeureFin(parseDateTime(request.getParameter("heureFin")));
 
@@ -81,6 +80,11 @@ public class SeanceController extends HttpServlet {
             if (idCours != null && !idCours.isEmpty()) {
                 Cours c = coursDao.read(Integer.parseInt(idCours));
                 if (c != null) s.setCours(c);
+            }
+            
+            if (s.getCours() == null) {
+                response.sendRedirect(request.getContextPath() + "/seances");
+                return;
             }
 
             String[] idClasses = request.getParameterValues("idClasses");

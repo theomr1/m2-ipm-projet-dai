@@ -51,7 +51,7 @@
                 <tbody>
                     <c:forEach var="p" items="${presences}">
                         <tr>
-                            <td>${p.seance.nomSeance}</td>
+                            <td>${p.seance.getCours() == null ? "" : p.seance.getCours().getNomCours()}</td>
                             <td>${p.seance.heureDebut}</td>
                             <td>
                                 <c:choose>
@@ -184,7 +184,7 @@
                             <option value="">-- Choisir une séance --</option>
                             <c:forEach var="s" items="${seancesAVenir}">
                                 <option value="${s.idSeance}">
-                                    ${s.nomSeance} — ${s.heureDebut}
+                                    ${s.getCours() == null ? "" : s.getCours().getNomCours()} — ${s.heureDebut}
                                 </option>
                             </c:forEach>
                         </select>

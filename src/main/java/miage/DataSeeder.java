@@ -7,6 +7,7 @@ import javax.servlet.ServletContextListener;
 import javax.servlet.annotation.WebListener;
 import miage.dao.HibernateUtil;
 import miage.metier.Classe;
+import miage.metier.Cours;
 import miage.metier.Groupe;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
@@ -62,7 +63,15 @@ public class DataSeeder implements ServletContextListener {
             Groupe g2 = new Groupe("Groupe B", c1);
             g2.getEleves().add(bob);
             s.save(g1); s.save(g2);
-
+            
+            Cours c_maths = new Cours();
+            c_maths.setNomCours("Mathématiques");
+            s.save(c_maths);
+            
+            Cours c_sql = new Cours();
+            c_sql.setNomCours("SQL");
+            s.save(c_sql);
+            
             byte[] pdf = "%PDF-1.4 fake".getBytes();
 
             // ── 5 séances de 3h réparties sur 3 semaines ─────────────────────────
@@ -72,23 +81,23 @@ public class DataSeeder implements ServletContextListener {
             //  Semaine 3  (26 mai)     —  S5 à venir, aucun appel
 
             // S1 — Lun 12/05, 9h-12h
-            Seance s1 = seance("Algorithmes – S1", prof, 2026,5,12, 9,0,12,0, true);
+            Seance s1 = seance(c_maths, prof, 2026,5,12, 9,0,12,0, true);
             s1.getClasses().add(c1); s.save(s1);
 
             // S2 — Mer 14/05, 14h-17h
-            Seance s2 = seance("Architecture – S2", prof, 2026,5,14,14,0,17,0, true);
+            Seance s2 = seance(c_maths, prof, 2026,5,14,14,0,17,0, true);
             s2.getClasses().add(c1); s2.getGroupes().add(g1); s.save(s2);
 
             // S3 — Lun 19/05, 9h-12h
-            Seance s3 = seance("Maths Discrètes – S3", prof, 2026,5,19, 9,0,12,0, true);
+            Seance s3 = seance(c_sql, prof, 2026,5,19, 9,0,12,0, true);
             s3.getClasses().add(c1); s.save(s3);
 
             // S4 — Mer 21/05, 14h-17h  (appel à prendre)
-            Seance s4 = seance("POO – S4", prof, 2026,5,21,14,0,17,0, false);
+            Seance s4 = seance(c_sql, prof, 2026,5,21,14,0,17,0, false);
             s4.getClasses().add(c1); s4.getGroupes().add(g1); s.save(s4);
 
             // S5 — Lun 26/05, 9h-12h  (à venir)
-            Seance s5 = seance("Méthodes Agiles – S5", prof, 2026,5,26, 9,0,12,0, false);
+            Seance s5 = seance(c_sql, prof, 2026,5,26, 9,0,12,0, false);
             s5.getClasses().add(c1); s.save(s5);
 
             // ── Présences S1 (Algo 12/05) ─────────────────────────────────────────
@@ -127,8 +136,8 @@ public class DataSeeder implements ServletContextListener {
                 pdf, "hospitalisation_21_26mai.pdf"
             );
             decl.setValidation(StatutValidation.VALIDE);
-            s.save(decl);
-
+            s.save(decl);            
+            
             tx.commit();
             System.out.println("[DataSeeder] OK — 5 séances, 3 semaines, 5 utilisateurs.");
         } catch (Exception e) {
@@ -146,11 +155,11 @@ public class DataSeeder implements ServletContextListener {
         return u;
     }
 
-    private static Seance seance(String nom, User teacher,
+    private static Seance seance(Cours cours, User teacher,
                                   int y, int mo, int d, int hd, int md, int hf, int mf,
                                   boolean appelFait) {
         Seance s = new Seance();
-        s.setNomSeance(nom);
+        s.setCours(cours);
         s.setEnseignant(teacher);
         s.setHeureDebut(LocalDateTime.of(y, mo, d, hd, md));
         s.setHeureFin(LocalDateTime.of(y, mo, d, hf, mf));

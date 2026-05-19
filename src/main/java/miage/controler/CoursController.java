@@ -9,6 +9,8 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
 import miage.dao.ClasseDao;
 import miage.dao.CoursDao;
 import miage.dao.GroupeDao;
@@ -18,6 +20,7 @@ import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.Cours;
 import miage.metier.Groupe;
+import miage.metier.Role;
 import miage.metier.Seance;
 import miage.metier.User;
 import org.hibernate.Session;
@@ -36,6 +39,14 @@ public class CoursController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+    	HttpSession s = request.getSession(true);
+    	User u = (User) s.getAttribute("user");
+    	
+    	if (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE) {
+    		response.sendRedirect(request.getContextPath() + "/home");
+    		return;
+    	}
+    	
         request.setAttribute("seances", seanceDao.list());
         request.setAttribute("classes", classeDao.list());
         request.setAttribute("groupes", groupeDao.list());
@@ -48,6 +59,14 @@ public class CoursController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+    	HttpSession s = request.getSession(true);
+    	User u = (User) s.getAttribute("user");
+    	
+    	if (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE) {
+    		response.sendRedirect(request.getContextPath() + "/home");
+    		return;
+    	}
+    	
         String action = request.getParameter("action");
         String nomCours = request.getParameter("nomCours");
         String idCours = request.getParameter("idCours");

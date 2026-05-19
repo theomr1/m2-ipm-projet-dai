@@ -21,10 +21,6 @@
         <input type="hidden" name="action" value="create"/>
 
         <p>
-            <label>Nom de la séance<br/>
-            <input type="text" name="nomSeance" placeholder="ex: Mathématiques TD" required/></label>
-        </p>
-        <p>
             <label>Heure de début<br/>
             <input type="datetime-local" name="heureDebut" required/></label>
             &nbsp;&nbsp;
@@ -83,14 +79,13 @@
     <table border="1" cellpadding="8">
         <thead>
             <tr>
-                <th>Nom</th><th>Cours</th><th>Début</th><th>Fin</th><th>Enseignant</th>
+                <th>Cours</th><th>Début</th><th>Fin</th><th>Enseignant</th>
                 <th>Classes</th><th>Groupes</th><th>Appel</th><th></th>
             </tr>
         </thead>
         <tbody>
             <c:forEach var="s" items="${seances}">
                 <tr>
-                    <td>${s.nomSeance}</td>
                     <td>
                         <c:choose>
                             <c:when test="${not empty s.cours}">${s.cours.nomCours}</c:when>

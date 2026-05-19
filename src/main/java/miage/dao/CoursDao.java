@@ -1,5 +1,6 @@
 package miage.dao;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import miage.metier.Cours;
@@ -72,19 +73,37 @@ public class CoursDao {
     }
 
     public List<Cours> list() {
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+        Session session = HibernateUtil.getSessionFactory().getCurrentSession();
+        try {
             session.beginTransaction();
 
-            List<Cours> result = session.createQuery(
-                "SELECT DISTINCT c FROM Cours c LEFT JOIN FETCH c.seances WHERE actif = true",
+            List<Cours> ids = session.createQuery(
+                "SELECT c FROM Cours c WHERE c.actif = true",
                 Cours.class
             ).list();
 
+            if (ids.isEmpty()) {
+                session.getTransaction().commit();
+                return new ArrayList<>();
+            }
+
+            List<Cours> result = session.createQuery(
+                "SELECT DISTINCT c FROM Cours c LEFT JOIN FETCH c.seances WHERE c.idCours IN (:ids)",
+                Cours.class
+            )
+            .setHint("hibernate.query.passDistinctThrough", false)
+            .setParameter("ids", ids)
+            .list();
+
             session.getTransaction().commit();
-            return result;
+            return ids;
+        } catch (Exception e) {
+            if (session.getTransaction() != null && session.getTransaction().isActive()) {
+                session.getTransaction().rollback();
+            }
+            throw e;
         }
-    }
-    
+    }    
     public void setActif(int id, boolean actif) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();

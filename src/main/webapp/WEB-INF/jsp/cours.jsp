@@ -48,7 +48,6 @@
     <table border="1" cellpadding="8">
         <thead>
             <tr>
-                <th>Nom du cours</th>
                 <th>Séances associées</th>
                 <th>Statut</th>
             </tr>
@@ -82,8 +81,7 @@
                                     <ul class="seances-list">
                                         <c:forEach var="s" items="${c.seances}">
                                             <li>
-                                                <strong>${s.nomSeance}</strong>
-                                                — ${s.heureDebut} → ${s.heureFin}
+                                                ${s.heureDebut} → ${s.heureFin}
                                                 <c:if test="${not empty s.enseignant}">
                                                     (${s.enseignant.prenom} ${s.enseignant.nom})
                                                 </c:if>
