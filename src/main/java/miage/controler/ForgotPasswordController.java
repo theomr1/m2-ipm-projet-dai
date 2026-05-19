@@ -44,9 +44,9 @@ public class ForgotPasswordController extends HttpServlet {
         // Retrieve the email to send the link
         String userEmail = request.getParameter("email");
         
-        if (userEmail == null || userEmail.trim().isEmpty()) {
+        if (userEmail == null || userEmail.trim().isEmpty() || !EmailService.isAValidEmail(userEmail)) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            response.getWriter().write("Error: Email address is required.");
+            response.getWriter().write("Error: Valid email address is required.");
             return;
         }
         

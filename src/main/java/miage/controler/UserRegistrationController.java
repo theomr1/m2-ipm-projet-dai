@@ -21,6 +21,7 @@ import javax.servlet.http.Part;
 
 import miage.dao.UserDao;
 import miage.metier.User;
+import miage.service.EmailService;
 
 @WebServlet(
 		name = "UserRegistration", 
@@ -79,9 +80,14 @@ public class UserRegistrationController extends HttpServlet {
 			wrongMessage = "Le mot de passe doit faire 8 caractères !";
 		}
 		
+		if (!EmailService.isAValidEmail(email)) {
+			wrongMessage = "L'email est invalide !";
+		}
+		
 		if (existingUser != null) {
 			wrongMessage = "L'utilisateur existe déjà !";
 		}
+		
 		
 		if (!wrongMessage.isEmpty()) {			
 			s.setAttribute("error_msg", wrongMessage);
