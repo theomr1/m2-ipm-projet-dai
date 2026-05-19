@@ -42,7 +42,7 @@ public class CoursController extends HttpServlet {
     	HttpSession s = request.getSession(true);
     	User u = (User) s.getAttribute("user");
     	
-    	if (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE) {
+    	if (u == null || (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE)) {
     		response.sendRedirect(request.getContextPath() + "/home");
     		return;
     	}
@@ -62,7 +62,7 @@ public class CoursController extends HttpServlet {
     	HttpSession s = request.getSession(true);
     	User u = (User) s.getAttribute("user");
     	
-    	if (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE) {
+    	if (u == null || (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE)) {
     		response.sendRedirect(request.getContextPath() + "/home");
     		return;
     	}
