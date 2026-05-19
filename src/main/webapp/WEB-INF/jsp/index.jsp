@@ -51,8 +51,8 @@
                                                 href="${pageContext.request.contextPath}/gestion-justificatifs">Justificatifs</a>
                                         </c:when>
                                         <c:when test="${roleName == 'SCOLARITE'}">
-                                            | <a
-                                                href="${pageContext.request.contextPath}/gestion-justificatifs">Justificatifs</a>
+                                            | <a href="${pageContext.request.contextPath}/gestion-justificatifs">Justificatifs</a>
+                                            | <a href="${pageContext.request.contextPath}/scolarite/listing-pdf?year=<%= java.time.LocalDateTime.now().getYear() %>&amp;month=<%= java.time.LocalDateTime.now().getMonthValue() %>">Listing FCV2A</a>
                                         </c:when>
                                         <c:when test="${roleName == 'ENSEIGNANT'}">
                                             | <a href="${pageContext.request.contextPath}/seances">Mes séances</a>
