@@ -121,7 +121,6 @@ public class PresenceDao {
     }
 
     public List<Presence> listWithJustificatifByStatut(StatutValidation statut) {
-        // Filter in Java to avoid enum parameter binding issue with ClassicQueryTranslatorFactory
         List<Presence> all = listWithJustificatif();
         List<Presence> filtered = new java.util.ArrayList<>();
         for (Presence p : all) {
@@ -132,6 +131,43 @@ public class PresenceDao {
         return filtered;
     }
 
+    public Presence findBySeanceAndEtudiant(int idSeance, int idEtudiant) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            Presence result = session.createQuery(
+          
+                "FROM Presence p WHERE p.seance.idSeance = :idSeance AND p.etudiant.id = :idEtudiant", 
+                Presence.class
+            )
+            .setParameter("idSeance", idSeance)
+            .setParameter("idEtudiant", idEtudiant)
+            .uniqueResult();
+            session.getTransaction().commit();
+            return result;
+        }
+    }
+
+    public void deleteBySeanceAndEtudiant(int idSeance, int idEtudiant) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            Transaction t = session.beginTransaction();
+            
+
+            Presence presenceASupprimer = session.createQuery(
+                "FROM Presence p WHERE p.seance.idSeance = :idSeance AND p.etudiant.id = :idEtudiant", 
+                Presence.class
+            )
+            .setParameter("idSeance", idSeance)
+            .setParameter("idEtudiant", idEtudiant)
+            .uniqueResult();
+            
+            if (presenceASupprimer != null) {
+                session.delete(presenceASupprimer);
+            }
+            
+            t.commit();
+        }
+    }
+    
     public List<Presence> listByFilters(Integer etudiantId, String cours, java.time.LocalDate jour, java.time.YearMonth mois, miage.metier.StatutPresence statut) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
