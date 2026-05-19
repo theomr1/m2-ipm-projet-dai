@@ -40,7 +40,7 @@ public class GestionEtudiantPonctuelController extends HttpServlet {
                     Presence p = new Presence();
                     p.setEtudiant(etudiant);
                     p.setSeance(seance);
-                    p.setStatut(StatutPresence.PRESENT); // Statut initial par défaut
+                    p.setStatut(StatutPresence.PRESENT); 
                     p.setAnnotation("changement de groupe"); 
                     
                     presenceDao.create(p);
@@ -50,7 +50,7 @@ public class GestionEtudiantPonctuelController extends HttpServlet {
             presenceDao.deleteBySeanceAndEtudiant(idSeance, idEtudiant);
         }
 
-        // Redirection vers TON contrôleur d'appel existant pour rafraîchir la page
+
         response.sendRedirect(request.getContextPath() + "/appel?idSeance=" + idSeance);
     }
 }

@@ -117,7 +117,8 @@ public class PresenceDao {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
             Presence result = session.createQuery(
-                "FROM Presence p WHERE p.seance.idSeance = :idSeance AND p.etudiant.idUtilisateur = :idEtudiant", 
+          
+                "FROM Presence p WHERE p.seance.idSeance = :idSeance AND p.etudiant.id = :idEtudiant", 
                 Presence.class
             )
             .setParameter("idSeance", idSeance)
@@ -132,16 +133,15 @@ public class PresenceDao {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
             
-            // 1. On récupère d'abord l'objet Presence avec un simple FROM (autorisé par Hibernate)
+
             Presence presenceASupprimer = session.createQuery(
-                "FROM Presence p WHERE p.seance.idSeance = :idSeance AND p.etudiant.idUtilisateur = :idEtudiant", 
+                "FROM Presence p WHERE p.seance.idSeance = :idSeance AND p.etudiant.id = :idEtudiant", 
                 Presence.class
             )
             .setParameter("idSeance", idSeance)
             .setParameter("idEtudiant", idEtudiant)
             .uniqueResult();
             
-            // 2. Si on trouve bien l'étudiant dans la liste ponctuelle, on le supprime proprement
             if (presenceASupprimer != null) {
                 session.delete(presenceASupprimer);
             }
