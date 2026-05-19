@@ -1,6 +1,7 @@
 package miage.controler;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -12,13 +13,16 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import miage.dao.JustificatifDao;
 import miage.dao.PresenceDao;
 import miage.dao.SeanceDao;
 import miage.dao.UserDao;
 import miage.metier.Classe;
+import miage.metier.Justificatif;
 import miage.metier.Presence;
 import miage.metier.Seance;
 import miage.metier.StatutPresence;
+import miage.metier.StatutValidation;
 import miage.metier.User;
 
 @WebServlet(name = "Appel", urlPatterns = "/appel")
@@ -27,6 +31,7 @@ public class AppelController extends HttpServlet {
     private final SeanceDao seanceDao = new SeanceDao();
     private final PresenceDao presenceDao = new PresenceDao();
     private final UserDao userDao = new UserDao();
+    private final JustificatifDao justificatifDao = new JustificatifDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -34,6 +39,13 @@ public class AppelController extends HttpServlet {
         HttpSession httpSession = request.getSession(false);
         if (httpSession == null || httpSession.getAttribute("user") == null) {
             response.sendRedirect(request.getContextPath() + "/connection");
+            return;
+        }
+
+        User caller = (User) httpSession.getAttribute("user");
+        if (caller != null && (caller.getRole() == miage.metier.Role.ELEVEFI
+                || caller.getRole() == miage.metier.Role.ELEVEFA)) {
+            response.sendRedirect(request.getContextPath() + "/home");
             return;
         }
 
@@ -60,9 +72,13 @@ public class AppelController extends HttpServlet {
             presenceMap.put(p.getEtudiant().getId(), p);
         }
 
+        // Build a map of validated declarations covering this seance for each student
+        Map<Integer, Justificatif> declarationMap = buildDeclarationMap(etudiants, seance);
+
         request.setAttribute("seance", seance);
         request.setAttribute("etudiants", etudiants);
         request.setAttribute("presenceMap", presenceMap);
+        request.setAttribute("declarationMap", declarationMap);
         request.getRequestDispatcher("/WEB-INF/jsp/appel.jsp").forward(request, response);
     }
 
@@ -99,20 +115,64 @@ public class AppelController extends HttpServlet {
                 StatutPresence statut = StatutPresence.valueOf(statutStr);
                 String annotationVal = (annotation != null && !annotation.trim().isEmpty()) ? annotation.trim() : null;
 
+                // Find a validated declaration for this student covering this seance
+                User etudiant = (presenceMap.containsKey(idEtudiant))
+                        ? presenceMap.get(idEtudiant).getEtudiant()
+                        : userDao.read(idEtudiant);
+
+                Justificatif declaration = findDeclaration(etudiant, seance);
+
                 if (presenceMap.containsKey(idEtudiant)) {
                     Presence p = presenceMap.get(idEtudiant);
                     p.setStatut(statut);
                     p.setAnnotation(annotationVal);
+                    // Auto-link declaration if student is absent and no justificatif yet
+                    if (statut == StatutPresence.ABSENT && p.getJustificatif() == null && declaration != null) {
+                        p.setJustificatif(declaration);
+                    }
                     presenceDao.update(p);
                 } else {
-                    User etudiant = userDao.read(idEtudiant);
-                    presenceDao.create(new Presence(etudiant, seance, statut, annotationVal, null));
+                    Justificatif justif = (statut == StatutPresence.ABSENT && declaration != null) ? declaration : null;
+                    presenceDao.create(new Presence(etudiant, seance, statut, annotationVal, justif));
                 }
             }
         }
 
         seanceDao.setAppelFait(idSeance, true);
-
         response.sendRedirect(request.getContextPath() + "/seances");
+    }
+
+    private Map<Integer, Justificatif> buildDeclarationMap(Set<User> etudiants, Seance seance) {
+        Map<Integer, Justificatif> map = new HashMap<>();
+        List<Justificatif> allDeclarations = justificatifDao.listAllDeclarations();
+        for (Justificatif j : allDeclarations) {
+            if (j.getValidation() != StatutValidation.VALIDE) continue;
+            int etudiantId = j.getEtudiant().getId();
+            if (map.containsKey(etudiantId)) continue;
+            for (User e : etudiants) {
+                if (e.getId() == etudiantId && overlapsSeance(j, seance)) {
+                    map.put(etudiantId, j);
+                    break;
+                }
+            }
+        }
+        return map;
+    }
+
+    private Justificatif findDeclaration(User etudiant, Seance seance) {
+        List<Justificatif> declarations = justificatifDao.listDeclarationsByEtudiant(etudiant);
+        for (Justificatif j : declarations) {
+            if (j.getValidation() == StatutValidation.VALIDE && overlapsSeance(j, seance)) {
+                return j;
+            }
+        }
+        return null;
+    }
+
+    private boolean overlapsSeance(Justificatif j, Seance seance) {
+        if (j.getDateDebut() == null || j.getDateFin() == null) return false;
+        if (seance.getHeureDebut() == null) return false;
+        LocalDateTime seanceFin = seance.getHeureFin() != null ? seance.getHeureFin() : seance.getHeureDebut();
+        return !j.getDateDebut().isAfter(seanceFin) && !j.getDateFin().isBefore(seance.getHeureDebut());
     }
 }

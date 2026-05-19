@@ -16,6 +16,7 @@
 
     <h2>Gestion des séances</h2>
 
+    <c:if test="${not readOnly}">
     <form method="post" action="${pageContext.request.contextPath}/seances">
         <input type="hidden" name="action" value="create"/>
 
@@ -67,6 +68,7 @@
 
         <p><button type="submit">Créer la séance</button></p>
     </form>
+    </c:if>
 
     <h3>Séances existantes</h3>
     <table border="1" cellpadding="8">
@@ -122,12 +124,14 @@
                         <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}">
                             ${s.appelFait ? 'Modifier l\'appel' : 'Faire l\'appel'}
                         </a>
+                        <c:if test="${not readOnly}">
                         &nbsp;
                         <form method="post" action="${pageContext.request.contextPath}/seances" style="display:inline;">
                             <input type="hidden" name="action" value="delete"/>
                             <input type="hidden" name="id" value="${s.idSeance}"/>
                             <button type="submit">Supprimer</button>
                         </form>
+                        </c:if>
                     </td>
                 </tr>
             </c:forEach>

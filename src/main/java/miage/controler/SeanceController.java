@@ -9,12 +9,14 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import miage.dao.ClasseDao;
 import miage.dao.GroupeDao;
 import miage.dao.HibernateUtil;
 import miage.dao.SeanceDao;
 import miage.metier.Classe;
 import miage.metier.Groupe;
+import miage.metier.Role;
 import miage.metier.Seance;
 import miage.metier.User;
 import org.hibernate.Session;
@@ -31,6 +33,17 @@ public class SeanceController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        User user = authenticated(request, response);
+        if (user == null) return;
+
+        // Élèves n'ont pas accès aux séances
+        if (isEleve(user)) {
+            response.sendRedirect(request.getContextPath() + "/home");
+            return;
+        }
+
+        boolean readOnly = user.getRole() == Role.SCOLARITE;
+        request.setAttribute("readOnly", readOnly);
         request.setAttribute("seances", seanceDao.list());
         request.setAttribute("classes", classeDao.list());
         request.setAttribute("groupes", groupeDao.list());
@@ -41,6 +54,15 @@ public class SeanceController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        User user = authenticated(request, response);
+        if (user == null) return;
+
+        // Seuls ADMIN et ENSEIGNANT peuvent modifier
+        if (user.getRole() != Role.ADMIN && user.getRole() != Role.ENSEIGNANT) {
+            response.sendRedirect(request.getContextPath() + "/seances");
+            return;
+        }
+
         String action = request.getParameter("action");
 
         if ("create".equals(action)) {
@@ -50,15 +72,14 @@ public class SeanceController extends HttpServlet {
             s.setHeureFin(parseDateTime(request.getParameter("heureFin")));
 
             String idEnseignant = request.getParameter("idEnseignant");
-            if (idEnseignant != null && !idEnseignant.isEmpty()) {
+            if (idEnseignant != null && !idEnseignant.isEmpty())
                 s.setEnseignant(getUser(Integer.parseInt(idEnseignant)));
-            }
 
             String[] idClasses = request.getParameterValues("idClasses");
             if (idClasses != null) {
-                for (String idClasse : idClasses) {
-                    if (!idClasse.isEmpty()) {
-                        Classe c = classeDao.read(Integer.parseInt(idClasse));
+                for (String id : idClasses) {
+                    if (!id.isEmpty()) {
+                        Classe c = classeDao.read(Integer.parseInt(id));
                         if (c != null) s.getClasses().add(c);
                     }
                 }
@@ -66,40 +87,36 @@ public class SeanceController extends HttpServlet {
 
             String[] idGroupes = request.getParameterValues("idGroupes");
             if (idGroupes != null) {
-                for (String idGroupe : idGroupes) {
-                    if (!idGroupe.isEmpty()) {
-                        Groupe g = groupeDao.read(Integer.parseInt(idGroupe));
+                for (String id : idGroupes) {
+                    if (!id.isEmpty()) {
+                        Groupe g = groupeDao.read(Integer.parseInt(id));
                         if (g != null) {
                             s.getGroupes().add(g);
-                            // Auto-associate the group's parent class
                             if (g.getClasse() != null) s.getClasses().add(g.getClasse());
                         }
                     }
                 }
             }
-
             seanceDao.create(s);
 
         } else if ("delete".equals(action)) {
-            int id = Integer.parseInt(request.getParameter("id"));
-            seanceDao.delete(id);
+            seanceDao.delete(Integer.parseInt(request.getParameter("id")));
         }
 
         response.sendRedirect(request.getContextPath() + "/seances");
     }
 
-    private LocalDateTime parseDateTime(String value) {
-        if (value == null || value.isEmpty()) return null;
-        String normalized = value.length() == 16 ? value : value.substring(0, 16);
-        return LocalDateTime.parse(normalized, FMT);
+    private LocalDateTime parseDateTime(String v) {
+        if (v == null || v.isEmpty()) return null;
+        return LocalDateTime.parse(v.length() == 16 ? v : v.substring(0, 16), FMT);
     }
 
     private List<User> listUsers() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
-            List<User> result = session.createQuery("FROM User", User.class).list();
+            List<User> r = session.createQuery("FROM User", User.class).list();
             session.getTransaction().commit();
-            return result;
+            return r;
         }
     }
 
@@ -110,5 +127,18 @@ public class SeanceController extends HttpServlet {
             session.getTransaction().commit();
             return u;
         }
+    }
+
+    private User authenticated(HttpServletRequest req, HttpServletResponse res) throws IOException {
+        HttpSession s = req.getSession(false);
+        if (s == null || s.getAttribute("user") == null) {
+            res.sendRedirect(req.getContextPath() + "/connection");
+            return null;
+        }
+        return (User) s.getAttribute("user");
+    }
+
+    private boolean isEleve(User u) {
+        return u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA;
     }
 }
