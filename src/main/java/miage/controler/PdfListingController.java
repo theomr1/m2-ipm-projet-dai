@@ -118,6 +118,7 @@ public class PdfListingController extends HttpServlet {
                 		}
                 	}
                 	
+
                     table.addCell(new Phrase(p.getEtudiant().getNom(), rowFont));
                     table.addCell(new Phrase(p.getEtudiant().getPrenom(), rowFont));
                     table.addCell(new Phrase(nomCours, rowFont));
