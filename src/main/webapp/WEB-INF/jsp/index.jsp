@@ -9,7 +9,6 @@
         </head>
 
         <body style="padding: 24px;">
-
             <c:choose>
                 <c:when test="${empty sessionScope.user}">
                     <h1>Scolarité MIAGE</h1>
@@ -33,8 +32,12 @@
                         <a href="${pageContext.request.contextPath}/seances">Séances</a> |
                         <a href="${pageContext.request.contextPath}/classes">Classes</a> |
                         <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
-                        <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
-                        <c:if test="${sessionScope.user.role == 'ELEVEFI' || sessionScope.user.role == 'ELEVEFA'}">
+
+						<c:if test="${sessionScope.user.role.getName() == 'ADMIN'}">
+			            	<a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
+						</c:if>
+
+                        <c:if test="${sessionScope.user.role.getName() == 'ELEVEFI' || sessionScope.user.role.getName() == 'ELEVEFA'}">
                             | <a href="${pageContext.request.contextPath}/justificatif">Mes absences</a>
                         </c:if>
                     </p>
