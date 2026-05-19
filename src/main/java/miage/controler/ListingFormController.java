@@ -37,7 +37,11 @@ public class ListingFormController extends HttpServlet {
                 .collect(Collectors.toList());
         
         List<String> cours = seanceDao.list().stream()
-                .map(Seance::getNomSeance)
+                // 1. Sécurité : On ne garde que les séances qui ont un cours
+                .filter(s -> s.getCours() != null)
+                // 2. Mapping : On applique la fonction en spécifiant le type de retour attendu (String)
+                .<String>map(s -> s.getCours().getNomCours())
+                // 3. Nettoyage : On vire les chaînes nulles ou vides
                 .filter(name -> name != null && !name.trim().isEmpty())
                 .distinct()
                 .sorted()
