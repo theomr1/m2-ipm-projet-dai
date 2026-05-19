@@ -50,6 +50,29 @@ public class SeanceDao {
         }
     }
 
+    /** Returns all seances in which the given student is enrolled (via their classes). */
+    public List<Seance> listForEtudiant(miage.metier.User etudiant) {
+        List<Seance> all = list();
+        List<Seance> result = new java.util.ArrayList<>();
+        for (Seance s : all) {
+            outer:
+            for (miage.metier.Classe c : s.getClasses()) {
+                for (miage.metier.User e : c.getEleves()) {
+                    if (e.getId() == etudiant.getId()) {
+                        result.add(s);
+                        break outer;
+                    }
+                }
+            }
+        }
+        result.sort((a, b) -> {
+            if (a.getHeureDebut() == null) return 1;
+            if (b.getHeureDebut() == null) return -1;
+            return a.getHeureDebut().compareTo(b.getHeureDebut());
+        });
+        return result;
+    }
+
     public List<Seance> list() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();

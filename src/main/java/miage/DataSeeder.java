@@ -10,8 +10,10 @@ import miage.metier.Classe;
 import miage.metier.Groupe;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
+import miage.metier.Role;
 import miage.metier.Seance;
 import miage.metier.StatutPresence;
+import miage.metier.StatutValidation;
 import miage.metier.User;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -21,12 +23,12 @@ public class DataSeeder implements ServletContextListener {
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
-        try (Session checkSession = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            checkSession.beginTransaction();
-            Long count = (Long) checkSession.createQuery("SELECT COUNT(u) FROM User u").uniqueResult();
-            checkSession.getTransaction().commit();
+        try (Session check = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            check.beginTransaction();
+            Long count = (Long) check.createQuery("SELECT COUNT(u) FROM User u").uniqueResult();
+            check.getTransaction().commit();
             if (count != null && count > 0) {
-                System.out.println("[DataSeeder] Données déjà présentes (" + count + " users), skip.");
+                System.out.println("[DataSeeder] Données déjà présentes, skip.");
                 return;
             }
         } catch (Exception e) {
@@ -34,95 +36,125 @@ public class DataSeeder implements ServletContextListener {
             return;
         }
 
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            Transaction tx = session.beginTransaction();
+        try (Session s = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            Transaction tx = s.beginTransaction();
 
-            // Users
-            User admin = new User("a", "a", "a@a.a", null, "a", Date.valueOf("2000-01-01"));
-            User alice = new User("Alice", "Martin", "alice@miage.fr", null, "alice123", Date.valueOf("1999-05-12"));
-            User bob   = new User("Bob",   "Dupont", "bob@miage.fr",   null, "bob123",   Date.valueOf("2000-03-08"));
-            User carol = new User("Carol", "Leroy",  "carol@miage.fr", null, "carol123", Date.valueOf("2001-07-22"));
-            session.save(admin);
-            session.save(alice);
-            session.save(bob);
-            session.save(carol);
+            // ── Utilisateurs ──────────────────────────────────────────────────────
+            User admin   = user("Admin",   "Principal", "admin@admin.fr",        "admin",    Role.ADMIN,     "1980-01-01");
+            User alice   = user("Alice",   "Martin",    "alice@miage.fr",         "alice123", Role.ELEVEFI,   "1999-05-12");
+            User bob     = user("Bob",     "Dupont",    "bob@miage.fr",            "bob123",   Role.ELEVEFI,   "2000-03-08");
+            User student = user("Test",    "Etudiant",  "student@student.fr",      "student",  Role.ELEVEFI,   "2001-01-01");
+            User scol    = user("Test",    "Scolarite", "scolarite@scolarite.fr",  "scolarite",Role.SCOLARITE,  "1985-06-15");
+            User prof    = user("Jean",    "Dupuis",    "prof@miage.fr",            "prof",     Role.ENSEIGNANT, "1975-03-22");
 
-            // Classes
-            Classe c1 = new Classe("c1");
-            Classe c2 = new Classe("c2");
+            for (User u : new User[]{admin, alice, bob, student, scol, prof}) s.save(u);
+
+            // ── Classe & groupe ───────────────────────────────────────────────────
+            Classe c1 = new Classe("M2 MIAGE");
             c1.getEleves().add(alice);
             c1.getEleves().add(bob);
-            c2.getEleves().add(carol);
-            session.save(c1);
-            session.save(c2);
+            c1.getEleves().add(student);
+            s.save(c1);
 
-            // Groupes
-            Groupe c1g1 = new Groupe("c1g1", c1);
-            Groupe c1g2 = new Groupe("c1g2", c1);
-            Groupe c2g1 = new Groupe("c2g1", c2);
-            c1g1.getEleves().add(alice);
-            c1g2.getEleves().add(bob);
-            c2g1.getEleves().add(carol);
-            session.save(c1g1);
-            session.save(c1g2);
-            session.save(c2g1);
+            Groupe g1 = new Groupe("Groupe A", c1);
+            g1.getEleves().add(alice);
+            g1.getEleves().add(student);
+            Groupe g2 = new Groupe("Groupe B", c1);
+            g2.getEleves().add(bob);
+            s.save(g1); s.save(g2);
 
-            // Séances
-            Seance s1 = new Seance();
-            s1.setNomSeance("Maths TD1");
-            s1.setEnseignant(admin);
-            s1.setHeureDebut(LocalDateTime.of(2026, 5, 20, 9, 0));
-            s1.setHeureFin(LocalDateTime.of(2026, 5, 20, 11, 0));
-            s1.getClasses().add(c1);
-            s1.getGroupes().add(c1g1);
-            session.save(s1);
+            byte[] pdf = "%PDF-1.4 fake".getBytes();
 
-            Seance s2 = new Seance();
-            s2.setNomSeance("Info TP1");
-            s2.setEnseignant(admin);
-            s2.setHeureDebut(LocalDateTime.of(2026, 5, 21, 14, 0));
-            s2.setHeureFin(LocalDateTime.of(2026, 5, 21, 16, 0));
-            s2.getClasses().add(c2);
-            s2.getGroupes().add(c2g1);
-            session.save(s2);
+            // ── 5 séances de 3h réparties sur 3 semaines ─────────────────────────
+            //
+            //  Semaine 1  (12-14 mai)  —  appel fait, présences enregistrées
+            //  Semaine 2  (19-21 mai)  —  S3 appel fait / S4 appel pas encore fait
+            //  Semaine 3  (26 mai)     —  S5 à venir, aucun appel
 
-            Seance s3 = new Seance();
-            s3.setNomSeance("Algo CM1");
-            s3.setEnseignant(admin);
-            s3.setHeureDebut(LocalDateTime.of(2026, 5, 22, 8, 0));
-            s3.setHeureFin(LocalDateTime.of(2026, 5, 22, 10, 0));
-            s3.getClasses().add(c1);
-            s3.getClasses().add(c2);
-            session.save(s3);
+            // S1 — Lun 12/05, 9h-12h
+            Seance s1 = seance("Algorithmes – S1", prof, 2026,5,12, 9,0,12,0, true);
+            s1.getClasses().add(c1); s.save(s1);
 
-            // Justificatifs (PDF simulé en bytes)
-            byte[] fakePdf = "%PDF-1.4 fake content".getBytes();
-            Justificatif j1 = new Justificatif("certificat_medical_carol.pdf", fakePdf,
-                    LocalDateTime.of(2026, 5, 22, 10, 30), carol);
-            Justificatif j2 = new Justificatif("justif_retard_bob.pdf", fakePdf,
-                    LocalDateTime.of(2026, 5, 20, 12, 0), bob);
-            session.save(j1);
-            session.save(j2);
+            // S2 — Mer 14/05, 14h-17h
+            Seance s2 = seance("Architecture – S2", prof, 2026,5,14,14,0,17,0, true);
+            s2.getClasses().add(c1); s2.getGroupes().add(g1); s.save(s2);
 
-            // Présences — Maths TD1 (s1) : alice PRESENT, bob EN_RETARD avec justif
-            session.save(new Presence(alice, s1, StatutPresence.PRESENT, null, null));
-            session.save(new Presence(bob,   s1, StatutPresence.EN_RETARD, "Arrivé 15 min après le début", j2));
+            // S3 — Lun 19/05, 9h-12h
+            Seance s3 = seance("Maths Discrètes – S3", prof, 2026,5,19, 9,0,12,0, true);
+            s3.getClasses().add(c1); s.save(s3);
 
-            // Présences — Info TP1 (s2) : carol ABSENT avec justif médical
-            session.save(new Presence(carol, s2, StatutPresence.ABSENT, "Absence justifiée — certificat médical", j1));
+            // S4 — Mer 21/05, 14h-17h  (appel à prendre)
+            Seance s4 = seance("POO – S4", prof, 2026,5,21,14,0,17,0, false);
+            s4.getClasses().add(c1); s4.getGroupes().add(g1); s.save(s4);
 
-            // Présences — Algo CM1 (s3) : alice PRESENT, bob PRESENT, carol EN_RETARD sans justif
-            session.save(new Presence(alice, s3, StatutPresence.PRESENT, null, null));
-            session.save(new Presence(bob,   s3, StatutPresence.PRESENT, null, null));
-            session.save(new Presence(carol, s3, StatutPresence.EN_RETARD, "Problème de transport", null));
+            // S5 — Lun 26/05, 9h-12h  (à venir)
+            Seance s5 = seance("Méthodes Agiles – S5", prof, 2026,5,26, 9,0,12,0, false);
+            s5.getClasses().add(c1); s.save(s5);
+
+            // ── Présences S1 (Algo 12/05) ─────────────────────────────────────────
+            // student : ABSENT sans justificatif → peut en déposer un
+            s.save(new Presence(alice,   s1, StatutPresence.PRESENT,   null, null));
+            s.save(new Presence(bob,     s1, StatutPresence.PRESENT,   null, null));
+            s.save(new Presence(student, s1, StatutPresence.ABSENT,    "Non signalé", null));
+
+            // ── Présences S2 (Architecture 14/05) ────────────────────────────────
+            // student : EN_RETARD, justificatif REFUSÉ → peut renvoyer
+            Justificatif jS2 = new Justificatif("justif_archi_14mai.pdf", pdf,
+                    LocalDateTime.of(2026,5,15,10,0), student);
+            jS2.setValidation(StatutValidation.REFUSE);
+            jS2.setCommentaire("Document illisible, veuillez renvoyer un scan lisible");
+            s.save(jS2);
+            s.save(new Presence(alice,   s2, StatutPresence.PRESENT,   null, null));
+            s.save(new Presence(student, s2, StatutPresence.EN_RETARD, "Arrivé 30 min après", jS2));
+
+            // ── Présences S3 (Maths 19/05) ───────────────────────────────────────
+            // student : ABSENT, justificatif EN_COURS → en attente de validation
+            Justificatif jS3 = new Justificatif("certificat_19mai.pdf", pdf,
+                    LocalDateTime.of(2026,5,19,20,0), student);
+            s.save(jS3);
+            s.save(new Presence(alice,   s3, StatutPresence.PRESENT,   null, null));
+            s.save(new Presence(bob,     s3, StatutPresence.EN_RETARD, "Retard RER", null));
+            s.save(new Presence(student, s3, StatutPresence.ABSENT,    null, jS3));
+
+            // ── Déclaration scolarité pour student ────────────────────────────────
+            // Couvre S4 (21/05 14h-17h) et S5 (26/05 9h-12h)
+            // → lors de l'appel de ces séances, student apparaît pré-coché ABSENT
+            Justificatif decl = new Justificatif(
+                student,
+                LocalDateTime.of(2026,5,21, 0, 0),
+                LocalDateTime.of(2026,5,26,23,59),
+                "Hospitalisation — certificat médical fourni à la scolarité",
+                pdf, "hospitalisation_21_26mai.pdf"
+            );
+            decl.setValidation(StatutValidation.VALIDE);
+            s.save(decl);
 
             tx.commit();
-            System.out.println("[DataSeeder] Données de test insérées.");
+            System.out.println("[DataSeeder] OK — 5 séances, 3 semaines, 5 utilisateurs.");
         } catch (Exception e) {
             System.err.println("[DataSeeder] Erreur : " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
     @Override
     public void contextDestroyed(ServletContextEvent sce) {}
+
+    private static User user(String prenom, String nom, String mail, String mdp, Role role, String dob) {
+        User u = new User(prenom, nom, mail, null, mdp, Date.valueOf(dob));
+        u.setRole(role);
+        return u;
+    }
+
+    private static Seance seance(String nom, User teacher,
+                                  int y, int mo, int d, int hd, int md, int hf, int mf,
+                                  boolean appelFait) {
+        Seance s = new Seance();
+        s.setNomSeance(nom);
+        s.setEnseignant(teacher);
+        s.setHeureDebut(LocalDateTime.of(y, mo, d, hd, md));
+        s.setHeureFin(LocalDateTime.of(y, mo, d, hf, mf));
+        s.setAppelFait(appelFait);
+        return s;
+    }
 }

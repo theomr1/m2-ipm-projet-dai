@@ -20,20 +20,24 @@
     <h2>Gestion des classes</h2>
     <a href="${pageContext.request.contextPath}/home">← Accueil</a>
 
+    <c:if test="${not readOnly}">
     <form method="post" action="${pageContext.request.contextPath}/classes" class="add-form">
         <input type="hidden" name="action" value="create"/>
         <input type="text" name="nomClasse" placeholder="Nom de la classe" required/>
         <button type="submit">Créer</button>
     </form>
+    </c:if>
 
     <table>
-        <tr><th>Nom</th><th></th><th></th></tr>
+        <tr><th>Nom</th><th>Élèves</th><th></th><c:if test="${not readOnly}"><th></th></c:if></tr>
         <c:forEach var="cl" items="${classes}">
             <tr>
                 <td>${cl.nomClasse}</td>
+                <td>${cl.eleves.size()}</td>
                 <td>
-                    <a href="${pageContext.request.contextPath}/classe?idClasse=${cl.idClasse}">Gérer →</a>
+                    <a href="${pageContext.request.contextPath}/classe?idClasse=${cl.idClasse}">Gérer les élèves →</a>
                 </td>
+                <c:if test="${not readOnly}">
                 <td>
                     <form method="post" action="${pageContext.request.contextPath}/classes">
                         <input type="hidden" name="action" value="delete"/>
@@ -41,6 +45,7 @@
                         <button type="submit">Supprimer</button>
                     </form>
                 </td>
+                </c:if>
             </tr>
         </c:forEach>
     </table>

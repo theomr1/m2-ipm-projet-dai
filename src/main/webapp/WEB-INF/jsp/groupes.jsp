@@ -21,6 +21,7 @@
     <a href="${pageContext.request.contextPath}/home">← Accueil</a>
     <a href="${pageContext.request.contextPath}/classes">Gérer les classes</a>
 
+    <c:if test="${not readOnly}">
     <form method="post" action="${pageContext.request.contextPath}/groupes" class="add-form">
         <input type="hidden" name="action" value="create"/>
         <input type="text" name="nomGroupe" placeholder="Nom du groupe (ex: TD1)" required/>
@@ -32,25 +33,33 @@
         </select>
         <button type="submit">Créer</button>
     </form>
+    </c:if>
 
     <table>
-        <tr><th>ID</th><th>Nom</th><th>Classe</th><th>Élèves</th><th>Modifier</th><th>Élèves</th><th>Supprimer</th></tr>
+        <tr><th>Nom</th><th>Classe</th><th>Élèves</th>
+            <c:if test="${not readOnly}"><th>Renommer</th></c:if>
+            <th>Élèves</th>
+            <c:if test="${not readOnly}"><th>Supprimer</th></c:if>
+        </tr>
         <c:forEach var="g" items="${groupes}">
             <tr>
-                <td>${g.idGroupe}</td>
+                <td>${g.nomGroupe}</td>
+                <td>${g.classe.nomClasse}</td>
+                <td>${g.eleves.size()}</td>
+                <c:if test="${not readOnly}">
                 <td>
                     <form method="post" action="${pageContext.request.contextPath}/groupes" style="display:flex;gap:6px;">
                         <input type="hidden" name="action" value="update"/>
                         <input type="hidden" name="id" value="${g.idGroupe}"/>
-                        <input type="text" name="nomGroupe" value="${g.nomGroupe}" required/>
+                        <input type="text" name="nomGroupe" value="${g.nomGroupe}" required style="width:120px;"/>
                         <button type="submit">Modifier</button>
                     </form>
                 </td>
-                <td>${g.classe.nomClasse}</td>
-                <td>${g.eleves.size()}</td>
+                </c:if>
                 <td>
-                    <a href="${pageContext.request.contextPath}/groupe-eleves?idGroupe=${g.idGroupe}">Gérer les élèves</a>
+                    <a href="${pageContext.request.contextPath}/groupe-eleves?idGroupe=${g.idGroupe}">Gérer</a>
                 </td>
+                <c:if test="${not readOnly}">
                 <td>
                     <form method="post" action="${pageContext.request.contextPath}/groupes">
                         <input type="hidden" name="action" value="delete"/>
@@ -58,6 +67,7 @@
                         <button type="submit">Supprimer</button>
                     </form>
                 </td>
+                </c:if>
             </tr>
         </c:forEach>
     </table>

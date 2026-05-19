@@ -78,4 +78,30 @@ public class JustificatifDao {
             return result;
         }
     }
+
+    /** Declarations (date-range) for a specific student. */
+    public List<Justificatif> listDeclarationsByEtudiant(User etudiant) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<Justificatif> result = session.createQuery(
+                "SELECT j FROM Justificatif j WHERE j.etudiant = :etudiant AND j.dateDebut IS NOT NULL ORDER BY j.dateDebut DESC",
+                Justificatif.class
+            ).setParameter("etudiant", etudiant).list();
+            session.getTransaction().commit();
+            return result;
+        }
+    }
+
+    /** All declarations (date-range), regardless of student or status. */
+    public List<Justificatif> listAllDeclarations() {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<Justificatif> result = session.createQuery(
+                "SELECT j FROM Justificatif j LEFT JOIN FETCH j.etudiant WHERE j.dateDebut IS NOT NULL ORDER BY j.dateDepot DESC",
+                Justificatif.class
+            ).list();
+            session.getTransaction().commit();
+            return result;
+        }
+    }
 }
