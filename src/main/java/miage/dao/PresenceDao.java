@@ -4,7 +4,6 @@ import java.util.List;
 import miage.metier.Presence;
 import miage.metier.Seance;
 import miage.metier.StatutPresence;
-import miage.metier.StatutValidation;
 import miage.metier.User;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -80,36 +79,42 @@ public class PresenceDao {
             return result;
         }
     }
-
-    public List<Presence> listWithJustificatif() {
+    
+    
+    public Presence findBySeanceAndEtudiant(int idSeance, int idEtudiant) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
-            List<Presence> result = session.createQuery(
-                "SELECT DISTINCT p FROM Presence p " +
-                "JOIN FETCH p.justificatif j " +
-                "LEFT JOIN FETCH p.etudiant " +
-                "LEFT JOIN FETCH p.seance",
+            Presence result = session.createQuery(
+                "FROM Presence p WHERE p.seance.idSeance = :idSeance AND p.etudiant.idUtilisateur = :idEtudiant", 
                 Presence.class
-            ).list();
+            )
+            .setParameter("idSeance", idSeance)
+            .setParameter("idEtudiant", idEtudiant)
+            .uniqueResult();
             session.getTransaction().commit();
-            result.sort((a, b) -> {
-                if (a.getJustificatif().getDateDepot() == null) return 1;
-                if (b.getJustificatif().getDateDepot() == null) return -1;
-                return b.getJustificatif().getDateDepot().compareTo(a.getJustificatif().getDateDepot());
-            });
             return result;
         }
     }
 
-    public List<Presence> listWithJustificatifByStatut(StatutValidation statut) {
-        // Filter in Java to avoid enum parameter binding issue with ClassicQueryTranslatorFactory
-        List<Presence> all = listWithJustificatif();
-        List<Presence> filtered = new java.util.ArrayList<>();
-        for (Presence p : all) {
-            if (p.getJustificatif() != null && p.getJustificatif().getValidation() == statut) {
-                filtered.add(p);
+    public void deleteBySeanceAndEtudiant(int idSeance, int idEtudiant) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            Transaction t = session.beginTransaction();
+            
+            // 1. On récupère d'abord l'objet Presence avec un simple FROM (autorisé par Hibernate)
+            Presence presenceASupprimer = session.createQuery(
+                "FROM Presence p WHERE p.seance.idSeance = :idSeance AND p.etudiant.idUtilisateur = :idEtudiant", 
+                Presence.class
+            )
+            .setParameter("idSeance", idSeance)
+            .setParameter("idEtudiant", idEtudiant)
+            .uniqueResult();
+            
+            // 2. Si on trouve bien l'étudiant dans la liste ponctuelle, on le supprime proprement
+            if (presenceASupprimer != null) {
+                session.delete(presenceASupprimer);
             }
+            
+            t.commit();
         }
-        return filtered;
     }
 }
