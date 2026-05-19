@@ -60,7 +60,17 @@ public class Seance {
     public void setIdSeance(int idSeance) { this.idSeance = idSeance; }
 
     public String getNomSeance() { return nomSeance; }
-    public void setNomSeance(String nomSeance) { this.nomSeance = nomSeance; }
+    
+    public void setNomSeance(String nomSeance) { 
+    	Cours c = this.getCours();
+    	
+        if (c != null && nomSeance.isEmpty()) {
+        	this.setNomSeance(c.getNomCours());
+        } else {        		
+        	this.nomSeance = nomSeance; 
+        }
+        
+    }
 
     public boolean isAppelFait() { return appelFait; }
     public void setAppelFait(boolean appelFait) { this.appelFait = appelFait; }

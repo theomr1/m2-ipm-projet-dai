@@ -1,6 +1,8 @@
 package miage.dao;
 
 import java.util.List;
+
+import miage.metier.Cours;
 import miage.metier.Seance;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -9,7 +11,15 @@ public class SeanceDao {
 
     public void create(Seance obj) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            Transaction t = session.beginTransaction();
+        	Transaction t = session.beginTransaction();
+        	
+        	Cours c = obj.getCours();
+        	String nomSeance = obj.getNomSeance();
+        	
+            if (c != null && nomSeance.isEmpty()) {
+            	obj.setNomSeance(c.getNomCours());
+            }
+            
             session.save(obj);
             t.commit();
         }
@@ -27,6 +37,14 @@ public class SeanceDao {
     public void update(Seance obj) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
+            
+        	Cours c = obj.getCours();
+        	String nomSeance = obj.getNomSeance();
+        	
+            if (c != null && nomSeance.isEmpty()) {
+            	obj.setNomSeance(c.getNomCours());
+            }
+            
             session.merge(obj);
             t.commit();
         }
