@@ -68,8 +68,15 @@ public class UserDao {
         }
     }
 
-	public User getUser(int int1) {
-		// TODO Auto-generated method stub
-		return null;
+	public User getUser(int userId) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<User> results = session.createQuery("FROM User WHERE idUtilisateur = :userId", User.class)
+                                        .setParameter("userId", userId)
+                                        .setMaxResults(1)
+                                        .list();
+            session.getTransaction().commit();
+            return results.isEmpty() ? null : results.get(0);
+        }
 	}
 }

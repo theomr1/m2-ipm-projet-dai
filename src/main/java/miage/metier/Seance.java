@@ -33,8 +33,12 @@ public class Seance {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "idEnseignant")
     private User enseignant;
+    
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "idCours")
+    private Cours cours;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
         name = "SEANCE_CLASSE",
         joinColumns = @JoinColumn(name = "idSeance"),
@@ -76,6 +80,15 @@ public class Seance {
     public Set<Groupe> getGroupes() { return groupes; }
     public void setGroupes(Set<Groupe> groupes) { this.groupes = groupes; }
 
+    public Cours getCours() {
+		return cours;
+	}
+
+	public void setCours(Cours cours) {
+		this.cours = cours;
+	}
+
+	
     @Override
     public String toString() {
         return "Seance{id=" + idSeance + ", nom='" + nomSeance + "', debut=" + heureDebut + "}";

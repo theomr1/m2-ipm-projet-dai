@@ -16,6 +16,7 @@ import miage.dao.HibernateUtil;
 import miage.dao.SeanceDao;
 import miage.dao.UserDao;
 import miage.metier.Classe;
+import miage.metier.Cours;
 import miage.metier.Groupe;
 import miage.metier.Seance;
 import miage.metier.User;
@@ -48,56 +49,28 @@ public class CoursController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String action = request.getParameter("action");
-
+        String nomCours = request.getParameter("nomCours");
+        String idCours = request.getParameter("idCours");
+        int id = 0;
+        
         if ("create".equals(action)) {
-            Seance s = new Seance();
-            s.setNomSeance(request.getParameter("nomSeance"));
-            s.setHeureDebut(parseDateTime(request.getParameter("heureDebut")));
-            s.setHeureFin(parseDateTime(request.getParameter("heureFin")));
-
-            String idEnseignant = request.getParameter("idEnseignant");
-            if (idEnseignant != null && !idEnseignant.isEmpty()) {
-                s.setEnseignant(utilisateurDao.getUser(Integer.parseInt(idEnseignant)));
-            }
-
-            String[] idClasses = request.getParameterValues("idClasses");
-            if (idClasses != null) {
-                for (String idClasse : idClasses) {
-                    if (!idClasse.isEmpty()) {
-                        Classe c = classeDao.read(Integer.parseInt(idClasse));
-                        if (c != null) s.getClasses().add(c);
-                    }
-                }
-            }
-
-            String[] idGroupes = request.getParameterValues("idGroupes");
-            if (idGroupes != null) {
-                for (String idGroupe : idGroupes) {
-                    if (!idGroupe.isEmpty()) {
-                        Groupe g = groupeDao.read(Integer.parseInt(idGroupe));
-                        if (g != null) {
-                            s.getGroupes().add(g);
-                            // Auto-associate the group's parent class
-                            if (g.getClasse() != null) s.getClasses().add(g.getClasse());
-                        }
-                    }
-                }
-            }
-
-            seanceDao.create(s);
+            Cours c = new Cours();
+            c.setNomCours(nomCours);
+            coursDao.create(c);
 
         } else if ("delete".equals(action)) {
-            int id = Integer.parseInt(request.getParameter("id"));
-            seanceDao.delete(id);
+        	try {
+        		id = Integer.parseInt(idCours);
+        	} catch (Exception e) {
+        		id = 0;
+        	}
+            
+        	if (id > 0) {
+        		coursDao.delete(id);
+        	}
         }
 
-        response.sendRedirect(request.getContextPath() + "/seances");
-    }
-
-    private LocalDateTime parseDateTime(String value) {
-        if (value == null || value.isEmpty()) return null;
-        String normalized = value.length() == 16 ? value : value.substring(0, 16);
-        return LocalDateTime.parse(normalized, FMT);
+        response.sendRedirect(request.getContextPath() + "/cours");
     }
 
 }

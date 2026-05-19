@@ -1,16 +1,18 @@
 package miage.dao;
 
 import java.util.List;
+
+import miage.metier.Cours;
 import miage.metier.Seance;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 public class CoursDao {
 
-    public void create(Seance obj) {
+    public void create(Cours c) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
-            session.save(obj);
+            session.save(c);
             t.commit();
         }
     }
@@ -24,7 +26,7 @@ public class CoursDao {
         }
     }
 
-    public void update(Seance obj) {
+    public void update(Cours obj) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
             session.merge(obj);
@@ -44,20 +46,19 @@ public class CoursDao {
     public void delete(int id) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
-            Seance obj = session.get(Seance.class, id);
+            Cours obj = session.get(Cours.class, id);
             if (obj != null) session.delete(obj);
             t.commit();
         }
     }
 
-    public List<Seance> list() {
+    public List<Cours> list() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
-            // DISTINCT avoids duplicate rows from the EAGER join on enseignant.
-            // classes and groupes (ManyToMany EAGER) are loaded via secondary selects.
-            List<Seance> result = session.createQuery(
-                "SELECT DISTINCT s FROM Seance s",
-                Seance.class
+            
+            List<Cours> result = session.createQuery(
+                "SELECT DISTINCT c FROM Cours c",
+                Cours.class
             ).list();
             session.getTransaction().commit();
             return result;
