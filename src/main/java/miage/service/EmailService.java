@@ -59,6 +59,41 @@ public class EmailService {
         }
     }
     
+    public boolean sendJustificatifValidationMail(String toEmail, String prenomEtudiant,
+                                                   boolean valide, String commentaire) {
+        String subject = valide ? "Votre justificatif a été validé" : "Votre justificatif a été refusé";
+        String color  = valide ? "#155724" : "#721c24";
+        String status = valide ? "validé" : "refusé";
+        String extra  = (!valide && commentaire != null && !commentaire.isEmpty())
+                ? "<p><strong>Motif :</strong> " + commentaire + "</p>" : "";
+        String body = "<html><body style=\"font-family:Arial,sans-serif;color:#333\">"
+                + "<h2>Justificatif " + status + "</h2>"
+                + "<p>Bonjour " + prenomEtudiant + ",</p>"
+                + "<p>Votre justificatif a été <span style=\"color:" + color + ";font-weight:bold\">"
+                + status + "</span> par la scolarité.</p>"
+                + extra
+                + "<p>Connectez-vous pour consulter le détail.</p>"
+                + "</body></html>";
+        return sendEmail(toEmail, subject, body);
+    }
+
+    public boolean sendDemandeNotifMail(String toEmail, String prenomEnseignant,
+                                         String prenomEtudiant, String nomEtudiant,
+                                         String nomSeance, String dateSeance, String motif) {
+        String subject = "Demande d'absence — " + prenomEtudiant + " " + nomEtudiant;
+        String body = "<html><body style=\"font-family:Arial,sans-serif;color:#333\">"
+                + "<h2>Demande d'absence</h2>"
+                + "<p>Bonjour " + prenomEnseignant + ",</p>"
+                + "<p>L'étudiant(e) <strong>" + prenomEtudiant + " " + nomEtudiant
+                + "</strong> vous informe de son absence prévue à :</p>"
+                + "<ul><li><strong>Séance :</strong> " + nomSeance + "</li>"
+                + "<li><strong>Date :</strong> " + dateSeance + "</li>"
+                + "<li><strong>Motif :</strong> " + motif + "</li></ul>"
+                + "<p>Cette demande est en cours de validation par la scolarité.</p>"
+                + "</body></html>";
+        return sendEmail(toEmail, subject, body);
+    }
+
     public boolean sendResetEmail(String toEmail, String resetLink) {
         String subject = "Réinitialisation du mot de passe";
         String body = buildResetEmailBody(resetLink);

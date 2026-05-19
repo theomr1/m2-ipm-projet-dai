@@ -4,6 +4,7 @@ import java.util.List;
 import miage.metier.Presence;
 import miage.metier.Seance;
 import miage.metier.StatutPresence;
+import miage.metier.StatutValidation;
 import miage.metier.User;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -78,5 +79,37 @@ public class PresenceDao {
             session.getTransaction().commit();
             return result;
         }
+    }
+
+    public List<Presence> listWithJustificatif() {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<Presence> result = session.createQuery(
+                "SELECT DISTINCT p FROM Presence p " +
+                "JOIN FETCH p.justificatif j " +
+                "LEFT JOIN FETCH p.etudiant " +
+                "LEFT JOIN FETCH p.seance",
+                Presence.class
+            ).list();
+            session.getTransaction().commit();
+            result.sort((a, b) -> {
+                if (a.getJustificatif().getDateDepot() == null) return 1;
+                if (b.getJustificatif().getDateDepot() == null) return -1;
+                return b.getJustificatif().getDateDepot().compareTo(a.getJustificatif().getDateDepot());
+            });
+            return result;
+        }
+    }
+
+    public List<Presence> listWithJustificatifByStatut(StatutValidation statut) {
+        // Filter in Java to avoid enum parameter binding issue with ClassicQueryTranslatorFactory
+        List<Presence> all = listWithJustificatif();
+        List<Presence> filtered = new java.util.ArrayList<>();
+        for (Presence p : all) {
+            if (p.getJustificatif() != null && p.getJustificatif().getValidation() == statut) {
+                filtered.add(p);
+            }
+        }
+        return filtered;
     }
 }

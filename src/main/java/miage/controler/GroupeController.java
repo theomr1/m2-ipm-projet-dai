@@ -6,10 +6,13 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import miage.dao.ClasseDao;
 import miage.dao.GroupeDao;
 import miage.metier.Classe;
 import miage.metier.Groupe;
+import miage.metier.Role;
+import miage.metier.User;
 
 @WebServlet(name = "Groupe", urlPatterns = "/groupes")
 public class GroupeController extends HttpServlet {
@@ -20,6 +23,15 @@ public class GroupeController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        User user = authenticated(request, response);
+        if (user == null) return;
+
+        if (isEleve(user)) {
+            response.sendRedirect(request.getContextPath() + "/home");
+            return;
+        }
+
+        request.setAttribute("readOnly", user.getRole() != Role.ADMIN);
         request.setAttribute("groupes", groupeDao.list());
         request.setAttribute("classes", classeDao.list());
         request.getRequestDispatcher("/WEB-INF/jsp/groupes.jsp").forward(request, response);
@@ -28,30 +40,43 @@ public class GroupeController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        User user = authenticated(request, response);
+        if (user == null) return;
+
+        if (user.getRole() != Role.ADMIN) {
+            response.sendRedirect(request.getContextPath() + "/groupes");
+            return;
+        }
+
         String action = request.getParameter("action");
 
         if ("create".equals(action)) {
             String nom = request.getParameter("nomGroupe");
-            int idClasse = Integer.parseInt(request.getParameter("idClasse"));
-            Classe classe = classeDao.read(idClasse);
-            if (classe != null) {
-                groupeDao.create(new Groupe(nom, classe));
-            }
+            Classe classe = classeDao.read(Integer.parseInt(request.getParameter("idClasse")));
+            if (classe != null) groupeDao.create(new Groupe(nom, classe));
 
         } else if ("update".equals(action)) {
             int id = Integer.parseInt(request.getParameter("id"));
-            String nom = request.getParameter("nomGroupe");
             Groupe obj = groupeDao.read(id);
-            if (obj != null) {
-                obj.setNomGroupe(nom);
-                groupeDao.update(obj);
-            }
+            if (obj != null) { obj.setNomGroupe(request.getParameter("nomGroupe")); groupeDao.update(obj); }
 
         } else if ("delete".equals(action)) {
-            int id = Integer.parseInt(request.getParameter("id"));
-            groupeDao.delete(id);
+            groupeDao.delete(Integer.parseInt(request.getParameter("id")));
         }
 
         response.sendRedirect(request.getContextPath() + "/groupes");
+    }
+
+    private User authenticated(HttpServletRequest req, HttpServletResponse res) throws IOException {
+        HttpSession s = req.getSession(false);
+        if (s == null || s.getAttribute("user") == null) {
+            res.sendRedirect(req.getContextPath() + "/connection");
+            return null;
+        }
+        return (User) s.getAttribute("user");
+    }
+
+    private boolean isEleve(User u) {
+        return u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA;
     }
 }
