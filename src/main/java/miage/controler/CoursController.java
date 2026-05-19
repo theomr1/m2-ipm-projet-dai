@@ -68,6 +68,19 @@ public class CoursController extends HttpServlet {
         	if (id > 0) {
         		coursDao.delete(id);
         	}
+        } else if ("update".equals(action)) {
+            try { id = Integer.parseInt(idCours); } catch (Exception e) { id = 0; }
+            if (id > 0) {
+                Cours c = new Cours();
+                c.setIdCours(id);
+                c.setNomCours(nomCours);
+                coursDao.update(c);
+            }
+        } else if ("activer".equals(action) || "desactiver".equals(action)) {
+            try { id = Integer.parseInt(idCours); } catch (Exception e) { id = 0; }
+            if (id > 0) {
+                coursDao.setActif(id, "activer".equals(action));
+            }
         }
 
         response.sendRedirect(request.getContextPath() + "/cours");

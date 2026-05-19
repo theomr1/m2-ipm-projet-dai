@@ -1,6 +1,8 @@
 package miage.metier;
 
 import javax.persistence.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -14,9 +16,11 @@ public class Cours {
     private String nomCours;
 
     @OneToMany(mappedBy = "cours", cascade = CascadeType.ALL)
-    private List<Seance> seances;
+    private List<Seance> seances = new ArrayList<>();
+    
+    private boolean actif = true;
 
-    public Cours() {}
+	public Cours() {}
 
     public Cours(String nomCours) {
         this.nomCours = nomCours;
@@ -45,4 +49,12 @@ public class Cours {
     public void setSeances(List<Seance> seances) {
         this.seances = seances;
     }
+    
+    public boolean isActif() {
+		return actif;
+	}
+
+	public void setActif(boolean actif) {
+		this.actif = actif;
+	}
 }

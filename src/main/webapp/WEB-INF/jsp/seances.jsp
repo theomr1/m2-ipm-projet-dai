@@ -40,6 +40,15 @@
                 </c:forEach>
             </select></label>
         </p>
+        <p>
+            <label>Cours<br/>
+            <select name="idCours">
+                <option value="">— Aucun —</option>
+                <c:forEach var="c" items="${cours}">
+                    <option value="${c.idCours}">${c.nomCours}</option>
+                </c:forEach>
+            </select></label>
+        </p>
 
         <fieldset style="padding: 12px;">
             <legend>Classes</legend>
@@ -74,7 +83,7 @@
     <table border="1" cellpadding="8">
         <thead>
             <tr>
-                <th>Nom</th><th>Début</th><th>Fin</th><th>Enseignant</th>
+                <th>Nom</th><th>Cours</th><th>Début</th><th>Fin</th><th>Enseignant</th>
                 <th>Classes</th><th>Groupes</th><th>Appel</th><th></th>
             </tr>
         </thead>
@@ -82,6 +91,12 @@
             <c:forEach var="s" items="${seances}">
                 <tr>
                     <td>${s.nomSeance}</td>
+                    <td>
+                        <c:choose>
+                            <c:when test="${not empty s.cours}">${s.cours.nomCours}</c:when>
+                            <c:otherwise>—</c:otherwise>
+                        </c:choose>
+                    </td>
                     <td>${s.heureDebut}</td>
                     <td>${s.heureFin}</td>
                     <td>
@@ -136,7 +151,7 @@
                 </tr>
             </c:forEach>
             <c:if test="${empty seances}">
-                <tr><td colspan="8">Aucune séance créée.</td></tr>
+                <tr><td colspan="9">Aucune séance créée.</td></tr>
             </c:if>
         </tbody>
     </table>
