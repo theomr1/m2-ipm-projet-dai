@@ -1,13 +1,14 @@
 package miage.dao;
 
 import java.util.List;
-import miage.metier.Presence;
-import miage.metier.Seance;
-import miage.metier.StatutPresence;
-import miage.metier.StatutValidation;
-import miage.metier.User;
+
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+
+import miage.metier.Presence;
+import miage.metier.Seance;
+import miage.metier.StatutValidation;
+import miage.metier.User;
 
 public class PresenceDao {
 
@@ -80,8 +81,25 @@ public class PresenceDao {
             return result;
         }
     }
-    
-    
+
+    public List<Presence> listByRoleAndMonth(miage.metier.Role role, int year, int month) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<Presence> result = session.createQuery(
+                "SELECT DISTINCT p FROM Presence p LEFT JOIN FETCH p.etudiant LEFT JOIN FETCH p.seance LEFT JOIN FETCH p.justificatif " +
+                "WHERE p.etudiant.role = :role AND YEAR(p.seance.heureDebut) = :year AND MONTH(p.seance.heureDebut) = :month " +
+                "ORDER BY p.etudiant.nom, p.etudiant.prenom, p.seance.heureDebut",
+                Presence.class
+            )
+            .setParameter("role", role)
+            .setParameter("year", year)
+            .setParameter("month", month)
+            .list();
+            session.getTransaction().commit();
+            return result;
+        }
+    }
+
     public List<Presence> listWithJustificatif() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
@@ -147,6 +165,45 @@ public class PresenceDao {
             }
             
             t.commit();
+        }
+    }
+    
+    public List<Presence> listByFilters(Integer etudiantId, String cours, java.time.LocalDate jour, java.time.YearMonth mois, miage.metier.StatutPresence statut) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            StringBuilder hql = new StringBuilder("SELECT DISTINCT p FROM Presence p LEFT JOIN FETCH p.etudiant LEFT JOIN FETCH p.seance LEFT JOIN FETCH p.justificatif WHERE 1=1");
+            
+            if (etudiantId != null) {
+                hql.append(" AND p.etudiant.idUtilisateur = :etudiantId");
+            }
+            if (statut != null) {
+                hql.append(" AND p.statut = :statut");
+            }
+            if (cours != null && !cours.trim().isEmpty()) {
+                hql.append(" AND lower(p.seance.nomSeance) LIKE :cours");
+            }
+            hql.append(" ORDER BY p.seance.heureDebut DESC, p.etudiant.nom, p.etudiant.prenom");
+            
+            org.hibernate.query.Query<Presence> query = session.createQuery(hql.toString(), Presence.class);
+            
+            if (etudiantId != null) query.setParameter("etudiantId", etudiantId);
+            if (statut != null) query.setParameter("statut", statut);
+            if (cours != null && !cours.trim().isEmpty()) query.setParameter("cours", "%" + cours.trim().toLowerCase() + "%");
+            
+            List<Presence> result = query.list();
+            session.getTransaction().commit();
+
+            if (jour != null || mois != null) {
+                result.removeIf(p -> {
+                    if (p.getSeance() == null || p.getSeance().getHeureDebut() == null) return true;
+                    java.time.LocalDateTime dt = p.getSeance().getHeureDebut();
+                    boolean matchJour = (jour == null) || dt.toLocalDate().equals(jour);
+                    boolean matchMois = (mois == null) || (dt.getYear() == mois.getYear() && dt.getMonth() == mois.getMonth());
+                    
+                    return !(matchJour && matchMois);
+                });
+            }
+            return result;
         }
     }
 }
