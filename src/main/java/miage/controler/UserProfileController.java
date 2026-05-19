@@ -13,6 +13,7 @@ import javax.servlet.http.HttpSession;
 
 import miage.dao.UserDao;
 import miage.metier.User;
+import miage.service.EmailService;
 import miage.utils.Hash;
 
 @WebServlet(
@@ -69,14 +70,31 @@ public class UserProfileController extends HttpServlet {
 				return;
 			}
 
-			if (newPassword != null && !newPassword.isEmpty()) {
-				if (confirmPassword == null || !newPassword.equals(confirmPassword)) {
-					request.setAttribute("user", persistedUser);
-					request.setAttribute("passwordError", "Les deux mots de passe ne correspondent pas.");
-					RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/userProfile.jsp");
-					dispatcher.forward(request, response);
-					return;
+			String errorMessage = null;
+
+			if (mail == null || mail.isEmpty() || !EmailService.isAValidEmail(mail)) {
+				errorMessage = "L'email est invalide !";
+			} else {
+				User existingUser = userDao.getByEmail(mail);
+				if (existingUser != null && existingUser.getId() != persistedUser.getId()) {
+					errorMessage = "L'utilisateur existe déjà !";
 				}
+			}
+
+if (errorMessage == null && newPassword != null && !newPassword.isEmpty()) {
+			if (newPassword.length() < 8) {
+				errorMessage = "Le mot de passe doit faire 8 caractères !";
+			} else if (confirmPassword == null || !newPassword.equals(confirmPassword)) {
+				errorMessage = "Les deux mots de passe ne correspondent pas !";
+				}
+			}
+
+			if (errorMessage != null) {
+				request.setAttribute("user", persistedUser);
+				request.setAttribute("error_msg", errorMessage);
+				RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/userProfile.jsp");
+				dispatcher.forward(request, response);
+				return;
 			}
 
 			persistedUser.setPrenom(prenom);

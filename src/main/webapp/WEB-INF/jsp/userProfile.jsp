@@ -27,97 +27,115 @@
 
                     <% User user=(User) request.getAttribute("user"); if (user !=null) { %>
 
-                        <% String passwordError=(String) request.getAttribute("passwordError"); %>
-                            <% if (passwordError !=null && !passwordError.isEmpty()) { %>
+                        <% String errorMsg=(String) request.getAttribute("error_msg"); %>
+                            <% if (errorMsg !=null && !errorMsg.isEmpty()) { %>
                                 <p class="error-message">
-                                    <%= passwordError %>
+                                    <%= errorMsg %>
                                 </p>
                                 <% } %>
 
-                                    <% if (user.getPhoto() !=null && user.getPhoto().length> 0) { %>
-                                        <div class="photo-container">
-                                            <img src="${pageContext.request.contextPath}/userPhoto" alt="Photo profil">
-                                        </div>
-                                        <% } else { %>
-                                            <div class="photo-container">
-                                                <div class="no-photo">
-                                                    Pas de photo
-                                                </div>
-                                            </div>
+                                    <% String passwordError=(String) request.getAttribute("passwordError"); %>
+                                        <% if (passwordError !=null && !passwordError.isEmpty()) { %>
+                                            <p class="error-message">
+                                                <%= passwordError %>
+                                            </p>
                                             <% } %>
 
-                                                <form method="POST" action="${pageContext.request.contextPath}/profil">
-                                                    <input type="hidden" name="action" value="update">
-
-                                                    <div class="form-group">
-                                                        <label for="prenom">Prénom :</label>
-                                                        <input type="text" id="prenom" name="prenom"
-                                                            value="<%= user.getPrenom() %>" disabled required>
+                                                <% if (user.getPhoto() !=null && user.getPhoto().length> 0) { %>
+                                                    <div class="photo-container">
+                                                        <img src="${pageContext.request.contextPath}/userPhoto"
+                                                            alt="Photo profil">
                                                     </div>
+                                                    <% } else { %>
+                                                        <div class="photo-container">
+                                                            <div class="no-photo">
+                                                                Pas de photo
+                                                            </div>
+                                                        </div>
+                                                        <% } %>
 
-                                                    <div class="form-group">
-                                                        <label for="nom">Nom :</label>
-                                                        <input type="text" id="nom" name="nom"
-                                                            value="<%= user.getNom() %>" disabled required>
-                                                    </div>
+                                                            <form method="POST"
+                                                                action="${pageContext.request.contextPath}/profil">
+                                                                <input type="hidden" name="action" value="update">
 
-                                                    <div class="form-group">
-                                                        <label for="mail">Email :</label>
-                                                        <input type="email" id="mail" name="mail"
-                                                            value="<%= user.getMail() %>" disabled required>
-                                                    </div>
+                                                                <div class="form-group">
+                                                                    <label for="prenom">Prénom :</label>
+                                                                    <input type="text" id="prenom" name="prenom"
+                                                                        value="<%= user.getPrenom() %>" disabled
+                                                                        required>
+                                                                </div>
 
-                                                    <div class="form-group">
-                                                        <label for="dateNaissance">Date de naissance :</label>
-                                                        <input type="date" id="dateNaissance" name="dateNaissance"
-                                                            disabled <% if (user.getDateNaissance() !=null) {
-                                                            SimpleDateFormat sdfEdit=new SimpleDateFormat("yyyy-MM-dd");
-                                                            out.print("value=\"" + sdfEdit.format(new
-                                                            java.util.Date(user.getDateNaissance().getTime())) + "\"");
+                                                                <div class="form-group">
+                                                                    <label for="nom">Nom :</label>
+                                                                    <input type="text" id="nom" name="nom"
+                                                                        value="<%= user.getNom() %>" disabled required>
+                                                                </div>
+
+                                                                <div class="form-group">
+                                                                    <label for="mail">Email :</label>
+                                                                    <input type="email" id="mail" name="mail"
+                                                                        value="<%= user.getMail() %>" disabled required>
+                                                                </div>
+
+                                                                <div class="form-group">
+                                                                    <label for="dateNaissance">Date de naissance
+                                                                        :</label>
+                                                                    <input type="date" id="dateNaissance"
+                                                                        name="dateNaissance" disabled <% if
+                                                                        (user.getDateNaissance() !=null) {
+                                                                        SimpleDateFormat sdfEdit=new
+                                                                        SimpleDateFormat("yyyy-MM-dd");
+                                                                        out.print("value=\"" + sdfEdit.format(new
+                                                                        java.util.Date(user.getDateNaissance().getTime()))
+                                                                        + "\"");
                                                 } %>>
                                         </div>
 
                                         <div class=" form-group">
-                                                        <button type="button" id="changePasswordBtn"
-                                                            onclick="togglePasswordSection()">Changer mot de
-                                                            passe</button>
-                                                    </div>
+                                                                    <button type="button" id="changePasswordBtn"
+                                                                        onclick="togglePasswordSection()">Changer mot de
+                                                                        passe</button>
+                                                                </div>
 
-                                                    <div id="passwordSection">
-                                                        <div class="form-group">
-                                                            <label for="newPassword">Nouveau mot de passe :</label>
-                                                            <input type="password" id="newPassword" name="newPassword"
-                                                                disabled>
-                                                        </div>
+                                                                <div id="passwordSection">
+                                                                    <div class="form-group">
+                                                                        <label for="newPassword">Nouveau mot de passe
+                                                                            :</label>
+                                                                        <input type="password" id="newPassword"
+                                                                            name="newPassword" disabled minlength="8">
+                                                                    </div>
 
-                                                        <div class="form-group">
-                                                            <label for="confirmPassword">Confirmation nouveau mot de
-                                                                passe :</label>
-                                                            <input type="password" id="confirmPassword"
-                                                                name="confirmPassword" disabled>
-                                                        </div>
-                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label for="confirmPassword">Confirmation
+                                                                            nouveau mot de
+                                                                            passe :</label>
+                                                                        <input type="password" id="confirmPassword"
+                                                                            name="confirmPassword" disabled>
+                                                                    </div>
+                                                                </div>
 
-                                                    <div class="button-group">
-                                                        <button type="button" id="modifyBtn" onclick="editProfile()"
-                                                            class="btn btn-primary">Modifier</button>
-                                                        <a href="${pageContext.request.contextPath}/home"
-                                                            class="btn btn-secondary">Retour à l'accueil</a>
-                                                        <div id="editButtons" class="edit-buttons">
-                                                            <button type="submit"
-                                                                class="btn btn-primary">Sauvegarder</button>
-                                                            <button type="button" onclick="cancelEdit()"
-                                                                class="btn btn-secondary">Annuler</button>
-                                                        </div>
-                                                    </div>
-                                                </form>
+                                                                <div class="button-group">
+                                                                    <button type="button" id="modifyBtn"
+                                                                        onclick="editProfile()"
+                                                                        class="btn btn-primary">Modifier</button>
+                                                                    <a href="${pageContext.request.contextPath}/home"
+                                                                        class="btn btn-secondary">Retour à l'accueil</a>
+                                                                    <div id="editButtons" class="edit-buttons">
+                                                                        <button type="submit"
+                                                                            class="btn btn-primary">Sauvegarder</button>
+                                                                        <button type="button" onclick="cancelEdit()"
+                                                                            class="btn btn-secondary">Annuler</button>
+                                                                    </div>
+                                                                </div>
+                                                            </form>
 
-                                                <% } else { %>
-                                                    <p style="text-align: center; color: red;">Erreur : utilisateur non
-                                                        trouvé. Veuillez <a
-                                                            href="${pageContext.request.contextPath}/connection">vous
-                                                            reconnecter</a>.</p>
-                                                    <% } %>
+                                                            <% } else { %>
+                                                                <p style="text-align: center; color: red;">Erreur :
+                                                                    utilisateur non
+                                                                    trouvé. Veuillez <a
+                                                                        href="${pageContext.request.contextPath}/connection">vous
+                                                                        reconnecter</a>.</p>
+                                                                <% } %>
                 </div>
 
                 <script>
