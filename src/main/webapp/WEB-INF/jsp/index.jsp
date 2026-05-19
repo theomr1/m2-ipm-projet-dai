@@ -33,12 +33,19 @@
                         <a href="${pageContext.request.contextPath}/classes">Classes</a> |
                         <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
 
-						<c:if test="${sessionScope.user.role.getName() == 'ADMIN'}">
-			            	<a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
-						</c:if>
+                        <c:if test="${sessionScope.user.role.getName() == 'ADMIN'}">
+                            <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
+                        </c:if>
 
-                        <c:if test="${sessionScope.user.role.getName() == 'ELEVEFI' || sessionScope.user.role.getName() == 'ELEVEFA'}">
+                        <c:if
+                            test="${sessionScope.user.role.getName() == 'ELEVEFI' || sessionScope.user.role.getName() == 'ELEVEFA'}">
                             | <a href="${pageContext.request.contextPath}/justificatif">Mes absences</a>
+                        </c:if>
+
+                        <c:if test="${sessionScope.user.role.getName() == 'SCOLARITE'}">
+                            | <a
+                                href="${pageContext.request.contextPath}/scolarite/listing-pdf?year=<%= java.time.LocalDateTime.now().getYear() %>&month=<%= java.time.LocalDateTime.now().getMonthValue() %>">Listing
+                                mensuel FCV2A (Mois courant)</a>
                         </c:if>
                     </p>
 
