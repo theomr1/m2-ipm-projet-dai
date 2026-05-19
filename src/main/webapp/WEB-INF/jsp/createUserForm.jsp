@@ -19,7 +19,7 @@
             <label for="nom">Nom:</label><input name="nom" required />
             <label for="email">Mail:</label><input name="email" type="email" required />
             <label for="birthdate">Date de Naissance:</label><input name="birthdate" type="date" required />
-            <label for="pwd">Mot de Passe:</label><input name="pwd" type="password" required />
+            <label for="pwd">Mot de Passe:</label><input name="pwd" type="password" required minlength="8"/>
             <label for="picture">Photo:</label><input name="picture" type="file" accept="image/png, image/jpeg" />
             <input type="submit" value="S'inscrire" />
         </form>

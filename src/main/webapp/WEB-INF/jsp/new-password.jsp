@@ -22,12 +22,12 @@
             
             <div class="form-group">
                 <label for="password">Nouveau Mot de Passe</label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" required minlength="8">
             </div>
             
             <div class="form-group">
                 <label for="confirmPassword">Confirmer le Mot de Passe</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                <input type="password" id="confirmPassword" name="confirmPassword" required minlength="8">
             </div>
             
             <button type="submit">Modifier le Mot de Passe</button>
