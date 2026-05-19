@@ -55,7 +55,8 @@
                                                         <% } %>
 
                                                             <form method="POST"
-                                                                action="${pageContext.request.contextPath}/profil">
+                                                                action="${pageContext.request.contextPath}/profil"
+                                                                enctype="multipart/form-data">
                                                                 <input type="hidden" name="action" value="update">
 
                                                                 <div class="form-group">
@@ -92,6 +93,12 @@
                                         </div>
 
                                         <div class=" form-group">
+                                                                    <label for="photo">Photo de profil :</label>
+                                                                    <input type="file" id="photo" name="photo"
+                                                                        accept="image/png, image/jpeg" disabled>
+                                                                </div>
+
+                                                                <div class=" form-group">
                                                                     <button type="button" id="changePasswordBtn"
                                                                         onclick="togglePasswordSection()">Changer mot de
                                                                         passe</button>
@@ -145,6 +152,7 @@
                         const nomEl = document.getElementById('nom');
                         const mailEl = document.getElementById('mail');
                         const dateEl = document.getElementById('dateNaissance');
+                        const photoEl = document.getElementById('photo');
                         const modifyBtn = document.getElementById('modifyBtn');
                         const changePasswordBtn = document.getElementById('changePasswordBtn');
                         const passwordSection = document.getElementById('passwordSection');
@@ -172,6 +180,7 @@
                             if (nomEl) nomEl.disabled = false;
                             if (mailEl) mailEl.disabled = false;
                             if (dateEl) dateEl.disabled = false;
+                            if (photoEl) photoEl.disabled = false;
 
                             if (modifyBtn) modifyBtn.style.display = 'none';
                             if (changePasswordBtn) changePasswordBtn.style.display = 'inline-block';
@@ -208,6 +217,7 @@
                             if (nomEl) nomEl.value = window.initialValues.nom;
                             if (mailEl) mailEl.value = window.initialValues.mail;
                             if (dateEl) dateEl.value = window.initialValues.dateNaissance;
+                            if (photoEl) photoEl.value = '';
                             if (newPasswordEl) newPasswordEl.value = '';
                             if (confirmPasswordEl) confirmPasswordEl.value = '';
 
@@ -215,6 +225,7 @@
                             if (nomEl) nomEl.disabled = true;
                             if (mailEl) mailEl.disabled = true;
                             if (dateEl) dateEl.disabled = true;
+                            if (photoEl) photoEl.disabled = true;
                             if (newPasswordEl) newPasswordEl.disabled = true;
                             if (confirmPasswordEl) confirmPasswordEl.disabled = true;
 
