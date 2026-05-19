@@ -51,7 +51,7 @@ public class CoursController extends HttpServlet {
         request.setAttribute("classes", classeDao.list());
         request.setAttribute("groupes", groupeDao.list());
         request.setAttribute("utilisateurs", utilisateurDao.list());
-        request.setAttribute("cours", coursDao.list());
+        request.setAttribute("cours", coursDao.listAll());
         
         request.getRequestDispatcher("/WEB-INF/jsp/cours.jsp").forward(request, response);
     }
