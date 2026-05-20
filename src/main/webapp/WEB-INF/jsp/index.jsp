@@ -121,11 +121,11 @@
         <div class="card-section mb-3">
             <div class="section-title"><i class="fas fa-bell text-danger"></i> Appel en attente (${appelAFaire.size()})</div>
             <table class="miage-table">
-                <thead><tr><th>Cours</th><th>Date</th><th></th></tr></thead>
+                <thead><tr><th>Séance</th><th>Date</th><th></th></tr></thead>
                 <tbody>
                 <c:forEach var="s" items="${appelAFaire}">
                     <tr>
-                        <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
+                        <td class="text-bold">${s.nomSeance}</td>
                         <td>${s.heureDebut}</td>
                         <td class="text-right">
                             <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}"
@@ -147,11 +147,11 @@
             </c:when>
             <c:otherwise>
                 <table class="miage-table">
-                    <thead><tr><th>Cours</th><th>Début</th><th>Fin</th></tr></thead>
+                    <thead><tr><th>Séance</th><th>Début</th><th>Fin</th></tr></thead>
                     <tbody>
                     <c:forEach var="s" items="${seancesAVenir}">
                         <tr>
-                            <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
+                            <td class="text-bold">${s.nomSeance}</td>
                             <td>${s.heureDebut}</td>
                             <td>${s.heureFin}</td>
                         </tr>

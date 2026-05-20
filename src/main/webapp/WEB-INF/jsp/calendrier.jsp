@@ -68,7 +68,7 @@
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-name">${seance.nomSeance}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
                                     <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
                                 </div>
@@ -81,7 +81,7 @@
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-name">${seance.nomSeance}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
                                     <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
                                 </div>
@@ -94,7 +94,7 @@
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-name">${seance.nomSeance}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
                                     <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
                                 </div>
@@ -107,7 +107,7 @@
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-name">${seance.nomSeance}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
                                     <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
                                 </div>
@@ -120,7 +120,7 @@
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-name">${seance.nomSeance}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
                                     <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
                                 </div>

@@ -28,7 +28,7 @@
                 <tbody>
                 <c:forEach var="p" items="${presences}">
                     <tr>
-                        <td class="text-bold">${not empty p.seance.cours ? p.seance.cours.nomCours : '—'}</td>
+                        <td class="text-bold">${p.seance.nomSeance}</td>
                         <td class="text-sm">${p.seance.heureDebut}</td>
                         <td>
                             <c:choose>
@@ -143,7 +143,7 @@
                         <select name="idSeance" class="form-control" required>
                             <option value="">— Choisir —</option>
                             <c:forEach var="s" items="${seancesAVenir}">
-                                <option value="${s.idSeance}">${not empty s.cours ? s.cours.nomCours : '—'} — ${s.heureDebut}</option>
+                                <option value="${s.idSeance}">${s.nomSeance} — ${s.heureDebut}</option>
                             </c:forEach>
                         </select>
                     </div>

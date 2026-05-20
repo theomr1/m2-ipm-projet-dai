@@ -20,11 +20,8 @@
             <div class="section-title"><i class="fas fa-plus-circle"></i> Nouvelle séance</div>
             <form method="post" action="${pageContext.request.contextPath}/seances">
                 <input type="hidden" name="action" value="create"/>
-                <div class="form-group"><label class="form-label">Cours</label>
-                    <select name="idCours" class="form-control">
-                        <option value="">— Aucun —</option>
-                        <c:forEach var="c" items="${cours}"><option value="${c.idCours}">${c.nomCours}</option></c:forEach>
-                    </select>
+                <div class="form-group"><label class="form-label">Nom de la séance</label>
+                    <input type="text" name="nomSeance" class="form-control" placeholder="Ex : Cours magistral Java" required/>
                 </div>
                 <div class="form-row form-row-2">
                     <div class="form-group"><label class="form-label">Début</label><input type="datetime-local" name="heureDebut" class="form-control" required/></div>
@@ -70,11 +67,11 @@
                 <c:otherwise>
                 <div class="table-responsive">
                 <table class="miage-table">
-                    <thead><tr><th>Cours</th><th>Début</th><th>Fin</th><th>Enseignant</th><th>Classes</th><th class="text-center">Appel</th><th></th></tr></thead>
+                    <thead><tr><th>Nom</th><th>Début</th><th>Fin</th><th>Enseignant</th><th>Classes</th><th class="text-center">Appel</th><th></th></tr></thead>
                     <tbody>
                     <c:forEach var="s" items="${seances}">
                         <tr>
-                            <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
+                            <td class="text-bold">${s.nomSeance}</td>
                             <td class="text-sm">${s.heureDebut}</td>
                             <td class="text-sm">${s.heureFin}</td>
                             <td class="text-sm">${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : '—'}</td>
