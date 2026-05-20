@@ -65,11 +65,23 @@
         tbody td { padding: 2mm 2mm; border: 1px solid #ccc; vertical-align: middle; }
 
         .td-num    { text-align: center; width: 8mm; font-size: 8pt; color: #666; }
-        .td-nom    { width: 38mm; font-weight: bold; font-size: 9.5pt; }
-        .td-prenom { width: 32mm; }
+        .td-photo  { text-align: center; width: 14mm; padding: 1mm 1mm; }
+        .td-nom    { width: 34mm; font-weight: bold; font-size: 9.5pt; }
+        .td-prenom { width: 28mm; }
         .td-type   { text-align: center; width: 12mm; font-size: 8pt; font-weight: bold; }
-        .td-check  { text-align: center; width: 18mm; font-size: 13pt; line-height: 1; }
+        .td-check  { text-align: center; width: 16mm; font-size: 13pt; line-height: 1; }
         .td-sign   { width: auto; }
+        .print-avatar {
+            width: 11mm;
+            height: 11mm;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #888;
+            display: block;
+            margin: 0 auto;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
 
         .mark-p  { color: #1a7a1a; font-weight: bold; }
         .mark-a  { color: #cc0000; font-weight: bold; }
@@ -179,6 +191,7 @@
     <thead>
         <tr>
             <th class="td-num">N°</th>
+            <th class="td-photo">Photo</th>
             <th class="th-left td-nom">NOM</th>
             <th class="th-left td-prenom">Prénom</th>
             <th class="td-type">Type</th>
@@ -195,6 +208,7 @@
             <c:set var="rowCount" value="${st.count}"/>
             <tr class="${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
                 <td class="td-num">${st.count}</td>
+                <td class="td-photo"><img class="print-avatar" src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt=""/></td>
                 <td class="td-nom">${fn:toUpperCase(e.nom)}</td>
                 <td class="td-prenom">${e.prenom}</td>
                 <td class="td-type">
@@ -222,6 +236,7 @@
             <c:set var="p" value="${presenceMap[e.id]}"/>
             <tr class="row-ponctuel ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
                 <td class="td-num">${rowCount + st.count}</td>
+                <td class="td-photo"><img class="print-avatar" src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt=""/></td>
                 <td class="td-nom">${fn:toUpperCase(e.nom)} <span class="ponctuel-tag">PONCTUEL</span></td>
                 <td class="td-prenom">${e.prenom}</td>
                 <td class="td-type">
@@ -268,7 +283,27 @@
 </div>
 
 <script>
-    window.onload = function() { window.print(); };
+    // Hide broken photo icons (students without a profile picture)
+    document.querySelectorAll('img.print-avatar').forEach(function(img) {
+        img.addEventListener('error', function() {
+            this.style.visibility = 'hidden';
+        });
+    });
+    // Wait for all images to settle before printing
+    window.addEventListener('load', function() {
+        var imgs = Array.prototype.slice.call(document.images);
+        var pending = imgs.filter(function(i){ return !i.complete; });
+        if (pending.length === 0) {
+            setTimeout(function() { window.print(); }, 100);
+            return;
+        }
+        var remaining = pending.length;
+        pending.forEach(function(i) {
+            var done = function() { if (--remaining <= 0) setTimeout(function(){ window.print(); }, 100); };
+            i.addEventListener('load',  done);
+            i.addEventListener('error', done);
+        });
+    });
 </script>
 </body>
 </html>

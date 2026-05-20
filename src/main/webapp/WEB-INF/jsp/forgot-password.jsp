@@ -17,7 +17,7 @@
         <form method="post" action="${pageContext.request.contextPath}/forgot-password">
             <div class="form-group">
                 <label class="form-label"><i class="fas fa-envelope text-primary"></i> Adresse e-mail</label>
-                <input type="email" name="mail" class="form-control"
+                <input type="email" name="email" class="form-control"
                        placeholder="prenom.nom@universite.fr" required autofocus/>
             </div>
             <button type="submit" class="btn btn-primary btn-block">

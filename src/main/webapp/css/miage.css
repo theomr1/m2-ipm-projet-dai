@@ -1098,6 +1098,38 @@ select.form-control { cursor: pointer; }
     flex-shrink: 0;
 }
 
+/* Avatars circulaires fiche d'appel */
+.appel-student {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.appel-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-border, #e1e4e8);
+    background: #f3f3f3;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+.appel-avatar-fallback {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6b1f2e, #a23a4f);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
 /* ------------------------------------------------------------
    ALERTES / MESSAGES
    ------------------------------------------------------------ */

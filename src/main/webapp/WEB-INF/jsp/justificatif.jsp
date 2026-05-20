@@ -17,6 +17,39 @@
     <%-- Section 1 : absences enregistrées --%>
     <div class="card-section justif-section">
         <div class="section-title"><i class="fas fa-calendar-times"></i> Absences enregistrées</div>
+
+        <%-- Filtre Mois / Année --%>
+        <form method="get" action="${pageContext.request.contextPath}/justificatif" class="form-inline mb-4" style="gap:12px;align-items:flex-end;">
+            <div class="form-group" style="margin:0;">
+                <label class="form-label" for="filterMonth">Mois</label>
+                <select name="filterMonth" id="filterMonth" class="form-control">
+                    <option value="0"  ${filterMonth==0  ? 'selected' : ''}>Tous les mois</option>
+                    <option value="1"  ${filterMonth==1  ? 'selected' : ''}>Janvier</option>
+                    <option value="2"  ${filterMonth==2  ? 'selected' : ''}>Février</option>
+                    <option value="3"  ${filterMonth==3  ? 'selected' : ''}>Mars</option>
+                    <option value="4"  ${filterMonth==4  ? 'selected' : ''}>Avril</option>
+                    <option value="5"  ${filterMonth==5  ? 'selected' : ''}>Mai</option>
+                    <option value="6"  ${filterMonth==6  ? 'selected' : ''}>Juin</option>
+                    <option value="7"  ${filterMonth==7  ? 'selected' : ''}>Juillet</option>
+                    <option value="8"  ${filterMonth==8  ? 'selected' : ''}>Août</option>
+                    <option value="9"  ${filterMonth==9  ? 'selected' : ''}>Septembre</option>
+                    <option value="10" ${filterMonth==10 ? 'selected' : ''}>Octobre</option>
+                    <option value="11" ${filterMonth==11 ? 'selected' : ''}>Novembre</option>
+                    <option value="12" ${filterMonth==12 ? 'selected' : ''}>Décembre</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+                <label class="form-label" for="filterYear">Année</label>
+                <select name="filterYear" id="filterYear" class="form-control">
+                    <option value="0" ${filterYear==0 ? 'selected' : ''}>Toutes les années</option>
+                    <c:forEach var="year" items="${availableYears}">
+                        <option value="${year}" ${filterYear==year ? 'selected' : ''}>${year}</option>
+                    </c:forEach>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-filter"></i> Filtrer</button>
+        </form>
+
         <c:choose>
             <c:when test="${empty presences}">
                 <p class="empty-state">Aucune absence enregistrée.</p>

@@ -36,7 +36,7 @@
             <div class="form-row form-row-2">
                 <div class="form-group">
                     <label class="form-label"><i class="fas fa-envelope text-primary"></i> E-mail</label>
-                    <input type="email" name="mail" class="form-control"
+                    <input type="email" name="email" class="form-control"
                            placeholder="prenom.nom@universite.fr" required/>
                 </div>
                 <div class="form-group">
