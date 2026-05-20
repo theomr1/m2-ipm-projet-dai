@@ -139,7 +139,7 @@ public class JustificatifController extends HttpServlet {
                     seance.getEnseignant().getMail(),
                     seance.getEnseignant().getPrenom(),
                     user.getPrenom(), user.getNom(),
-                    seance.getNomSeance(),
+                    (seance.getCours() == null ? "" : seance.getCours().getNomCours()),
                     seance.getHeureDebut().toString(),
                     motifTrimmed != null ? motifTrimmed : "Aucun motif fourni"
                 );

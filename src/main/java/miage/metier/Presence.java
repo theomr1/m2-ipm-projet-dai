@@ -71,7 +71,7 @@ public class Presence {
     @Override
     public String toString() {
         return "Presence{id=" + idPresence + ", etudiant=" + (etudiant != null ? etudiant.getPrenom() : "?")
-                + ", seance=" + (seance != null ? seance.getNomSeance() : "?")
+                + ", seance=" + (seance != null ? (seance.getCours() == null ? "" : seance.getCours().getNomCours()) : "?")
                 + ", statut=" + statut
                 + ", justificatif=" + (justificatif != null ? justificatif.getNomFichier() : "aucun") + "}";
     }

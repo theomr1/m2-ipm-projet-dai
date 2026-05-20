@@ -67,4 +67,16 @@ public class UserDao {
             return results.isEmpty() ? null : results.get(0);
         }
     }
+
+	public User getUser(int userId) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<User> results = session.createQuery("FROM User WHERE idUtilisateur = :userId", User.class)
+                                        .setParameter("userId", userId)
+                                        .setMaxResults(1)
+                                        .list();
+            session.getTransaction().commit();
+            return results.isEmpty() ? null : results.get(0);
+        }
+	}
 }

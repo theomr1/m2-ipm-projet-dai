@@ -21,6 +21,7 @@ public class HibernateUtil {
             configuration.addAnnotatedClass(miage.metier.TestTable.class);
             configuration.addAnnotatedClass(miage.metier.User.class);
             configuration.addAnnotatedClass(miage.metier.Classe.class);
+            configuration.addAnnotatedClass(miage.metier.Cours.class);
             configuration.addAnnotatedClass(miage.metier.Seance.class);
             configuration.addAnnotatedClass(miage.metier.Groupe.class);
             configuration.addAnnotatedClass(miage.metier.PasswordResetToken.class);

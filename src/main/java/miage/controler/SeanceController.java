@@ -11,10 +11,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import miage.dao.ClasseDao;
+import miage.dao.CoursDao;
 import miage.dao.GroupeDao;
 import miage.dao.HibernateUtil;
 import miage.dao.SeanceDao;
 import miage.metier.Classe;
+import miage.metier.Cours;
 import miage.metier.Groupe;
 import miage.metier.Role;
 import miage.metier.Seance;
@@ -29,6 +31,7 @@ public class SeanceController extends HttpServlet {
     private final SeanceDao seanceDao = new SeanceDao();
     private final ClasseDao classeDao = new ClasseDao();
     private final GroupeDao groupeDao = new GroupeDao();
+    private final CoursDao coursDao = new CoursDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -36,7 +39,6 @@ public class SeanceController extends HttpServlet {
         User user = authenticated(request, response);
         if (user == null) return;
 
-        // Élèves n'ont pas accès aux séances
         if (isEleve(user)) {
             response.sendRedirect(request.getContextPath() + "/home");
             return;
@@ -48,6 +50,7 @@ public class SeanceController extends HttpServlet {
         request.setAttribute("classes", classeDao.list());
         request.setAttribute("groupes", groupeDao.list());
         request.setAttribute("utilisateurs", listUsers());
+        request.setAttribute("cours", coursDao.list());
         request.getRequestDispatcher("/WEB-INF/jsp/seances.jsp").forward(request, response);
     }
 
@@ -57,7 +60,6 @@ public class SeanceController extends HttpServlet {
         User user = authenticated(request, response);
         if (user == null) return;
 
-        // Seuls ADMIN et ENSEIGNANT peuvent modifier
         if (user.getRole() != Role.ADMIN && user.getRole() != Role.ENSEIGNANT) {
             response.sendRedirect(request.getContextPath() + "/seances");
             return;
@@ -67,13 +69,23 @@ public class SeanceController extends HttpServlet {
 
         if ("create".equals(action)) {
             Seance s = new Seance();
-            s.setNomSeance(request.getParameter("nomSeance"));
             s.setHeureDebut(parseDateTime(request.getParameter("heureDebut")));
             s.setHeureFin(parseDateTime(request.getParameter("heureFin")));
 
             String idEnseignant = request.getParameter("idEnseignant");
             if (idEnseignant != null && !idEnseignant.isEmpty())
                 s.setEnseignant(getUser(Integer.parseInt(idEnseignant)));
+
+            String idCours = request.getParameter("idCours");
+            if (idCours != null && !idCours.isEmpty()) {
+                Cours c = coursDao.read(Integer.parseInt(idCours));
+                if (c != null) s.setCours(c);
+            }
+            
+            if (s.getCours() == null) {
+                response.sendRedirect(request.getContextPath() + "/seances");
+                return;
+            }
 
             String[] idClasses = request.getParameterValues("idClasses");
             if (idClasses != null) {

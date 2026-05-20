@@ -52,8 +52,8 @@
                                                 href="${pageContext.request.contextPath}/gestion-justificatifs">Justificatifs</a>
                                         </c:when>
                                         <c:when test="${roleName == 'SCOLARITE'}">
-                                            | <a
-                                                href="${pageContext.request.contextPath}/gestion-justificatifs">Justificatifs</a>
+                                            | <a href="${pageContext.request.contextPath}/gestion-justificatifs">Justificatifs</a>
+                                            | <a href="${pageContext.request.contextPath}/scolarite/listing-pdf?year=<%= java.time.LocalDateTime.now().getYear() %>&amp;month=<%= java.time.LocalDateTime.now().getMonthValue() %>">Listing FCV2A</a>
                                         </c:when>
                                         <c:when test="${roleName == 'ENSEIGNANT'}">
                                             | <a href="${pageContext.request.contextPath}/seances">Mes séances</a>
@@ -147,7 +147,7 @@
                                                         <tbody>
                                                             <c:forEach var="s" items="${appelAFaire}">
                                                                 <tr>
-                                                                    <td>${s.nomSeance}</td>
+                                                                    <td>${s.cours == null ? '' : s.cours.nomCours}</td>
                                                                     <td>${s.heureDebut}</td>
                                                                     <td><a
                                                                             href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}">Faire
@@ -175,7 +175,7 @@
                                                             <tbody>
                                                                 <c:forEach var="s" items="${seancesAVenir}">
                                                                     <tr>
-                                                                        <td>${s.nomSeance}</td>
+                                                                        <td>${s.cours == null ? '' : s.cours.nomCours}</td>
                                                                         <td>${s.heureDebut}</td>
                                                                         <td>${s.heureFin}</td>
                                                                     </tr>
