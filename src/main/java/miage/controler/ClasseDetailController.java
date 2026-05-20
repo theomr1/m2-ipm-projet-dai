@@ -5,19 +5,22 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
+import org.hibernate.Session;
+
 import miage.dao.ClasseDao;
 import miage.dao.GroupeDao;
 import miage.dao.HibernateUtil;
 import miage.metier.Classe;
 import miage.metier.Groupe;
+import miage.metier.Role;
 import miage.metier.User;
-import javax.servlet.annotation.WebServlet;
-import org.hibernate.Session;
 
 @WebServlet(name = "ClasseDetail", urlPatterns = "/classe")
 public class ClasseDetailController extends HttpServlet {
@@ -36,13 +39,17 @@ public class ClasseDetailController extends HttpServlet {
 
         List<User> allUsers = listAllUsers();
         List<User> notEnrolled = new ArrayList<>();
+        
+        // On ne garde que ceux qui ne sont pas dans la classe ET qui sont des étudiants
         for (User u : allUsers) {
-            if (!eleveIds.contains(u.getId())) notEnrolled.add(u);
+            if (!eleveIds.contains(u.getId()) && (u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA)) {
+                notEnrolled.add(u);
+            }
         }
 
         request.setAttribute("classe", classe);
         request.setAttribute("eleveIds", eleveIds);
-        request.setAttribute("notEnrolled", notEnrolled);
+        request.setAttribute("notEnrolled", notEnrolled); // La bonne variable !
         request.setAttribute("groupes", groupeDao.listByClasse(idClasse));
         request.getRequestDispatcher("/WEB-INF/jsp/classeDetail.jsp").forward(request, response);
     }
@@ -68,7 +75,7 @@ public class ClasseDetailController extends HttpServlet {
 
         } else if ("remove-eleve".equals(action)) {
             int idUser = Integer.parseInt(request.getParameter("idUser"));
-            classeDao.removeEleve(idClasse, idUser); // cascades to groups
+            classeDao.removeEleve(idClasse, idUser); 
 
         } else if ("create-groupe".equals(action)) {
             String nom = request.getParameter("nomGroupe");
