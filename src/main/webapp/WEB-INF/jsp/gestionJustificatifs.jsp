@@ -33,7 +33,7 @@
                 <c:forEach var="p" items="${presences}">
                     <tr>
                         <td><span class="text-bold">${p.etudiant.prenom} ${p.etudiant.nom}</span><br/><span class="text-sm text-muted">${p.etudiant.mail}</span></td>
-                        <td class="text-sm">${p.seance.nomSeance}<br/><span class="text-muted">${p.seance.heureDebut}</span></td>
+                        <td class="text-sm">${not empty p.seance.cours ? p.seance.cours.nomCours : '—'}<br/><span class="text-muted">${p.seance.heureDebut}</span></td>
                         <td>
                             <c:choose>
                                 <c:when test="${p.statut=='ABSENT'}"><span class="badge badge-absent">Absent</span></c:when>

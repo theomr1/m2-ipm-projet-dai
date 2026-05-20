@@ -125,7 +125,7 @@
                 <tbody>
                 <c:forEach var="s" items="${appelAFaire}">
                     <tr>
-                        <td class="text-bold">${s.nomSeance}</td>
+                        <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
                         <td>${s.heureDebut}</td>
                         <td class="text-right">
                             <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}"
@@ -151,7 +151,7 @@
                     <tbody>
                     <c:forEach var="s" items="${seancesAVenir}">
                         <tr>
-                            <td class="text-bold">${s.nomSeance}</td>
+                            <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
                             <td>${s.heureDebut}</td>
                             <td>${s.heureFin}</td>
                         </tr>

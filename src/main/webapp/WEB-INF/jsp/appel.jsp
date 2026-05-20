@@ -32,7 +32,7 @@
                     </c:if>
                     </span>
                 </c:if>
-                <span><i class="fas fa-chalkboard"></i> <strong>${seance.nomSeance}</strong></span>
+                <span><i class="fas fa-chalkboard"></i> <strong>${not empty seance.cours ? seance.cours.nomCours : '—'}</strong></span>
                 <c:if test="${not empty seance.enseignant}">
                     <span><i class="fas fa-user-tie"></i> ${seance.enseignant.prenom} ${seance.enseignant.nom}</span>
                 </c:if>
