@@ -18,8 +18,6 @@ public class HibernateUtil {
             // Load properties and mappings from hibernate.cfg.xml
             configuration.configure("hibernate.cfg.xml");
 
-            configuration.addAnnotatedClass(miage.metier.TestTable.class);
-            configuration.addAnnotatedClass(miage.metier.User.class);
             configuration.addAnnotatedClass(miage.metier.Classe.class);
             configuration.addAnnotatedClass(miage.metier.Cours.class);
             configuration.addAnnotatedClass(miage.metier.Seance.class);
