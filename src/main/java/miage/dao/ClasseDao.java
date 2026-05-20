@@ -36,6 +36,18 @@ public class ClasseDao {
     public void delete(int id) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
+            // Remove students from all groups within this class (GROUPE_ELEVE)
+            session.createNativeQuery(
+                "DELETE FROM GROUPE_ELEVE WHERE idGroupe IN (SELECT idGroupe FROM GROUPE WHERE idClasse = :id)"
+            ).setParameter("id", id).executeUpdate();
+            // Delete the groups themselves (they FK-reference Classe)
+            session.createQuery("DELETE FROM Groupe WHERE classe.idClasse = :id")
+                   .setParameter("id", id).executeUpdate();
+            // Remove class from seance-class junction table (owned by Seance)
+            session.createNativeQuery("DELETE FROM SEANCE_CLASSE WHERE idClasse = :id")
+                   .setParameter("id", id).executeUpdate();
+            // Clear L1 cache after bulk ops, then delete class (Hibernate cleans CLASSE_ELEVE)
+            session.clear();
             Classe obj = session.get(Classe.class, id);
             if (obj != null) {
                 obj.getEleves().clear();

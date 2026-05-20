@@ -1,38 +1,44 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modification du Mot de Passe</title>
+    <title>Nouveau mot de passe — IPM Scolarité</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
-<body>
+<body style="padding-top:0;">
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <i class="fas fa-lock fa-2x text-primary"></i>
+            <h1 class="auth-title mt-2">Nouveau mot de passe</h1>
+            <p class="auth-subtitle">Choisissez un mot de passe sécurisé (8 caractères minimum).</p>
+        </div>
 
-    <div class="form-container">
-        <h2>Modification du Mot de Passe</h2>
-        
-        <!-- Display error messages if passwords don't match -->
-        <% if (request.getAttribute("error") != null) { %>
-            <div class="error-message"><%= request.getAttribute("error") %></div>
-        <% } %>
+        <c:if test="${not empty error}">
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i> ${error}
+            </div>
+        </c:if>
 
-        <form action="${pageContext.request.contextPath}/reset-password" method="POST">
-            
-            <input type="hidden" name="token" value="${token}">
-            
+        <form method="post" action="${pageContext.request.contextPath}/reset-password">
+            <input type="hidden" name="token" value="${token}"/>
             <div class="form-group">
-                <label for="password">Nouveau Mot de Passe</label>
-                <input type="password" id="password" name="password" required minlength="8">
+                <label class="form-label"><i class="fas fa-lock text-primary"></i> Nouveau mot de passe</label>
+                <input type="password" name="password" class="form-control"
+                       placeholder="••••••••" minlength="8" required/>
             </div>
-            
             <div class="form-group">
-                <label for="confirmPassword">Confirmer le Mot de Passe</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" required minlength="8">
+                <label class="form-label"><i class="fas fa-lock text-primary"></i> Confirmer le mot de passe</label>
+                <input type="password" name="confirmPassword" class="form-control"
+                       placeholder="••••••••" minlength="8" required/>
             </div>
-            
-            <button type="submit">Modifier le Mot de Passe</button>
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-save"></i> Enregistrer le mot de passe
+            </button>
         </form>
     </div>
-
+</div>
+<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
 </body>
 </html>

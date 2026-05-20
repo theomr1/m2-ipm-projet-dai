@@ -47,8 +47,17 @@ public class SeanceDao {
     public void delete(int id) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
+            // Presences reference Seance (idSeance) — delete them first
+            session.createQuery("DELETE FROM Presence WHERE seance.idSeance = :id")
+                   .setParameter("id", id).executeUpdate();
+            // Clear L1 cache after bulk op, then delete seance (Hibernate cleans SEANCE_CLASSE/SEANCE_GROUPE)
+            session.clear();
             Seance obj = session.get(Seance.class, id);
-            if (obj != null) session.delete(obj);
+            if (obj != null) {
+                obj.getClasses().clear();
+                obj.getGroupes().clear();
+                session.delete(obj);
+            }
             t.commit();
         }
     }

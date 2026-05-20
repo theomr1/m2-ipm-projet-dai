@@ -36,6 +36,11 @@ public class GroupeDao {
     public void delete(int id) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
+            // Remove groupe from seance-groupe junction table (owned by Seance)
+            session.createNativeQuery("DELETE FROM SEANCE_GROUPE WHERE idGroupe = :id")
+                   .setParameter("id", id).executeUpdate();
+            // Clear L1 cache after bulk op, then delete groupe (Hibernate cleans GROUPE_ELEVE)
+            session.clear();
             Groupe obj = session.get(Groupe.class, id);
             if (obj != null) {
                 obj.getEleves().clear();
