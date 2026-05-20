@@ -6,7 +6,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Fiche d'appel — ${seance.nomSeance}</title>
+    <title>Fiche d'appel — ${not empty seance.cours ? seance.cours.nomCours : 'Séance sans cours'}</title>
     <style>
         @page { size: A4 portrait; margin: 16mm 14mm; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -126,7 +126,7 @@
 <div class="info-grid">
     <div class="info-row">
         <span class="info-label">Cours :</span>
-        <span class="info-value">${seance.nomSeance}</span>
+        <span class="info-value">${not empty seance.cours ? seance.cours.nomCours : '—'}</span>
     </div>
     <div class="info-row">
         <span class="info-label">Date :</span>

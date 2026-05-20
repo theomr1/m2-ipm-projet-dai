@@ -40,9 +40,9 @@
             <c:if test="${seance.appelFait}">
                 <span class="badge badge-valide" style="font-size:0.9rem;"><i class="fas fa-check-circle"></i> Appel effectué</span>
             </c:if>
-            <button type="button" onclick="window.print()" class="btn btn-outline-secondary no-print">
-                <i class="fas fa-print"></i> Imprimer
-            </button>
+                <button type="button" onclick="window.open('${pageContext.request.contextPath}/appel/print?idSeance=${seance.idSeance}', '_blank')" class="btn btn-outline-secondary no-print">
+                    <i class="fas fa-print"></i> Imprimer
+                </button>
         </div>
     </div>
 
