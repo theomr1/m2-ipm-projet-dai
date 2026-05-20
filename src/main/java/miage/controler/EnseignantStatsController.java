@@ -1,0 +1,98 @@
+package miage.controler;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import miage.dao.PresenceDao;
+import miage.dao.SeanceDao;
+import miage.dao.UserDao;
+import miage.metier.Presence;
+import miage.metier.Role;
+import miage.metier.Seance;
+import miage.metier.StatutPresence;
+import miage.metier.User;
+
+@WebServlet(name = "EnseignantStatsController", urlPatterns = "/enseignant/statistiques-absences")
+public class EnseignantStatsController extends HttpServlet {
+
+    private final UserDao userDao = new UserDao();
+    private final SeanceDao seanceDao = new SeanceDao();
+    private final PresenceDao presenceDao = new PresenceDao();
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        User user = (User) request.getSession().getAttribute("user");
+        if (user == null || user.getRole() != Role.ENSEIGNANT) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Accès réservé aux enseignants.");
+            return;
+        }
+
+        List<User> students = userDao.list().stream()
+                .filter(u -> u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA)
+                .collect(Collectors.toList());
+        
+        List<String> cours = seanceDao.list().stream()
+                .map(Seance::getNomSeance)
+                .filter(name -> name != null && !name.trim().isEmpty())
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
+
+        request.setAttribute("etudiants", students);
+        request.setAttribute("cours", cours);
+
+        String etudiantIdParam = request.getParameter("etudiantId");
+        String nomCoursParam = request.getParameter("cours");
+
+        if (etudiantIdParam != null && !etudiantIdParam.trim().isEmpty()) {
+            Integer etudiantId = Integer.parseInt(etudiantIdParam);
+            List<Presence> allPresences = presenceDao.listByFilters(etudiantId, nomCoursParam, null, null, null);
+            
+            long totalAppels = allPresences.size();
+            List<Presence> absences = allPresences.stream()
+                .filter(p -> p.getStatut() == StatutPresence.ABSENT)
+                .collect(Collectors.toList());
+            List<Presence> retards = allPresences.stream()
+                .filter(p -> p.getStatut() == StatutPresence.EN_RETARD)
+                .collect(Collectors.toList());
+            List<Presence> infractions = allPresences.stream()
+                .filter(p -> p.getStatut() == StatutPresence.ABSENT || p.getStatut() == StatutPresence.EN_RETARD)
+                .collect(Collectors.toList());
+                
+            long totalAbsences = absences.size();
+            long totalRetards = retards.size();
+            long totalAbsencesEtRetards = infractions.size();
+            
+            double tauxAbsence = 0.0;
+            double tauxRetard = 0.0;
+            if (totalAppels > 0) {
+                tauxAbsence = ((double) totalAbsences / totalAppels) * 100.0;
+                tauxRetard = ((double) totalRetards / totalAppels) * 100.0;
+            }
+            
+            request.setAttribute("selectedEtudiantId", etudiantId);
+            request.setAttribute("selectedCours", nomCoursParam);
+            request.setAttribute("infractions", infractions);
+            request.setAttribute("tauxAbsence", tauxAbsence);
+            request.setAttribute("tauxRetard", tauxRetard);
+            request.setAttribute("totalAppels", totalAppels);
+            request.setAttribute("totalAbsences", totalAbsences);
+            request.setAttribute("totalRetards", totalRetards);
+            request.setAttribute("totalAbsencesEtRetards", totalAbsencesEtRetards);
+            
+            User selectedEtudiant = userDao.read(etudiantId);
+            request.setAttribute("selectedEtudiant", selectedEtudiant);
+        }
+
+        this.getServletContext().getRequestDispatcher("/WEB-INF/jsp/enseignantStats.jsp").forward(request, response);
+    }
+}

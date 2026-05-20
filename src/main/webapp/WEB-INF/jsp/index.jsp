@@ -31,7 +31,8 @@
                             <p>
                                 Bonjour, <strong>${sessionScope.user.prenom} ${sessionScope.user.nom}</strong>
                                 <c:if test="${not empty sessionScope.user.role}"> —
-                                    <em>${sessionScope.user.role.name}</em></c:if>
+                                    <em>${sessionScope.user.role.name}</em>
+                                </c:if>
                                 &nbsp;|&nbsp; <a href="${pageContext.request.contextPath}/profil">Profil</a>
                                 &nbsp;|&nbsp; <a href="${pageContext.request.contextPath}/deconnection">Déconnexion</a>
                             </p>
@@ -185,6 +186,9 @@
                                                 </c:choose>
                                                 <p><a href="${pageContext.request.contextPath}/seances">Toutes mes
                                                         séances →</a></p>
+                                                <p><a
+                                                        href="${pageContext.request.contextPath}/enseignant/statistiques-absences">Consulter
+                                                        le taux d'absences des étudiants</a></p>
                                             </c:if>
 
                                             <%-- ════════════════════════════════════════════════════════════════
