@@ -15,7 +15,6 @@ import miage.dao.SeanceDao;
 import miage.dao.UserDao;
 import miage.metier.Presence;
 import miage.metier.Role;
-import miage.metier.Seance;
 import miage.metier.StatutPresence;
 import miage.metier.User;
 
@@ -41,7 +40,7 @@ public class EnseignantStatsController extends HttpServlet {
                 .collect(Collectors.toList());
         
         List<String> cours = seanceDao.list().stream()
-                .map(Seance::getNomSeance)
+                .map(s -> s.getCours() != null ? s.getCours().getNomCours() : null)
                 .filter(name -> name != null && !name.trim().isEmpty())
                 .distinct()
                 .sorted()
@@ -55,7 +54,14 @@ public class EnseignantStatsController extends HttpServlet {
 
         if (etudiantIdParam != null && !etudiantIdParam.trim().isEmpty()) {
             Integer etudiantId = Integer.parseInt(etudiantIdParam);
-            List<Presence> allPresences = presenceDao.listByFilters(etudiantId, nomCoursParam, null, null, null);
+            User selectedEtudiant = userDao.read(etudiantId);
+            
+            List<Presence> allPresences = presenceDao.listByEtudiant(selectedEtudiant);
+            if (nomCoursParam != null && !nomCoursParam.trim().isEmpty()) {
+                allPresences = allPresences.stream()
+                        .filter(p -> p.getSeance() != null && p.getSeance().getCours() != null && nomCoursParam.equals(p.getSeance().getCours().getNomCours()))
+                        .collect(Collectors.toList());
+            }
             
             long totalAppels = allPresences.size();
             List<Presence> absences = allPresences.stream()
@@ -89,7 +95,6 @@ public class EnseignantStatsController extends HttpServlet {
             request.setAttribute("totalRetards", totalRetards);
             request.setAttribute("totalAbsencesEtRetards", totalAbsencesEtRetards);
             
-            User selectedEtudiant = userDao.read(etudiantId);
             request.setAttribute("selectedEtudiant", selectedEtudiant);
         }
 

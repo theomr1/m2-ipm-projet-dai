@@ -79,9 +79,15 @@
                                 <tbody>
                                     <c:forEach var="infraction" items="${infractions}">
                                         <tr>
-                                            <td>${infraction.seance.nomSeance}</td>
+                                            <td>${infraction.seance.cours.nomCours}</td>
                                             <td>
-                                                ${infraction.seance.heureDebut}
+                                                <fmt:formatNumber pattern="00"
+                                                    value="${infraction.seance.heureDebut.dayOfMonth}" />/
+                                                <fmt:formatNumber pattern="00"
+                                                    value="${infraction.seance.heureDebut.monthValue}" />
+                                                /${infraction.seance.heureDebut.year} à
+                                                <fmt:formatNumber pattern="00"
+                                                    value="${infraction.seance.heureDebut.hour}" /> h
                                             </td>
                                             <td>${infraction.statut}</td>
                                             <td>${infraction.annotation}</td>
