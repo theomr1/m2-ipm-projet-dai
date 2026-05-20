@@ -22,8 +22,6 @@ public class Seance {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idSeance;
 
-    private String nomSeance;
-
     private boolean appelFait = false;
 
     private LocalDateTime heureDebut;
@@ -33,8 +31,12 @@ public class Seance {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "idEnseignant")
     private User enseignant;
+    
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "idCours")
+    private Cours cours;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
         name = "SEANCE_CLASSE",
         joinColumns = @JoinColumn(name = "idSeance"),
@@ -55,9 +57,6 @@ public class Seance {
     public int getIdSeance() { return idSeance; }
     public void setIdSeance(int idSeance) { this.idSeance = idSeance; }
 
-    public String getNomSeance() { return nomSeance; }
-    public void setNomSeance(String nomSeance) { this.nomSeance = nomSeance; }
-
     public boolean isAppelFait() { return appelFait; }
     public void setAppelFait(boolean appelFait) { this.appelFait = appelFait; }
 
@@ -76,8 +75,22 @@ public class Seance {
     public Set<Groupe> getGroupes() { return groupes; }
     public void setGroupes(Set<Groupe> groupes) { this.groupes = groupes; }
 
+    public Cours getCours() {
+		return cours;
+	}
+
+	public void setCours(Cours cours) {
+		this.cours = cours;
+	}
+
+	
     @Override
     public String toString() {
-        return "Seance{id=" + idSeance + ", nom='" + nomSeance + "', debut=" + heureDebut + "}";
+    	Cours c = this.getCours();
+    	String nomCours = "";
+    	if (c != null) {
+    		nomCours = c.getNomCours();
+    	}
+        return "Seance{id=" + idSeance + ", cours='" + nomCours + "', debut=" + heureDebut + "}";
     }
 }

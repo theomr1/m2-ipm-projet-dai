@@ -1,44 +1,43 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Appel — ${seance.nomSeance}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appel — ${seance.cours == null ? '' : seance.cours.nomCours}</title>
 </head>
-<body style="padding: 24px; font-family: sans-serif;">
+<body style="padding:24px; font-family:sans-serif;">
+
     <nav>
-        <a href="${pageContext.request.contextPath}/home">← Accueil</a> |
+        <a href="${pageContext.request.contextPath}/home?noredirect=true">← Accueil</a> |
         <a href="${pageContext.request.contextPath}/seances">← Séances</a>
     </nav>
-	
-	<div class="container">
-	    <h2>Fiche d'Appel</h2>
-		<section class="section-about">
-			<h3>Cours : ${seance.nomSeance} | Classe : MIAGE M2 IPM</h3>
-			<div class="informations">
-			    <p>
-					<!-- Parse the begin date -->
-					<c:set var="BDateString" value="${seance.heureDebut}" />
-					<fmt:parseDate value="${BDateString}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedBDateObject" />
-					<strong>Date :</strong> <fmt:formatDate value="${parsedBDateObject}" pattern="dd/MM/yyyy" />&nbsp;&nbsp;
-					<strong>Début :</strong> <fmt:formatDate value="${parsedBDateObject}" pattern="HH:mm" />&nbsp;&nbsp;
-	
-					<!-- Parse the end date -->
-					<c:set var="EDateString" value="${seance.heureFin}" />
-					<fmt:parseDate value="${EDateString}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedEDateObject" />
-					<strong>Fin :</strong> <fmt:formatDate value="${parsedEDateObject}" pattern="HH:mm" />&nbsp;&nbsp;
-				</p>
-			</div>
-		</section>
-		<section id="section-students">			
-		    <c:if test="${seance.appelFait}">
-		        <p style="color: green; font-weight: bold;">✓ Appel déjà effectué — vous pouvez modifier les présences ci-dessous.</p>
-		    </c:if>
 
+    <h2>Fiche d'Appel</h2>
+
+    <%-- ── Infos séance ── --%>
+    <section>
+        <h3>Cours : ${seance.cours == null ? '—' : seance.cours.nomCours}</h3>
+        <p>
+            <c:set var="dtDebut" value="${seance.heureDebut}"/>
+            <fmt:parseDate value="${dtDebut}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedDebut"/>
+            <strong>Date :</strong> <fmt:formatDate value="${parsedDebut}" pattern="dd/MM/yyyy"/>&nbsp;&nbsp;
+            <strong>Début :</strong> <fmt:formatDate value="${parsedDebut}" pattern="HH:mm"/>
+            <c:if test="${not empty seance.heureFin}">
+                <c:set var="dtFin" value="${seance.heureFin}"/>
+                <fmt:parseDate value="${dtFin}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedFin"/>
+                &nbsp;&nbsp;<strong>Fin :</strong> <fmt:formatDate value="${parsedFin}" pattern="HH:mm"/>
+            </c:if>
+        </p>
+    </section>
+
+    <c:if test="${seance.appelFait}">
+        <p style="color:green; font-weight:bold;">✓ Appel déjà effectué — vous pouvez modifier ci-dessous.</p>
+    </c:if>
+	<section>
 		    <c:choose>
 		        <c:when test="${empty etudiants}">
 		            <p>Aucun étudiant inscrit dans les classes de cette séance.</p>
@@ -76,12 +75,15 @@
 		                                    <tr>
 												<td>
 													<!-- TODO: change by the student photo -->
-													<img src="${pageContext.request.contextPath}/userPhoto" alt="Photo profil">
+													<img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="Photo profil">
 												</td>
 		                                        <td><strong>${e.prenom} ${e.nom}</strong></td>
 												<td>
-													<!-- TODO: change by the student value (fi or fa) -->
-													<span class="badge-fi">FI</span>
+													<c:choose>
+		                                               <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
+		                                               <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
+		                                               <c:otherwise>—</c:otherwise>
+                                        			</c:choose>
 												</td> 
 		                                        <td><strong style="color:#155724;">ABJ</strong></td>
 		                                        <td>${not empty decl.commentaire ? decl.commentaire : '—'}</td>
@@ -170,7 +172,7 @@
 								<tr style="${isPonctuel ? 'background-color: #fff9e6;' : ''}">
 									<td>
 										<!-- TODO: change by the student photo -->
-										<img src="${pageContext.request.contextPath}/userPhoto" alt="Photo profil">
+										<img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="Photo profil">
 									</td>
 									<td>
 										${e.prenom} ${e.nom}
@@ -179,8 +181,11 @@
 										</c:if>
 									</td>
 									<td>
-										<!-- TODO: change by the student value (fi or fa) -->
-										<span class="badge-fi">FI</span>
+										<c:choose>
+                                               <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
+                                               <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
+                                               <c:otherwise>—</c:otherwise>
+                                        </c:choose>
 									</td> 
 									<td>
 										<label>
@@ -226,8 +231,19 @@
 									
 									<tr style="background-color: #fff9e6;">
 										<td>
+											<!-- TODO: change by the student photo -->
+											<img src="${pageContext.request.contextPath}/userPhoto?idUser=${etudPonctuel.id}" alt="Photo profil">
+										</td>
+										<td>
 											${etudPonctuel.prenom} ${etudPonctuel.nom}
 											<span style="background: #ffc107; font-size: 11px; padding: 2px 5px; border-radius: 3px; margin-left: 5px; font-weight: bold;">Ponctuel</span>
+										</td>
+										<td>
+											<c:choose>
+                                                <c:when test="${etudPonctuel.role.name == 'ELEVEFI'}">FI</c:when>
+                                                <c:when test="${etudPonctuel.role.name == 'ELEVEFA'}">FA</c:when>
+                                                <c:otherwise>—</c:otherwise>
+                                            </c:choose>
 										</td>
 										<td>
 											<label>

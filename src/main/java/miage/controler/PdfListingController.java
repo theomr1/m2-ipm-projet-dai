@@ -1,8 +1,7 @@
 package miage.controler;
 
 import java.io.IOException;
-import java.time.LocalDate;
-import java.time.YearMonth;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
@@ -23,9 +22,10 @@ import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
 
 import miage.dao.PresenceDao;
+import miage.metier.Cours;
 import miage.metier.Presence;
 import miage.metier.Role;
-import miage.metier.StatutPresence;
+import miage.metier.Seance;
 import miage.metier.User;
 
 @WebServlet(name = "ListingPdf", urlPatterns = "/scolarite/listing-pdf")
@@ -43,34 +43,19 @@ public class PdfListingController extends HttpServlet {
             return;
         }
 
-        Integer etudiantId = null;
-        String etudiantIdParam = request.getParameter("etudiantId");
-        if (etudiantIdParam != null && !etudiantIdParam.trim().isEmpty()) {
-            etudiantId = Integer.parseInt(etudiantIdParam);
-        }
-
-        String cours = request.getParameter("cours");
-
-        LocalDate jour = null;
-        String jourParam = request.getParameter("jour");
-        if (jourParam != null && !jourParam.trim().isEmpty()) {
-            jour = LocalDate.parse(jourParam);
-        }
-
-        YearMonth mois = null;
-        String moisParam = request.getParameter("mois");
-        if (moisParam != null && !moisParam.trim().isEmpty()) {
-            mois = YearMonth.parse(moisParam);
-        }
-
-        StatutPresence statut = null;
-        String statutParam = request.getParameter("statut");
-        if (statutParam != null && !statutParam.trim().isEmpty()) {
-            statut = StatutPresence.valueOf(statutParam);
+        int year;
+        int month;
+        try {
+            year  = Integer.parseInt(request.getParameter("year"));
+            month = Integer.parseInt(request.getParameter("month"));
+        } catch (Exception e) {
+            year  = LocalDateTime.now().getYear();
+            month = LocalDateTime.now().getMonthValue();
         }
 
         response.setContentType("application/pdf");
-        response.setHeader("Content-Disposition", "attachment; filename=\"listing_presence_personnalise.pdf\"");
+        response.setHeader("Content-Disposition",
+            "attachment; filename=\"listing_presence_alternants_" + year + "_" + String.format("%02d", month) + ".pdf\"");
 
         try {
             Document document = new Document();
@@ -78,21 +63,23 @@ public class PdfListingController extends HttpServlet {
             document.open();
 
             Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16);
-            Paragraph title = new Paragraph("Listing de présence personnalisé", titleFont);
+            Paragraph title = new Paragraph(
+                "Listing mensuel de présence des alternants (FCV2A) - "
+                + String.format("%02d", month) + "/" + year, titleFont);
             title.setAlignment(Element.ALIGN_CENTER);
             title.setSpacingAfter(20);
             document.add(title);
 
-            List<Presence> presences = presenceDao.listByFilters(etudiantId, cours, jour, mois, statut);
+            List<Presence> presences = presenceDao.listByRoleAndMonth(Role.ELEVEFA, year, month);
 
             if (presences.isEmpty()) {
-                document.add(new Paragraph("Aucune présence enregistrée correspondant à ces filtres."));
+                document.add(new Paragraph("Aucune présence enregistrée pour les alternants ce mois-ci."));
             } else {
                 PdfPTable table = new PdfPTable(6);
                 table.setWidthPercentage(100);
                 table.setWidths(new float[]{2f, 2f, 2f, 2f, 2f, 2f});
 
-                String[] headers = {"Nom", "Prénom", "Séance", "Date", "Statut", "Annotation"};
+                String[] headers = {"Nom", "Prénom", "Cours", "Date", "Statut", "Annotation"};
                 Font headerFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12);
                 for (String header : headers) {
                     PdfPCell cell = new PdfPCell(new Phrase(header, headerFont));
@@ -104,9 +91,21 @@ public class PdfListingController extends HttpServlet {
                 Font rowFont = FontFactory.getFont(FontFactory.HELVETICA, 11);
 
                 for (Presence p : presences) {
+                	Seance seance = p.getSeance();
+                	String nomCours = "";
+                	
+                	if (seance != null) {
+                		Cours coursComplet = seance.getCours();
+                		
+                		if (coursComplet != null) {
+                			nomCours = coursComplet.getNomCours();
+                		}
+                	}
+                	
+
                     table.addCell(new Phrase(p.getEtudiant().getNom(), rowFont));
                     table.addCell(new Phrase(p.getEtudiant().getPrenom(), rowFont));
-                    table.addCell(new Phrase(p.getSeance().getNomSeance(), rowFont));
+                    table.addCell(new Phrase(nomCours, rowFont));
                     table.addCell(new Phrase(p.getSeance().getHeureDebut().format(dtf), rowFont));
                     table.addCell(new Phrase(p.getStatut() != null ? p.getStatut().toString() : "", rowFont));
                     table.addCell(new Phrase(p.getAnnotation() != null ? p.getAnnotation() : "", rowFont));

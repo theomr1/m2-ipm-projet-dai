@@ -67,7 +67,7 @@
                         <tr>
                             <td>${p.etudiant.prenom} ${p.etudiant.nom}<br/>
                                 <small style="color:#666">${p.etudiant.mail}</small></td>
-                            <td>${p.seance.nomSeance}<br/>
+                            <td>${p.seance.getCours() == null ? "" : p.seance.getCours().getNomCours()}<br/>
                                 <small style="color:#666">${p.seance.heureDebut}</small></td>
                             <td>
                                 <c:choose>
