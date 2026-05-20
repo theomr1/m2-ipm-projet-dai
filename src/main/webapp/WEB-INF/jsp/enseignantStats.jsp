@@ -14,9 +14,10 @@
 
                 <form action="${pageContext.request.contextPath}/enseignant/statistiques-absences" method="GET"
                     style="margin-bottom: 24px; padding: 12px; border: 1px solid #ccc;">
+                    <p style="font-size: 0.9em; color: #555;">Sélectionnez un étudiant, un cours, ou les deux.</p>
                     <div style="margin-bottom: 12px;">
                         <label for="etudiantId">Étudiant :</label><br>
-                        <select name="etudiantId" id="etudiantId" style="width: 100%; padding: 4px;" required>
+                        <select name="etudiantId" id="etudiantId" style="width: 100%; padding: 4px;">
                             <option value="">-- Sélectionner un étudiant --</option>
                             <c:forEach var="etudiant" items="${etudiants}">
                                 <option value="${etudiant.id}" ${etudiant.id==selectedEtudiantId ? 'selected' : '' }>
@@ -28,7 +29,7 @@
                     <div style="margin-bottom: 12px;">
                         <label for="cours">Cours :</label><br>
                         <select name="cours" id="cours" style="width: 100%; padding: 4px;">
-                            <option value="">-- Tous les cours --</option>
+                            <option value="">-- Sélectionner un cours --</option>
                             <c:forEach var="c" items="${cours}">
                                 <option value="${c}" ${c==selectedCours ? 'selected' : '' }>${c}</option>
                             </c:forEach>
@@ -97,6 +98,100 @@
                             </table>
                         </c:otherwise>
                     </c:choose>
+                </c:if>
+
+                <c:if test="${bilanCours}">
+                    <hr style="margin: 32px 0;">
+                    <h3>Bilan du cours : ${selectedCours}</h3>
+
+                    <div style="background-color: #e9ecef; padding: 16px; margin-bottom: 24px; border-radius: 4px;">
+                        <p><strong>Nombre moyen d'absences par étudiant : </strong>
+                            <fmt:formatNumber value="${averageAbsencesCours}" maxFractionDigits="2" />
+                        </p>
+                    </div>
+
+                    <h4>Étudiants avec plus de 3 absences injustifiées</h4>
+                    <c:choose>
+                        <c:when test="${empty etudiantsAProblem}">
+                            <p>Aucun étudiant ne dépasse 3 absences injustifiées pour ce cours.</p>
+                        </c:when>
+                        <c:otherwise>
+                            <table border="1" cellpadding="8"
+                                style="border-collapse: collapse; width: 100%; margin-bottom: 24px;">
+                                <thead>
+                                    <tr>
+                                        <th>Étudiant</th>
+                                        <th>Email</th>
+                                        <th>Nombre d'absences injustifiées</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <c:forEach var="entry" items="${etudiantsAProblem}">
+                                        <tr>
+                                            <td>${entry.key.nom} ${entry.key.prenom}</td>
+                                            <td>${entry.key.mail}</td>
+                                            <td style="color: red; font-weight: bold;">${entry.value}</td>
+                                        </tr>
+                                    </c:forEach>
+                                </tbody>
+                            </table>
+                        </c:otherwise>
+                    </c:choose>
+
+                    <h4>Taux d'absence dans le temps</h4>
+                    <div style="margin-bottom: 24px; max-width: 100%;">
+                        <canvas id="tauxAbsenceChart" height="100"></canvas>
+                    </div>
+
+                    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function () {
+                            var labels = [];
+                            var dataRates = [];
+
+                            <c:forEach var="entry" items="${tauxAbsenceParDate}">
+                                labels.push("${entry.key}");
+                                dataRates.push(parseFloat("${entry.value}".replace(',', '.')));
+                            </c:forEach>
+
+                            if (labels.length > 0) {
+                                var ctx = document.getElementById('tauxAbsenceChart').getContext('2d');
+                                new Chart(ctx, {
+                                    type: 'line',
+                                    data: {
+                                        labels: labels,
+                                        datasets: [{
+                                            label: 'Taux d\'absence (%)',
+                                            data: dataRates,
+                                            borderColor: 'rgba(255, 99, 132, 1)',
+                                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                                            borderWidth: 2,
+                                            tension: 0.1,
+                                            fill: true
+                                        }]
+                                    },
+                                    options: {
+                                        scales: {
+                                            y: {
+                                                beginAtZero: true,
+                                                max: 100,
+                                                title: {
+                                                    display: true,
+                                                    text: 'Taux (%)'
+                                                }
+                                            },
+                                            x: {
+                                                title: {
+                                                    display: true,
+                                                    text: 'Dates des séances'
+                                                }
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                        });
+                    </script>
                 </c:if>
             </body>
 

@@ -1,7 +1,10 @@
 package miage.controler;
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import javax.servlet.ServletException;
@@ -96,6 +99,58 @@ public class EnseignantStatsController extends HttpServlet {
             request.setAttribute("totalAbsencesEtRetards", totalAbsencesEtRetards);
             
             request.setAttribute("selectedEtudiant", selectedEtudiant);
+        } else if (nomCoursParam != null && !nomCoursParam.trim().isEmpty()) {
+            List<Presence> allPresencesCours = presenceDao.list().stream()
+                    .filter(p -> p.getSeance() != null && p.getSeance().getCours() != null && nomCoursParam.equals(p.getSeance().getCours().getNomCours()))
+                    .collect(Collectors.toList());
+
+            // 1. Nombre d'absences en moyenne
+            List<Presence> absences = allPresencesCours.stream()
+                    .filter(p -> p.getStatut() == StatutPresence.ABSENT)
+                    .collect(Collectors.toList());
+            
+            long totalStudentsInCourse = allPresencesCours.stream()
+                    .map(p -> p.getEtudiant().getId())
+                    .distinct()
+                    .count();
+            
+            double averageAbsences = 0.0;
+            if (totalStudentsInCourse > 0) {
+                averageAbsences = (double) absences.size() / totalStudentsInCourse;
+            }
+
+            // 2. Le taux d'absence dans le temps (graphique)
+            Map<miage.metier.Seance, List<Presence>> presencesBySeance = allPresencesCours.stream()
+                    .collect(Collectors.groupingBy(Presence::getSeance));
+
+            Map<String, Double> tauxAbsenceParDate = new TreeMap<>();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+            for (Map.Entry<miage.metier.Seance, List<Presence>> entry : presencesBySeance.entrySet()) {
+                miage.metier.Seance s = entry.getKey();
+                List<Presence> pForSeance = entry.getValue();
+                long absForSeance = pForSeance.stream().filter(p -> p.getStatut() == StatutPresence.ABSENT).count();
+                double taux = 0.0;
+                if (!pForSeance.isEmpty()) {
+                    taux = ((double) absForSeance / pForSeance.size()) * 100.0;
+                }
+                String dateStr = s.getHeureDebut() != null ? s.getHeureDebut().format(formatter) : "Inconnue";
+                tauxAbsenceParDate.put(dateStr, taux);
+            }
+
+            // 3. La liste des étudiants qui ont plus de trois absences injustifiées au cours
+            Map<User, Long> absencesInjustifieesParEtudiant = absences.stream()
+                    .filter(p -> p.getJustificatif() == null || p.getJustificatif().getValidation() != miage.metier.StatutValidation.VALIDE)
+                    .collect(Collectors.groupingBy(Presence::getEtudiant, Collectors.counting()));
+            
+            Map<User, Long> etudiantsAProblem = absencesInjustifieesParEtudiant.entrySet().stream()
+                    .filter(entry -> entry.getValue() > 3)
+                    .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+
+            request.setAttribute("selectedCours", nomCoursParam);
+            request.setAttribute("averageAbsencesCours", averageAbsences);
+            request.setAttribute("tauxAbsenceParDate", tauxAbsenceParDate);
+            request.setAttribute("etudiantsAProblem", etudiantsAProblem);
+            request.setAttribute("bilanCours", true);
         }
 
         this.getServletContext().getRequestDispatcher("/WEB-INF/jsp/enseignantStats.jsp").forward(request, response);
