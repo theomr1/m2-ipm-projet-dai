@@ -64,11 +64,7 @@
                         <td class="text-bold">${not empty p.seance.cours ? p.seance.cours.nomCours : '—'}</td>
                         <td class="text-sm">${p.seance.heureDebut}</td>
                         <td>
-                            <c:choose>
-                                <c:when test="${p.statut=='PRESENT'}"><span class="badge badge-present"><i class="fas fa-check"></i> Présent</span></c:when>
-                                <c:when test="${p.statut=='EN_RETARD'}"><span class="badge badge-retard"><i class="fas fa-clock"></i> En retard</span></c:when>
-                                <c:otherwise><span class="badge badge-absent"><i class="fas fa-times"></i> Absent</span></c:otherwise>
-                            </c:choose>
+							<span class="badge badge-absent"><i class="fas fa-times"></i> Absent</span>
                         </td>
                         <td class="text-sm text-muted">${not empty p.annotation ? p.annotation : '—'}</td>
                         <td>
