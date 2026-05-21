@@ -185,8 +185,8 @@
                         <input type="text" name="motif" class="form-control" placeholder="Ex : rendez-vous médical…" required/>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Justificatif PDF (optionnel)</label>
-                        <input type="file" name="fichierPdf" class="form-control" accept=".pdf"/>
+                        <label class="form-label">Justificatif PDF *</label>
+                        <input type="file" name="fichierPdf" class="form-control" accept=".pdf" required/>
                     </div>
                     <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Envoyer</button>
                 </form>
@@ -207,7 +207,7 @@
                     <div class="form-group"><label class="form-label">Date et heure de fin *</label><input type="datetime-local" name="dateFin" class="form-control" required/></div>
                 </div>
                 <div class="form-group"><label class="form-label">Motif</label><input type="text" name="motif" class="form-control" placeholder="Ex : hospitalisation…"/></div>
-                <div class="form-group"><label class="form-label">Justificatif PDF (optionnel)</label><input type="file" name="fichierPdf" class="form-control" accept=".pdf"/></div>
+                <div class="form-group"><label class="form-label">Justificatif PDF *</label><input type="file" name="fichierPdf" class="form-control" accept=".pdf" required/></div>
                 <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Soumettre</button>
             </form>
         </div>

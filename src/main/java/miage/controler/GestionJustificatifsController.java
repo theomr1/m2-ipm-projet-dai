@@ -99,7 +99,6 @@ public class GestionJustificatifsController extends HttpServlet {
                     boolean valide = "valider".equals(action);
                     if (valide) {
                         j.setValidation(StatutValidation.VALIDE);
-                        j.setCommentaire(null);
                         justificatifDao.update(j);
                         // Story 12 : lier automatiquement toutes les absences couvertes par la plage
                         if (j.isDeclaration()) {
