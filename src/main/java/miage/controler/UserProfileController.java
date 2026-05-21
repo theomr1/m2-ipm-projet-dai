@@ -143,12 +143,17 @@ if (errorMessage == null && newPassword != null && !newPassword.isEmpty()) {
 		try {
 			BufferedImage img = ImageIO.read(new ByteArrayInputStream(imageData));
 			if (img == null) return imageData;
-			
+
+			int w = img.getWidth(), h = img.getHeight();
+			int side = Math.min(w, h);
+			int x0 = (w - side) / 2, y0 = (h - side) / 2;
+			BufferedImage cropped = img.getSubimage(x0, y0, side, side);
+
 			BufferedImage resized = new BufferedImage(150, 150, BufferedImage.TYPE_INT_RGB);
 			Graphics2D g2d = resized.createGraphics();
 			g2d.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,
 					java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-			g2d.drawImage(img, 0, 0, 150, 150, null);
+			g2d.drawImage(cropped, 0, 0, 150, 150, null);
 			g2d.dispose();
 			
 			ByteArrayOutputStream output = new ByteArrayOutputStream();

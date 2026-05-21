@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -61,12 +62,14 @@
                             </c:forEach>
                         </div>
 
-                        <%-- Macro : colonne de jour --%>
+                        <%-- Macro : colonne de jour 1 --%>
                         <div class="cal-day-col">
                             <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
                             <c:forEach var="seance" items="${day1}">
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
+                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
+                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
                                     <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
@@ -75,11 +78,14 @@
                             </c:forEach>
                         </div>
 
+                        <%-- Colonne de jour 2 --%>
                         <div class="cal-day-col">
                             <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
                             <c:forEach var="seance" items="${day2}">
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
+                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
+                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
                                     <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
@@ -88,11 +94,14 @@
                             </c:forEach>
                         </div>
 
+                        <%-- Colonne de jour 3 --%>
                         <div class="cal-day-col">
                             <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
                             <c:forEach var="seance" items="${day3}">
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
+                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
+                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
                                     <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
@@ -101,11 +110,14 @@
                             </c:forEach>
                         </div>
 
+                        <%-- Colonne de jour 4 --%>
                         <div class="cal-day-col">
                             <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
                             <c:forEach var="seance" items="${day4}">
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
+                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
+                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
                                     <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
@@ -114,11 +126,14 @@
                             </c:forEach>
                         </div>
 
+                        <%-- Colonne de jour 5 --%>
                         <div class="cal-day-col">
                             <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
                             <c:forEach var="seance" items="${day5}">
                                 <div class="cal-seance ${seance.appelFait?'done':''}"
                                      data-id-seance="${seance.idSeance}"
+                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
+                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
                                      style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
                                     <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
                                     <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
@@ -132,7 +147,7 @@
             </div>
 
             <div class="cal-legend mt-3">
-                <span><span class="cal-legend-dot" style="background:var(--cal-seance-bg);border:1px solid var(--cal-seance-border);"></span> Appel à faire</span>
+                <span><span class="cal-legend-dot" style="background:var(--cal-seance-bg);border:1px solid var(--cal-seance-border);"></span> Appel à faire / Cours à venir</span>
                 <span><span class="cal-legend-dot" style="background:var(--cal-done-bg);border:1px solid var(--cal-done-border);"></span> Appel effectué</span>
             </div>
         </div><%-- end .card-section calendrier --%>
@@ -149,7 +164,7 @@
                 </button>
             </div>
             <div class="cal-side-panel-body" id="side-panel-body">
-                <p class="empty-state">Cliquez sur une séance pour voir les détails et faire l'appel.</p>
+                <p class="empty-state">Cliquez sur une séance pour afficher les détails.</p>
             </div>
         </div>
 
@@ -159,6 +174,7 @@
 <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
 <script>
 var CTX = '${pageContext.request.contextPath}';
+var USER_ROLE = '${sessionScope.user.role.name}'; // Récupération du rôle
 
 /* ── Ligne rouge heure courante ───────────────────────────────── */
 (function() {
@@ -188,8 +204,9 @@ document.querySelectorAll('.cal-seance').forEach(function(el) {
     el.addEventListener('click', function(e) {
         e.stopPropagation();
         var id   = this.dataset.idSeance;
-        var name = this.querySelector('.cal-seance-name');
-        openPanel(id, name ? name.textContent.trim() : 'Séance');
+        var name = this.dataset.nomSeance || (this.querySelector('.cal-seance-name') ? this.querySelector('.cal-seance-name').textContent.trim() : 'Séance');
+        var date = this.dataset.dateSeance || '';
+        openPanel(id, name, date);
     });
 });
 
@@ -197,11 +214,42 @@ document.getElementById('close-panel').addEventListener('click', function() {
     document.getElementById('side-panel').classList.remove('open');
 });
 
-function openPanel(idSeance, nomSeance) {
+function openPanel(idSeance, nomSeance, dateSeance) {
     var panel = document.getElementById('side-panel');
     var body  = document.getElementById('side-panel-body');
     var title = document.getElementById('panel-title');
 
+    // Comportement ÉTUDIANT (Déclaration d'absence)
+    if (USER_ROLE === 'ELEVEFI' || USER_ROLE === 'ELEVEFA') {
+        title.innerHTML = '<i class="fas fa-calendar-plus"></i> Déclarer une absence';
+        panel.classList.add('open');
+        
+        var htmlForm = '<div style="padding:16px;">' +
+            '<p class="text-muted text-sm mb-3">Sélectionnez le motif pour déclarer votre absence à ce cours. Votre demande sera envoyée à la scolarité et l\'enseignant sera notifié.</p>' +
+            '<div class="alert alert-info" style="font-size:0.95rem; padding:10px 14px; margin-bottom:20px; background-color:#e8f4fd; border-left:4px solid #0056b3; border-radius:4px;">' +
+                '<strong style="color:#0056b3;">' + nomSeance + '</strong><br/>' +
+                '<i class="far fa-clock" style="color:#0056b3; margin-top:6px;"></i> ' + dateSeance +
+            '</div>' +
+            '<form method="post" action="' + CTX + '/justificatif" enctype="multipart/form-data">' +
+                '<input type="hidden" name="action" value="demande_seance"/>' +
+                '<input type="hidden" name="idSeance" value="' + idSeance + '"/>' +
+                '<div class="form-group">' +
+                    '<label class="form-label">Motif de l\'absence <span class="text-danger">*</span></label>' +
+                    '<input type="text" name="motif" class="form-control" placeholder="Ex : Maladie, Transport, Convocation..." required/>' +
+                '</div>' +
+                '<div class="form-group">' +
+                    '<label class="form-label">Justificatif PDF <small class="text-muted">(Optionnel)</small></label>' +
+                    '<input type="file" name="fichierPdf" class="form-control" accept=".pdf"/>' +
+                '</div>' +
+                '<button type="submit" class="btn btn-primary btn-block mt-4"><i class="fas fa-paper-plane"></i> Envoyer la demande</button>' +
+            '</form>' +
+        '</div>';
+        
+        body.innerHTML = htmlForm;
+        return;
+    }
+
+    // Comportement STAFF & ENSEIGNANT (Faire l'appel)
     title.innerHTML = '<i class="fas fa-clipboard-list"></i> ' +
         nomSeance.replace(/</g,'&lt;').replace(/>/g,'&gt;');
     panel.classList.add('open');

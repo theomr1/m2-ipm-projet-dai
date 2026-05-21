@@ -2,8 +2,10 @@ package miage.controler;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
@@ -16,8 +18,11 @@ import javax.servlet.http.HttpServletResponse;
 import miage.dao.PresenceDao;
 import miage.dao.SeanceDao;
 import miage.dao.UserDao;
+import miage.metier.Classe;
+import miage.metier.Groupe;
 import miage.metier.Presence;
 import miage.metier.Role;
+import miage.metier.Seance;
 import miage.metier.StatutPresence;
 import miage.metier.User;
 
@@ -38,15 +43,36 @@ public class EnseignantStatsController extends HttpServlet {
             return;
         }
 
-        List<User> students = userDao.list().stream()
-                .filter(u -> u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA)
+        // 1. Récupérer uniquement les séances de cet enseignant
+        List<Seance> mySeances = seanceDao.list().stream()
+                .filter(s -> s.getEnseignant() != null && s.getEnseignant().getId() == user.getId())
                 .collect(Collectors.toList());
-        
-        List<String> cours = seanceDao.list().stream()
+
+        // 2. Extraire uniquement les noms de cours liés à ces séances
+        List<String> cours = mySeances.stream()
                 .map(s -> s.getCours() != null ? s.getCours().getNomCours() : null)
                 .filter(name -> name != null && !name.trim().isEmpty())
                 .distinct()
                 .sorted()
+                .collect(Collectors.toList());
+
+        // 3. Extraire uniquement les étudiants qui participent à ces séances
+        Set<User> myStudentsSet = new HashSet<>();
+        for (Seance s : mySeances) {
+            if (s.getGroupes() != null && !s.getGroupes().isEmpty()) {
+                for (Groupe g : s.getGroupes()) {
+                    myStudentsSet.addAll(g.getEleves());
+                }
+            } else if (s.getClasses() != null) {
+                for (Classe c : s.getClasses()) {
+                    myStudentsSet.addAll(c.getEleves());
+                }
+            }
+        }
+        
+        List<User> students = myStudentsSet.stream()
+                .filter(u -> u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA)
+                .sorted((u1, u2) -> u1.getNom().compareToIgnoreCase(u2.getNom()))
                 .collect(Collectors.toList());
 
         request.setAttribute("etudiants", students);
@@ -59,10 +85,14 @@ public class EnseignantStatsController extends HttpServlet {
             Integer etudiantId = Integer.parseInt(etudiantIdParam);
             User selectedEtudiant = userDao.read(etudiantId);
             
-            List<Presence> allPresences = presenceDao.listByEtudiant(selectedEtudiant);
+            // 4. L'enseignant NE DOIT VOIR que les absences de ses propres séances pour cet étudiant
+            List<Presence> allPresences = presenceDao.listByEtudiant(selectedEtudiant).stream()
+                    .filter(p -> p.getSeance() != null && p.getSeance().getEnseignant() != null && p.getSeance().getEnseignant().getId() == user.getId())
+                    .collect(Collectors.toList());
+                    
             if (nomCoursParam != null && !nomCoursParam.trim().isEmpty()) {
                 allPresences = allPresences.stream()
-                        .filter(p -> p.getSeance() != null && p.getSeance().getCours() != null && nomCoursParam.equals(p.getSeance().getCours().getNomCours()))
+                        .filter(p -> p.getSeance().getCours() != null && nomCoursParam.equals(p.getSeance().getCours().getNomCours()))
                         .collect(Collectors.toList());
             }
             

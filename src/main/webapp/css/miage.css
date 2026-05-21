@@ -1365,3 +1365,45 @@ select.form-control { cursor: pointer; }
     /* Badges lisibles en noir & blanc */
     .badge { border: 1px solid #444 !important; color: #000 !important; background: transparent !important; }
 }
+/* ============================================================
+   BARRE DE FILTRAGE MULTI-CRITÈRES (Texte, Date, Énumérations)
+   ============================================================ */
+.miage-filter-bar {
+    background-color: var(--bg-sidebar, #f8f9fa);
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: var(--radius-md, 6px);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.miage-filter-bar .form-group {
+    margin-bottom: 0 !important;
+    flex: 1;
+    min-width: 180px;
+}
+
+.miage-filter-bar .form-group.fixed-width {
+    flex: none;
+    width: 150px;
+}
+
+.miage-filter-bar .btn-reset {
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+@media (max-width: 768px) {
+    .miage-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .miage-filter-bar .form-group {
+        width: 100%;
+    }
+}

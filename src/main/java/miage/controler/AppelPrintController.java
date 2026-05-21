@@ -1,23 +1,39 @@
 package miage.controler;
 
 import java.io.IOException;
-import java.util.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.*;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import miage.dao.JustificatifDao;
 import miage.dao.PresenceDao;
 import miage.dao.SeanceDao;
 import miage.metier.Classe;
+import miage.metier.Justificatif;
 import miage.metier.Presence;
 import miage.metier.Role;
 import miage.metier.Seance;
+import miage.metier.StatutValidation;
 import miage.metier.User;
 
 @WebServlet(name = "AppelPrint", urlPatterns = "/appel/print")
 public class AppelPrintController extends HttpServlet {
 
-    private final SeanceDao   seanceDao   = new SeanceDao();
-    private final PresenceDao presenceDao = new PresenceDao();
+    private final SeanceDao       seanceDao       = new SeanceDao();
+    private final PresenceDao     presenceDao     = new PresenceDao();
+    private final JustificatifDao justificatifDao = new JustificatifDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -46,20 +62,20 @@ public class AppelPrintController extends HttpServlet {
             return;
         }
 
-        // Students enrolled in the seance's classes (ordered)
+        // Étudiants inscrits dans les classes de la séance
         Set<User> etudiants = new LinkedHashSet<>();
         for (Classe c : seance.getClasses()) {
             etudiants.addAll(c.getEleves());
         }
 
-        // Presence map
+        // Présences déjà enregistrées
         List<Presence> presences = presenceDao.listBySeance(seance);
         Map<Integer, Presence> presenceMap = new HashMap<>();
         for (Presence p : presences) {
             presenceMap.put(p.getEtudiant().getId(), p);
         }
 
-        // Ponctuel students: have a presence record but not enrolled in any class of this seance
+        // Étudiants ponctuels (ajoutés manuellement)
         Set<Integer> enrolledIds = new HashSet<>();
         for (User u : etudiants) enrolledIds.add(u.getId());
         List<User> ponctuels = new ArrayList<>();
@@ -69,10 +85,39 @@ public class AppelPrintController extends HttpServlet {
             }
         }
 
-        request.setAttribute("seance",      seance);
-        request.setAttribute("etudiants",   etudiants);
-        request.setAttribute("presenceMap", presenceMap);
-        request.setAttribute("ponctuels",   ponctuels);
+        // Construction de la map des déclarations validées (ABJ)
+        Map<Integer, Justificatif> declarationMap = buildDeclarationMap(etudiants, seance);
+
+        request.setAttribute("seance",         seance);
+        request.setAttribute("etudiants",      etudiants);
+        request.setAttribute("presenceMap",    presenceMap);
+        request.setAttribute("ponctuels",      ponctuels);
+        request.setAttribute("declarationMap", declarationMap);
+        
         request.getRequestDispatcher("/WEB-INF/jsp/appel-print.jsp").forward(request, response);
+    }
+
+    private Map<Integer, Justificatif> buildDeclarationMap(Set<User> etudiants, Seance seance) {
+        Map<Integer, Justificatif> map = new HashMap<>();
+        List<Justificatif> allDeclarations = justificatifDao.listAllDeclarations();
+        for (Justificatif j : allDeclarations) {
+            if (j.getValidation() != StatutValidation.VALIDE) continue;
+            int etudiantId = j.getEtudiant().getId();
+            if (map.containsKey(etudiantId)) continue;
+            for (User e : etudiants) {
+                if (e.getId() == etudiantId && overlapsSeance(j, seance)) {
+                    map.put(etudiantId, j);
+                    break;
+                }
+            }
+        }
+        return map;
+    }
+
+    private boolean overlapsSeance(Justificatif j, Seance seance) {
+        if (j.getDateDebut() == null || j.getDateFin() == null) return false;
+        if (seance.getHeureDebut() == null) return false;
+        LocalDateTime seanceFin = seance.getHeureFin() != null ? seance.getHeureFin() : seance.getHeureDebut();
+        return !j.getDateDebut().isAfter(seanceFin) && !j.getDateFin().isBefore(seance.getHeureDebut());
     }
 }
