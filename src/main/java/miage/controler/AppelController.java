@@ -170,7 +170,7 @@ public class AppelController extends HttpServlet {
 	                int idRole = Role.SCOLARITE.getId();
 	                User scolarite = userDao.getByRole(idRole);
 	                String fromEmail = scolarite.getMail();
-	                emailService.sendDemandeStudentJustificatif("sloane.metayer@ut-capitole.fr", "Scolarite UT Capitole", toEmail, nomCours, 
+	                emailService.sendDemandeStudentJustificatif(fromEmail, "Scolarite UT Capitole", toEmail, nomCours, 
 	                		dateFormatted, heureDebFormatted, heureFinFormatted);
 	           
                 }
