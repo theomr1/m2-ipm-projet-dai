@@ -73,7 +73,7 @@
                             <table class="miage-table">
                                 <thead>
                                     <tr>
-                                        <th>Photo</th>
+                                        <th></th>
                                         <th>Étudiant</th>
                                         <th>FI/FA</th>
                                         <th>Statut</th>
@@ -133,7 +133,9 @@
                             <table class="miage-table">
                                 <thead>
                                     <tr>
+										<th></th>
                                         <th>Étudiant</th>
+										<th>FI/FA</th>
                                         <th>Statut</th>
                                         <th>Annotation</th>
                                         <th class="no-print"></th>
@@ -148,9 +150,11 @@
                                             <input type="hidden" name="idEtudiant" value="${e.id}" />
                                             <tr class="${isPonctuel ? 'ponctuel-row' : ''} ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
                                                 <td>
+													<img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+													<span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
+												</td>
+												<td>
                                                     <div class="appel-student">
-                                                        <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
-                                                        <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
                                                         <div class="appel-student-text">
                                                             <span class="appel-student-name">${e.prenom} ${e.nom}</span>
                                                             <c:set var="history" value="${historyMap[e.id]}" />
@@ -167,6 +171,17 @@
                                                         </div>
                                                         <c:if test="${isPonctuel}"><span class="ponctuel-badge">Ponctuel</span></c:if>
                                                     </div>
+                                                </td>
+												<td>
+                                                    <c:choose>
+                                                        <c:when test="${e.role.name == 'ELEVEFI'}">
+                                                            <span class="badge badge-fi">FI</span>
+                                                        </c:when>
+                                                        <c:when test="${e.role.name == 'ELEVEFA'}">
+                                                            <span class="badge badge-fa">FA</span>
+                                                        </c:when>
+                                                        <c:otherwise>—</c:otherwise>
+                                                    </c:choose>
                                                 </td>
                                                 <td>
                                                     <div class="btn-group-toggle-appel no-print">
