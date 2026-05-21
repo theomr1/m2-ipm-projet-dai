@@ -706,11 +706,10 @@
                                                     <div class="sign-block">
                                                         <div class="sign-line">Signature de l'enseignant</div>
                                                     </div>
-                                                    <div class="footer-stamp">
-                                                        Imprimé le <%= new java.text.SimpleDateFormat("dd/MM/yyyy 'à'
-                                                            HH:mm").format(new java.util.Date()) %><br>
-                                                            IPM Scolarité &mdash; Université Toulouse Capitole
-                                                    </div>
+													<div class="footer-stamp">
+													    Imprimé le <%= new java.text.SimpleDateFormat("dd/MM/yyyy 'à' HH:mm").format(new java.util.Date()) %><br>
+													    IPM Scolarité &mdash; Université Toulouse Capitole
+													</div>
                                                 </div>
 
                                                 <script>
