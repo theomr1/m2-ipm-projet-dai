@@ -6,29 +6,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Gestion des cours</title>
-    <style>
-        details > summary { cursor: pointer; user-select: none; }
-        details[open] > summary { font-weight: bold; }
-        .seances-list { margin: 6px 0 0 16px; padding: 0; list-style: disc; }
-        .seances-list li { padding: 2px 0; font-size: 0.92em; color: #333; }
-        .btn-edit-toggle { background: none; border: none; cursor: pointer; color: #2980b9; text-decoration: underline; font-size: 0.95em; }
-        .edit-form { display: none; margin-top: 4px; }
-        .edit-form.active { display: flex; gap: 6px; align-items: center; }
-        .edit-form input[type=text] { padding: 3px 6px; font-size: 0.95em; border: 1px solid #aaa; border-radius: 3px; }
-        .edit-form button { padding: 3px 10px; font-size: 0.9em; border-radius: 3px; cursor: pointer; }
-        tr.inactif td { opacity: 0.55; }
-    </style>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding: 24px;">
-
-    <nav>
-        <a href="${pageContext.request.contextPath}/home">← Accueil</a> |
-        <a href="${pageContext.request.contextPath}/classes">Classes</a> |
-        <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
-        <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a> |
-        <a href="${pageContext.request.contextPath}/seances">Séances</a>
-    </nav>
-
+	<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp" />
     <h2>Gestion des cours</h2>
 
     <%-- ===== Formulaire de création ===== --%>
