@@ -1,69 +1,48 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-    <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-        <!DOCTYPE html>
-        <html lang="fr">
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Listing FCV2A — IPM Scolarité</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
+</head>
+<body>
+<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
+<div class="page-wrapper">
 
-        <head>
-            <meta charset="UTF-8" />
-            <title>Générer Listing PDF</title>
-        </head>
+    <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-file-pdf"></i> Listing mensuel FCV2A</h1>
+    </div>
 
-        <body style="padding:24px; font-family:Arial,sans-serif; max-width:600px;">
-            <h2>Générer un listing de présence</h2>
-
-            <form action="${pageContext.request.contextPath}/scolarite/listing-pdf" method="GET">
-
-                <div style="margin-bottom: 12px;">
-                    <label for="etudiantId">Étudiant :</label><br>
-                    <select name="etudiantId" id="etudiantId" style="width: 100%; padding: 4px;">
-                        <option value="">-- Tous les étudiants --</option>
-                        <c:forEach var="etudiant" items="${etudiants}">
-                            <option value="${etudiant.id}">${etudiant.nom} ${etudiant.prenom}</option>
-                        </c:forEach>
-                    </select>
+    <div class="card-section" style="max-width:520px;">
+        <div class="section-title"><i class="fas fa-filter"></i> Paramètres du listing</div>
+        <form method="get" action="${pageContext.request.contextPath}/scolarite/listing-pdf">
+            <div class="form-row form-row-2">
+                <div class="form-group">
+                    <label class="form-label">Année</label>
+                    <input type="number" name="year"  class="form-control" value="<%=java.time.LocalDateTime.now().getYear()%>"  min="2020" max="2099" required/>
                 </div>
-
-                <div style="margin-bottom: 12px;">
-                    <label for="cours">Cours :</label><br>
-                    <select name="cours" id="cours" style="width: 100%; padding: 4px;">
-                        <option value="">-- Tous les cours --</option>
-                        <c:forEach var="c" items="${cours}">
-                            <option value="${c}">${c}</option>
-                        </c:forEach>
-                    </select>
+                <div class="form-group">
+                    <label class="form-label">Mois</label>
+                    <input type="number" name="month" class="form-control" value="<%=java.time.LocalDateTime.now().getMonthValue()%>" min="1" max="12" required/>
                 </div>
-
-                <div style="margin-bottom: 12px;">
-                    <label>Période (optionnel) :</label><br>
-                    <div style="display: flex; gap: 12px;">
-                        <div style="flex: 1;">
-                            <label for="jour" style="font-size: 0.9em; color: #555;">Jour spécifique</label><br>
-                            <input type="date" name="jour" id="jour" style="width: 100%; padding: 4px;">
-                        </div>
-                        <div style="flex: 1;">
-                            <label for="mois" style="font-size: 0.9em; color: #555;">Ou Mois spécifique</label><br>
-                            <input type="month" name="mois" id="mois" style="width: 100%; padding: 4px;">
-                        </div>
-                    </div>
-                </div>
-
-                <div style="margin-bottom: 16px;">
-                    <label for="statut">Statut Présence :</label><br>
-                    <select name="statut" id="statut" style="width: 100%; padding: 4px;">
-                        <option value="">-- Tous les statuts --</option>
-                        <option value="PRESENT">Présent</option>
-                        <option value="ABSENT">Absent</option>
-                        <option value="EN_RETARD">En Retard</option>
-                    </select>
-                </div>
-
-                <button type="submit"
-                    style="padding: 8px 16px; background-color: #007bff; color: white; border: none; cursor: pointer;">
-                    Générer le PDF
+            </div>
+            <p class="text-muted text-sm mb-4">
+                <i class="fas fa-info-circle"></i>
+                Ce listing génère la liste de présence des alternants (ELEVEFA) pour le mois sélectionné, au format PDF.
+            </p>
+            <div class="d-flex gap-8">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-download"></i> Générer le PDF
                 </button>
-                <a href="${pageContext.request.contextPath}/"
-                    style="margin-left: 12px; text-decoration: none;">Annuler</a>
-            </form>
-        </body>
+                <a href="${pageContext.request.contextPath}/home" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+            </div>
+        </form>
+    </div>
 
-        </html>
+</div>
+<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
+</body>
+</html>

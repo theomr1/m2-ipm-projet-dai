@@ -1,241 +1,169 @@
-<%@ page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8" language="java" %>
-    <%@ page import="miage.metier.User" %>
-        <%@ page import="java.text.SimpleDateFormat" %>
-            <!DOCTYPE html>
-            <html lang="fr">
+<%@ page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8" %>
+<%@ page import="miage.metier.User, java.text.SimpleDateFormat" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Mon profil — IPM Scolarité</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
+</head>
+<body>
+<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
+<div class="page-wrapper">
 
-            <head>
-                <meta charset="UTF-8" />
-                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-                <title>Mon Profil</title>
-                <style>
-                    #passwordSection {
-                        display: none;
-                    }
+    <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-id-card"></i> Mon profil</h1>
+    </div>
 
-                    #editButtons {
-                        display: none;
-                    }
-                </style>
-            </head>
+    <%
+        /* Prefer request attribute (set by controller on error forward), else session */
+        User u = (User) request.getAttribute("user");
+        if (u == null) u = (User) session.getAttribute("user");
+        if (u == null) { response.sendRedirect(request.getContextPath() + "/connection"); return; }
 
-            <body>
-                <div class="container">
-                    <div class="header">
-                        <h1>Mon Profil</h1>
-                    </div>
+        String dateVal = "";
+        if (u.getDateNaissance() != null) {
+            dateVal = new SimpleDateFormat("yyyy-MM-dd").format(u.getDateNaissance());
+        }
+    %>
 
-                    <% User user=(User) request.getAttribute("user"); if (user !=null) { %>
+    <div class="card-section" style="max-width:640px;">
 
-                        <% String errorMsg=(String) request.getAttribute("error_msg"); %>
-                            <% if (errorMsg !=null && !errorMsg.isEmpty()) { %>
-                                <p class="error-message">
-                                    <%= errorMsg %>
-                                </p>
-                                <% } %>
+        <div class="profile-header">
+            <% if (u.getPhoto() != null && u.getPhoto().length > 0) { %>
+                <img src="${pageContext.request.contextPath}/userPhoto" alt="Photo profil" class="profile-avatar"/>
+            <% } else { %>
+                <div class="profile-avatar-placeholder"><i class="fas fa-user"></i></div>
+            <% } %>
+            <div>
+                <h2 style="margin:0;font-size:1.3rem;"><%= u.getPrenom() %> <%= u.getNom() %></h2>
+                <span class="badge badge-abj mt-8"><%= u.getRole() != null ? u.getRole().name() : "" %></span>
+                <p class="text-muted text-sm mt-8"><%= u.getMail() %></p>
+            </div>
+        </div>
 
-                                    <% String passwordError=(String) request.getAttribute("passwordError"); %>
-                                        <% if (passwordError !=null && !passwordError.isEmpty()) { %>
-                                            <p class="error-message">
-                                                <%= passwordError %>
-                                            </p>
-                                            <% } %>
+        <%-- Error display (controller sets request attribute "error_msg") --%>
+        <% String errMsg = (String) request.getAttribute("error_msg");
+           if (errMsg != null && !errMsg.isEmpty()) { %>
+            <div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> <%= errMsg %></div>
+        <% } %>
 
-                                                <% if (user.getPhoto() !=null && user.getPhoto().length> 0) { %>
-                                                    <div class="photo-container">
-                                                        <img src="${pageContext.request.contextPath}/userPhoto"
-                                                            alt="Photo profil">
-                                                    </div>
-                                                    <% } else { %>
-                                                        <div class="photo-container">
-                                                            <div class="no-photo">
-                                                                Pas de photo
-                                                            </div>
-                                                        </div>
-                                                        <% } %>
+        <form id="profileForm" method="post" action="${pageContext.request.contextPath}/profil" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="update"/>
 
-                                                            <form method="POST"
-                                                                action="${pageContext.request.contextPath}/profil"
-                                                                enctype="multipart/form-data">
-                                                                <input type="hidden" name="action" value="update">
-
-                                                                <div class="form-group">
-                                                                    <label for="prenom">Prénom :</label>
-                                                                    <input type="text" id="prenom" name="prenom"
-                                                                        value="<%= user.getPrenom() %>" disabled
-                                                                        required>
-                                                                </div>
-
-                                                                <div class="form-group">
-                                                                    <label for="nom">Nom :</label>
-                                                                    <input type="text" id="nom" name="nom"
-                                                                        value="<%= user.getNom() %>" disabled required>
-                                                                </div>
-
-                                                                <div class="form-group">
-                                                                    <label for="mail">Email :</label>
-                                                                    <input type="email" id="mail" name="mail"
-                                                                        value="<%= user.getMail() %>" disabled required>
-                                                                </div>
-
-                                                                <div class="form-group">
-                                                                    <label for="dateNaissance">Date de naissance
-                                                                        :</label>
-                                                                    <input type="date" id="dateNaissance"
-                                                                        name="dateNaissance" disabled <% if
-                                                                        (user.getDateNaissance() !=null) {
-                                                                        SimpleDateFormat sdfEdit=new
-                                                                        SimpleDateFormat("yyyy-MM-dd");
-                                                                        out.print("value=\"" + sdfEdit.format(new
-                                                                        java.util.Date(user.getDateNaissance().getTime()))
-                                                                        + "\"");
-                                                } %>>
-                                        </div>
-
-                                        <div class=" form-group">
-                                                                    <label for="photo">Photo de profil :</label>
-                                                                    <input type="file" id="photo" name="photo"
-                                                                        accept="image/png, image/jpeg" disabled>
-                                                                </div>
-
-                                                                <div class=" form-group">
-                                                                    <button type="button" id="changePasswordBtn"
-                                                                        onclick="togglePasswordSection()">Changer mot de
-                                                                        passe</button>
-                                                                </div>
-
-                                                                <div id="passwordSection">
-                                                                    <div class="form-group">
-                                                                        <label for="newPassword">Nouveau mot de passe
-                                                                            :</label>
-                                                                        <input type="password" id="newPassword"
-                                                                            name="newPassword" disabled minlength="8">
-                                                                    </div>
-
-                                                                    <div class="form-group">
-                                                                        <label for="confirmPassword">Confirmation
-                                                                            nouveau mot de
-                                                                            passe :</label>
-                                                                        <input type="password" id="confirmPassword"
-                                                                            name="confirmPassword" disabled>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div class="button-group">
-                                                                    <button type="button" id="modifyBtn"
-                                                                        onclick="editProfile()"
-                                                                        class="btn btn-primary">Modifier</button>
-                                                                    <a href="${pageContext.request.contextPath}/home"
-                                                                        class="btn btn-secondary">Retour à l'accueil</a>
-                                                                    <div id="editButtons" class="edit-buttons">
-                                                                        <button type="submit"
-                                                                            class="btn btn-primary">Sauvegarder</button>
-                                                                        <button type="button" onclick="cancelEdit()"
-                                                                            class="btn btn-secondary">Annuler</button>
-                                                                    </div>
-                                                                </div>
-                                                            </form>
-
-                                                            <% } else { %>
-                                                                <p style="text-align: center; color: red;">Erreur :
-                                                                    utilisateur non
-                                                                    trouvé. Veuillez <a
-                                                                        href="${pageContext.request.contextPath}/connection">vous
-                                                                        reconnecter</a>.</p>
-                                                                <% } %>
+            <div class="section-title mt-16"><i class="fas fa-user-edit"></i> Informations personnelles</div>
+            <div class="form-row form-row-2">
+                <div class="form-group">
+                    <label class="form-label">Prénom</label>
+                    <input type="text" id="prenom" name="prenom" value="<%= u.getPrenom() %>"
+                           class="form-control" disabled required/>
                 </div>
+                <div class="form-group">
+                    <label class="form-label">Nom</label>
+                    <input type="text" id="nom" name="nom" value="<%= u.getNom() %>"
+                           class="form-control" disabled required/>
+                </div>
+            </div>
+            <div class="form-row form-row-2">
+                <div class="form-group">
+                    <label class="form-label">E-mail</label>
+                    <input type="email" id="mail" name="mail" value="<%= u.getMail() %>"
+                           class="form-control" disabled required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date de naissance</label>
+                    <input type="date" id="dateNaissance" name="dateNaissance" value="<%= dateVal %>"
+                           class="form-control" disabled/>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Photo de profil</label>
+                <input type="file" id="photo" name="photo" class="form-control"
+                       accept="image/png,image/jpeg" disabled/>
+            </div>
 
-                <script>
-                    document.addEventListener('DOMContentLoaded', function () {
-                        // Ensure elements exist before using them
-                        const prenomEl = document.getElementById('prenom');
-                        const nomEl = document.getElementById('nom');
-                        const mailEl = document.getElementById('mail');
-                        const dateEl = document.getElementById('dateNaissance');
-                        const photoEl = document.getElementById('photo');
-                        const modifyBtn = document.getElementById('modifyBtn');
-                        const changePasswordBtn = document.getElementById('changePasswordBtn');
-                        const passwordSection = document.getElementById('passwordSection');
-                        const newPasswordEl = document.getElementById('newPassword');
-                        const confirmPasswordEl = document.getElementById('confirmPassword');
-                        const editButtons = document.getElementById('editButtons');
+            <div id="passwordSection" style="display:none;">
+                <div class="section-title mt-16"><i class="fas fa-lock"></i> Changer le mot de passe</div>
+                <div class="form-row form-row-2">
+                    <div class="form-group">
+                        <label class="form-label">Nouveau mot de passe</label>
+                        <input type="password" id="newPassword" name="newPassword"
+                               class="form-control" minlength="8" placeholder="••••••••" disabled/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirmer</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                               class="form-control" minlength="8" placeholder="••••••••" disabled/>
+                    </div>
+                </div>
+            </div>
 
-                        // Save initial values
-                        window.initialValues = {
-                            prenom: prenomEl ? prenomEl.value : '',
-                            nom: nomEl ? nomEl.value : '',
-                            mail: mailEl ? mailEl.value : '',
-                            dateNaissance: dateEl ? dateEl.value : ''
-                        };
+            <div class="divider"></div>
+            <div class="d-flex gap-8">
+                <button type="button" id="editBtn"   class="btn btn-primary"
+                        onclick="editProfile()"><i class="fas fa-edit"></i> Modifier</button>
+                <button type="submit" id="saveBtn"   class="btn btn-success"
+                        style="display:none;"><i class="fas fa-save"></i> Enregistrer</button>
+                <button type="button" id="cancelBtn" class="btn btn-secondary"
+                        style="display:none;" onclick="cancelEdit()"><i class="fas fa-times"></i> Annuler</button>
+                <button type="button" id="pwdBtn"    class="btn btn-outline-primary"
+                        style="display:none;" onclick="togglePasswordSection()"><i class="fas fa-lock"></i> Mot de passe</button>
+            </div>
+        </form>
+    </div>
 
-                        // Hide password section and edit buttons initially (defensive)
-                        if (passwordSection) passwordSection.style.display = 'none';
-                        if (editButtons) editButtons.style.display = 'none';
-                        if (modifyBtn) modifyBtn.style.display = 'inline-block';
-                        if (changePasswordBtn) changePasswordBtn.style.display = 'none';
+</div>
+<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
+<script>
+var allFields = ['prenom','nom','mail','dateNaissance','photo'];
 
-                        // Expose helpers
-                        window.editProfile = function () {
-                            if (prenomEl) prenomEl.disabled = false;
-                            if (nomEl) nomEl.disabled = false;
-                            if (mailEl) mailEl.disabled = false;
-                            if (dateEl) dateEl.disabled = false;
-                            if (photoEl) photoEl.disabled = false;
+/* Safety net: enable everything just before the form submits */
+document.getElementById('profileForm').addEventListener('submit', function() {
+    allFields.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.disabled = false;
+    });
+    var np = document.getElementById('newPassword');
+    var cp = document.getElementById('confirmPassword');
+    if (np) np.disabled = false;
+    if (cp) cp.disabled = false;
+});
 
-                            if (modifyBtn) modifyBtn.style.display = 'none';
-                            if (changePasswordBtn) changePasswordBtn.style.display = 'inline-block';
-                            if (editButtons) editButtons.style.display = 'block';
-                        };
+function editProfile() {
+    allFields.forEach(function(id) {
+        var el = document.getElementById(id); if (el) el.disabled = false;
+    });
+    document.getElementById('editBtn').style.display  = 'none';
+    document.getElementById('saveBtn').style.display  = '';
+    document.getElementById('cancelBtn').style.display = '';
+    document.getElementById('pwdBtn').style.display   = '';
+}
 
-                        window.togglePasswordSection = function () {
-                            if (!passwordSection) {
-                                return;
-                            }
+function cancelEdit() {
+    allFields.forEach(function(id) {
+        var el = document.getElementById(id); if (el) el.disabled = true;
+    });
+    var np = document.getElementById('newPassword');
+    var cp = document.getElementById('confirmPassword');
+    if (np) { np.disabled = true; np.value = ''; }
+    if (cp) { cp.disabled = true; cp.value = ''; }
+    document.getElementById('editBtn').style.display  = '';
+    document.getElementById('saveBtn').style.display  = 'none';
+    document.getElementById('cancelBtn').style.display = 'none';
+    document.getElementById('pwdBtn').style.display   = 'none';
+    document.getElementById('passwordSection').style.display = 'none';
+}
 
-                            const isVisible = passwordSection.style.display === 'block';
-                            passwordSection.style.display = isVisible ? 'none' : 'block';
-
-                            if (newPasswordEl) {
-                                newPasswordEl.disabled = isVisible;
-                                if (!isVisible) {
-                                    newPasswordEl.focus();
-                                }
-                            }
-
-                            if (confirmPasswordEl) {
-                                confirmPasswordEl.disabled = isVisible;
-                            }
-
-                            if (isVisible) {
-                                if (newPasswordEl) newPasswordEl.value = '';
-                                if (confirmPasswordEl) confirmPasswordEl.value = '';
-                            }
-                        };
-
-                        window.cancelEdit = function () {
-                            if (prenomEl) prenomEl.value = window.initialValues.prenom;
-                            if (nomEl) nomEl.value = window.initialValues.nom;
-                            if (mailEl) mailEl.value = window.initialValues.mail;
-                            if (dateEl) dateEl.value = window.initialValues.dateNaissance;
-                            if (photoEl) photoEl.value = '';
-                            if (newPasswordEl) newPasswordEl.value = '';
-                            if (confirmPasswordEl) confirmPasswordEl.value = '';
-
-                            if (prenomEl) prenomEl.disabled = true;
-                            if (nomEl) nomEl.disabled = true;
-                            if (mailEl) mailEl.disabled = true;
-                            if (dateEl) dateEl.disabled = true;
-                            if (photoEl) photoEl.disabled = true;
-                            if (newPasswordEl) newPasswordEl.disabled = true;
-                            if (confirmPasswordEl) confirmPasswordEl.disabled = true;
-
-                            if (modifyBtn) modifyBtn.style.display = 'inline-block';
-                            if (changePasswordBtn) changePasswordBtn.style.display = 'none';
-                            if (passwordSection) passwordSection.style.display = 'none';
-                            if (editButtons) editButtons.style.display = 'none';
-                        };
-                    });
-                </script>
-            </body>
-
-            </html>
+function togglePasswordSection() {
+    var s = document.getElementById('passwordSection');
+    var np = document.getElementById('newPassword');
+    var cp = document.getElementById('confirmPassword');
+    var visible = s.style.display !== 'none';
+    s.style.display = visible ? 'none' : '';
+    if (np) np.disabled = visible;
+    if (cp) cp.disabled = visible;
+    if (!visible && np) np.focus();
+}
+</script>
+</body>
+</html>

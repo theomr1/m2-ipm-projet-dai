@@ -2,282 +2,216 @@
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
+<jsp:useBean id="userDaoAppel"     class="miage.dao.UserDao"     scope="page" />
+<jsp:useBean id="presenceDaoAppel" class="miage.dao.PresenceDao" scope="page" />
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Appel — ${seance.cours == null ? '' : seance.cours.nomCours}</title>
+    <title>Appel — IPM Scolarité</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
-<body style="padding:24px; font-family:sans-serif;">
+<body>
+<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
+<div class="page-wrapper">
 
-    <nav>
-        <a href="${pageContext.request.contextPath}/home?noredirect=true">← Accueil</a> |
-        <a href="${pageContext.request.contextPath}/seances">← Séances</a>
-    </nav>
+    <a href="${pageContext.request.contextPath}/seances" class="back-link"><i class="fas fa-arrow-left"></i> Retour aux séances</a>
 
-    <h2>Fiche d'Appel</h2>
-
-    <%-- ── Infos séance ── --%>
-    <section>
-        <h3>Cours : ${seance.cours == null ? '—' : seance.cours.nomCours}</h3>
-        <p>
-            <c:set var="dtDebut" value="${seance.heureDebut}"/>
-            <fmt:parseDate value="${dtDebut}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedDebut"/>
-            <strong>Date :</strong> <fmt:formatDate value="${parsedDebut}" pattern="dd/MM/yyyy"/>&nbsp;&nbsp;
-            <strong>Début :</strong> <fmt:formatDate value="${parsedDebut}" pattern="HH:mm"/>
-            <c:if test="${not empty seance.heureFin}">
-                <c:set var="dtFin" value="${seance.heureFin}"/>
-                <fmt:parseDate value="${dtFin}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedFin"/>
-                &nbsp;&nbsp;<strong>Fin :</strong> <fmt:formatDate value="${parsedFin}" pattern="HH:mm"/>
+    <div class="page-header">
+        <div>
+            <h1 class="page-title"><i class="fas fa-clipboard-list"></i> Fiche d'Appel</h1>
+            <div class="appel-meta">
+                <c:if test="${not empty seance.heureDebut}">
+                    <c:set var="dtDebut" value="${seance.heureDebut}"/>
+                    <fmt:parseDate value="${dtDebut}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedDebut"/>
+                    <span><i class="fas fa-calendar-day"></i> <fmt:formatDate value="${parsedDebut}" pattern="dd/MM/yyyy"/></span>
+                    <span><i class="fas fa-clock"></i> <fmt:formatDate value="${parsedDebut}" pattern="HH:mm"/>
+                    <c:if test="${not empty seance.heureFin}">
+                        <c:set var="dtFin" value="${seance.heureFin}"/>
+                        <fmt:parseDate value="${dtFin}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedFin"/>
+                        – <fmt:formatDate value="${parsedFin}" pattern="HH:mm"/>
+                    </c:if>
+                    </span>
+                </c:if>
+                <span><i class="fas fa-chalkboard"></i> <strong>${not empty seance.cours ? seance.cours.nomCours : '—'}</strong></span>
+                <c:if test="${not empty seance.enseignant}">
+                    <span><i class="fas fa-user-tie"></i> ${seance.enseignant.prenom} ${seance.enseignant.nom}</span>
+                </c:if>
+            </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+            <c:if test="${seance.appelFait}">
+                <span class="badge badge-valide" style="font-size:0.9rem;"><i class="fas fa-check-circle"></i> Appel effectué</span>
             </c:if>
-        </p>
-    </section>
-
-    <c:if test="${seance.appelFait}">
-        <p style="color:green; font-weight:bold;">✓ Appel déjà effectué — vous pouvez modifier ci-dessous.</p>
-    </c:if>
-	<section>
-		    <c:choose>
-		        <c:when test="${empty etudiants}">
-		            <p>Aucun étudiant inscrit dans les classes de cette séance.</p>
-		        </c:when>
-		        <c:otherwise>
-		            <form method="post" action="${pageContext.request.contextPath}/appel">
-		                <input type="hidden" name="idSeance" value="${seance.idSeance}"/>
-		
-		                <%-- ── Section ABJ : absences justifiées déclarées ── --%>
-		                <c:if test="${not empty declarationMap}">
-		                    <h3>Absences justifiées (ABJ)</h3>
-		                    <p style="color:#555; font-size:0.9em;">
-		                        Ces étudiants ont une absence déclarée et validée couvrant cette séance.
-		                        Leur statut ABJ est enregistré automatiquement.
-		                    </p>
-		                    <table border="1" cellpadding="8">
-		                        <thead>
-		                            <tr>
-										<th>Photo</th>
-										<th>Étudiant</th>
-										<th>FI/FA</th>
-										<th>Statut</th>
-										<th>Motif déclaré</th>
-										<th>Période</th>
-									</tr>
-		                        </thead>
-		                        <tbody>
-		                            <c:forEach var="e" items="${etudiants}">
-		                                <c:set var="decl" value="${declarationMap[e.id]}"/>
-		                                <c:if test="${not empty decl}">
-		                                    <%-- Inputs cachés : soumet automatiquement ABSENT pour cet étudiant --%>
-		                                    <input type="hidden" name="idEtudiant"        value="${e.id}"/>
-		                                    <input type="hidden" name="statut_${e.id}"    value="ABSENT"/>
-		                                    <input type="hidden" name="annotation_${e.id}" value="ABJ"/>
-		                                    <tr>
-												<td>
-													<!-- TODO: change by the student photo -->
-													<img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="Photo profil">
-												</td>
-		                                        <td><strong>${e.prenom} ${e.nom}</strong></td>
-												<td>
-													<c:choose>
-		                                               <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
-		                                               <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
-		                                               <c:otherwise>—</c:otherwise>
-                                        			</c:choose>
-												</td> 
-		                                        <td><strong style="color:#155724;">ABJ</strong></td>
-		                                        <td>${not empty decl.commentaire ? decl.commentaire : '—'}</td>
-		                                        <td style="font-size:0.85em;">${decl.dateDebut} → ${decl.dateFin}</td>
-		                                    </tr>
-		                                </c:if>
-		                            </c:forEach>
-		                        </tbody>
-		                    </table>
-		                    <br/>
-		                </c:if>
-					</form>
-				</c:otherwise>
-			</c:choose>
-		</section>
-	    <div >
-	        <h4 style="margin-top: 0;">Ajouter un étudiant ponctuellement (Changement de groupe)</h4>
-	        
-	        <form method="post" action="${pageContext.request.contextPath}/appel/etudiant-ponctuel">
-	            <input type="hidden" name="idSeance" value="${seance.idSeance}"/>
-	            <input type="hidden" name="actionPonctuelle" value="ajouterPonctuel"/>
-	            
-	            <jsp:useBean id="userDao" class="miage.dao.UserDao" scope="page" />
-	            <jsp:useBean id="presenceDaoFiltre" class="miage.dao.PresenceDao" scope="page" />
-	            
-	            <c:set var="tousLesEtudiants" value="${userDao.list()}" />
-	            
-	            <select name="idEtudiant" required style="padding: 5px;">
-	                <option value="">-- Sélectionner un étudiant --</option>
-	                <c:forEach var="tous" items="${tousLesEtudiants}">
-	                    
-	                    <c:set var="dejaDansLaListe" value="false" />
-	                    <c:forEach var="officiel" items="${etudiants}">
-	                        <c:if test="${officiel.id == tous.id}">
-	                            <c:set var="dejaDansLaListe" value="true" />
-	                        </c:if>
-	                    </c:forEach>
-	                    
-	                    <c:set var="presPonctuelle" value="${presenceDaoFiltre.findBySeanceAndEtudiant(seance.idSeance, tous.id)}" />
-	                    <c:if test="${presPonctuelle != null}">
-	                        <c:set var="dejaDansLaListe" value="true" />
-	                    </c:if>
-	                    
-	                    <c:if test="${!dejaDansLaListe}">
-	                        <c:if test="${tous.role == 'ELEVEFI' || tous.role == 'ELEVEFA' || tous.role.name() == 'ELEVEFI' || tous.role.name() == 'ELEVEFA'}">
-	                            <option value="${tous.id}">${tous.nom.toUpperCase()} ${tous.prenom} (${tous.role})</option>
-	                        </c:if>
-	                    </c:if>
-	                    
-	                </c:forEach>
-	            </select>
-	            
-	            <button type="submit">
-	                Ajouter à la liste
-	            </button>
-	        </form>
-	    </div>
-    	
-		<c:choose>
-			<c:when test="${empty etudiants}">
-				<p>Aucun étudiant inscrit dans les classes de cette séance.</p>
-			</c:when>
-			<c:otherwise>
-				<form method="post" action="${pageContext.request.contextPath}/appel">
-					<input type="hidden" name="idSeance" value="${seance.idSeance}"/>
-					<table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
-						<thead>
-							<tr style="background-color: #eee;">
-								<th>Photo</th>
-								<th>Étudiant</th>
-								<th>FI/FA</th>
-								<th>Statut</th>
-								<th>Annotation</th>
-								<th>Action</th>
-							</tr>
-						</thead>
-						<tbody>
-							
-							<c:forEach var="e" items="${etudiants}">
-								<c:set var="p" value="${presenceMap[e.id]}"/>
-								<input type="hidden" name="idEtudiant" value="${e.id}"/>
-								
-								<%-- Détection si l'élève a l'annotation ponctuelle --%>
-								<c:set var="isPonctuel" value="${p != null && p.annotation == 'changement de groupe'}"/>
-								
-								<tr style="${isPonctuel ? 'background-color: #fff9e6;' : ''}">
-									<td>
-										<!-- TODO: change by the student photo -->
-										<img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="Photo profil">
-									</td>
-									<td>
-										${e.prenom} ${e.nom}
-										<c:if test="${isPonctuel}">
-											<span style="background: #ffc107; font-size: 11px; padding: 2px 5px; border-radius: 3px; margin-left: 5px; font-weight: bold;">Ponctuel</span>
-										</c:if>
-									</td>
-									<td>
-										<c:choose>
-                                               <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
-                                               <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
-                                               <c:otherwise>—</c:otherwise>
-                                        </c:choose>
-									</td> 
-									<td>
-										<label>
-											<input type="radio" name="statut_${e.id}" value="PRESENT"
-												   ${(p == null || p.statut == 'PRESENT') ? 'checked' : ''}/> Présent
-										</label> &nbsp;
-										<label>
-											<input type="radio" name="statut_${e.id}" value="EN_RETARD"
-												   ${(p != null && p.statut == 'EN_RETARD') ? 'checked' : ''}/> En retard
-										</label> &nbsp;
-										<label>
-											<input type="radio" name="statut_${e.id}" value="ABSENT"
-												   ${(p != null && p.statut == 'ABSENT') ? 'checked' : ''}/> Absent
-										</label>
-									</td>
-									<td>
-										<input type="text" name="annotation_${e.id}"
-											   value="${p != null ? p.annotation : ''}"
-											   placeholder="Commentaire (optionnel)"
-											   style="width: 260px;"/>
-									</td>
-									<td>
-										<%-- Si l'étudiant est ponctuel, on affiche le bouton Retirer ici aussi par sécurité --%>
-										<c:if test="${isPonctuel}">
-											<button type="submit" 
-													formaction="${pageContext.request.contextPath}/appel/etudiant-ponctuel?idSeance=${seance.idSeance}&idEtudiant=${e.id}&actionPonctuelle=retirerPonctuel"
-													formmethod="post"
-													style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px;"
-													onclick="return confirm('Retirer cet étudiant de cette séance ?');">
-												Retirer
-											</button>
-										</c:if>
-									</td>
-								</tr>
-							</c:forEach>
-
-							<jsp:useBean id="presenceDaoAffichage" class="miage.dao.PresenceDao" scope="page" />
-							
-							<c:forEach var="pres" items="${presenceDaoAffichage.listBySeance(seance)}">
-								<c:if test="${pres.annotation == 'changement de groupe'}">
-									<c:set var="etudPonctuel" value="${pres.etudiant}" />
-									<input type="hidden" name="idEtudiant" value="${etudPonctuel.id}"/>
-									
-									<tr style="background-color: #fff9e6;">
-										<td>
-											<!-- TODO: change by the student photo -->
-											<img src="${pageContext.request.contextPath}/userPhoto?idUser=${etudPonctuel.id}" alt="Photo profil">
-										</td>
-										<td>
-											${etudPonctuel.prenom} ${etudPonctuel.nom}
-											<span style="background: #ffc107; font-size: 11px; padding: 2px 5px; border-radius: 3px; margin-left: 5px; font-weight: bold;">Ponctuel</span>
-										</td>
-										<td>
-											<c:choose>
-                                                <c:when test="${etudPonctuel.role.name == 'ELEVEFI'}">FI</c:when>
-                                                <c:when test="${etudPonctuel.role.name == 'ELEVEFA'}">FA</c:when>
-                                                <c:otherwise>—</c:otherwise>
-                                            </c:choose>
-										</td>
-										<td>
-											<label>
-												<input type="radio" name="statut_${etudPonctuel.id}" value="PRESENT" ${(pres.statut == 'PRESENT') ? 'checked' : ''}/> Présent
-											</label> &nbsp;
-											<label>
-												<input type="radio" name="statut_${etudPonctuel.id}" value="EN_RETARD" ${(pres.statut == 'EN_RETARD') ? 'checked' : ''}/> En retard
-											</label> &nbsp;
-											<label>
-												<input type="radio" name="statut_${etudPonctuel.id}" value="ABSENT" ${(pres.statut == 'ABSENT') ? 'checked' : ''}/> Absent
-											</label>
-										</td>
-										<td>
-											<input type="text" name="annotation_${etudPonctuel.id}" value="${pres.annotation}" style="width: 260px;"/>
-										</td>
-										<td>
-											<button type="submit" 
-													formaction="${pageContext.request.contextPath}/appel/etudiant-ponctuel?idSeance=${seance.idSeance}&idEtudiant=${etudPonctuel.id}&actionPonctuelle=retirerPonctuel"
-													formmethod="post"
-													style="background-color: #dc3545; color: white; border: none; padding: 4px 8px; cursor: pointer; border-radius: 3px;"
-													onclick="return confirm('Retirer cet étudiant de la séance ?');">
-												Retirer
-											</button>
-										</td>
-									</tr>
-								</c:if>
-							</c:forEach>
-
-						</tbody>
-					</table>
-					<p><button type="submit" style="padding: 10px 20px; font-weight: bold;">Valider l'appel</button></p>
-				</form>
-			</c:otherwise>
-		</c:choose>
+                <button type="button" onclick="window.open('${pageContext.request.contextPath}/appel/print?idSeance=${seance.idSeance}', '_blank')" class="btn btn-outline-secondary no-print">
+                    <i class="fas fa-print"></i> Imprimer
+                </button>
+        </div>
     </div>
+
+    <c:choose>
+        <c:when test="${empty etudiants}">
+            <div class="card-section"><p class="empty-state">Aucun étudiant inscrit dans les classes de cette séance.</p></div>
+        </c:when>
+        <c:otherwise>
+
+        <form method="post" action="${pageContext.request.contextPath}/appel">
+            <input type="hidden" name="idSeance" value="${seance.idSeance}"/>
+
+            <%-- ABJ --%>
+            <c:if test="${not empty declarationMap}">
+            <div class="appel-section-abj mb-4">
+                <h3><i class="fas fa-check-circle"></i> Absences justifiées (ABJ)</h3>
+                <p class="text-sm text-muted mb-3">Ces étudiants ont une déclaration validée — statut enregistré automatiquement.</p>
+                <table class="miage-table">
+                    <thead><tr><th>Photo</th><th>Étudiant</th><th>FI/FA</th><th>Statut</th><th>Motif</th><th>Période</th></tr></thead>
+                    <tbody>
+                    <c:forEach var="e" items="${etudiants}">
+                        <c:set var="decl" value="${declarationMap[e.id]}"/>
+                        <c:if test="${not empty decl}">
+                            <input type="hidden" name="idEtudiant"         value="${e.id}"/>
+                            <input type="hidden" name="statut_${e.id}"     value="ABSENT"/>
+                            <input type="hidden" name="annotation_${e.id}" value="ABJ"/>
+                            <tr>
+                                <td>
+                                    <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/>
+                                    <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
+                                </td>
+                                <td class="text-bold">${e.prenom} ${e.nom}</td>
+                                <td>
+                                    <c:choose>
+                                        <c:when test="${e.role.name == 'ELEVEFI'}"><span class="badge badge-fi">FI</span></c:when>
+                                        <c:when test="${e.role.name == 'ELEVEFA'}"><span class="badge badge-fa">FA</span></c:when>
+                                        <c:otherwise>—</c:otherwise>
+                                    </c:choose>
+                                </td>
+                                <td><span class="badge badge-abj"><i class="fas fa-check"></i> ABJ</span></td>
+                                <td class="text-sm">${not empty decl.commentaire ? decl.commentaire : '—'}</td>
+                                <td class="text-sm text-muted">${decl.dateDebut} → ${decl.dateFin}</td>
+                            </tr>
+                        </c:if>
+                    </c:forEach>
+                    </tbody>
+                </table>
+            </div>
+            </c:if>
+
+            <%-- Appel normal --%>
+            <div class="card-section">
+                <div class="section-title"><i class="fas fa-list-ul"></i> Appel</div>
+                <div class="table-responsive">
+                <table class="miage-table">
+                    <thead><tr><th>Étudiant</th><th>Statut</th><th>Annotation</th><th class="no-print"></th></tr></thead>
+                    <tbody>
+                    <c:forEach var="e" items="${etudiants}">
+                        <c:set var="decl" value="${declarationMap[e.id]}"/>
+                        <c:if test="${empty decl}">
+                            <c:set var="p" value="${presenceMap[e.id]}"/>
+                            <c:set var="isPonctuel" value="${p != null and p.annotation == 'changement de groupe'}"/>
+                            <input type="hidden" name="idEtudiant" value="${e.id}"/>
+                            <tr class="${isPonctuel ? 'ponctuel-row' : ''} ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                                <td>
+                                    <div class="appel-student">
+                                        <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/>
+                                        <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
+                                        <span>${e.prenom} ${e.nom}</span>
+                                        <c:if test="${isPonctuel}"><span class="ponctuel-badge">Ponctuel</span></c:if>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="statut_${e.id}" value="PRESENT"   ${(p==null or p.statut=='PRESENT')  ?'checked':''}/> <span class="text-success">Présent</span></label>
+                                        <label><input type="radio" name="statut_${e.id}" value="EN_RETARD" ${(p!=null and p.statut=='EN_RETARD')?'checked':''}/> <span class="text-warning">Retard</span></label>
+                                        <label><input type="radio" name="statut_${e.id}" value="ABSENT"    ${(p!=null and p.statut=='ABSENT')   ?'checked':''}/> <span class="text-danger">Absent</span></label>
+                                    </div>
+                                    <span class="print-statut"><c:choose><c:when test="${p!=null and p.statut=='EN_RETARD'}">En retard</c:when><c:when test="${p!=null and p.statut=='ABSENT'}">Absent</c:when><c:otherwise>Présent</c:otherwise></c:choose></span>
+                                </td>
+                                <td>
+                                    <input type="text" name="annotation_${e.id}" value="${p!=null?p.annotation:''}" class="form-control" style="width:220px;" placeholder="Commentaire…"/>
+                                    <span class="print-annot">${p!=null?p.annotation:''}</span>
+                                </td>
+                                <td class="no-print">
+                                    <c:if test="${isPonctuel}">
+                                        <button type="submit"
+                                                formaction="${pageContext.request.contextPath}/appel/etudiant-ponctuel?idSeance=${seance.idSeance}&amp;idEtudiant=${e.id}&amp;actionPonctuelle=retirerPonctuel"
+                                                formmethod="post" class="btn btn-outline-danger btn-sm"
+                                                onclick="return confirm('Retirer ?');"><i class="fas fa-times"></i></button>
+                                    </c:if>
+                                </td>
+                            </tr>
+                        </c:if>
+                    </c:forEach>
+                    <%-- Ponctuels = présences avec annotation 'changement de groupe' --%>
+                    <c:forEach var="pres" items="${presenceDaoAppel.listBySeance(seance)}">
+                        <c:if test="${pres.annotation eq 'changement de groupe'}">
+                            <c:set var="ep" value="${pres.etudiant}"/>
+                            <input type="hidden" name="idEtudiant" value="${ep.id}"/>
+                            <tr class="ponctuel-row ${pres.statut=='ABSENT' ? 'row-absent' : (pres.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                                <td>
+                                    <div class="appel-student">
+                                        <img src="${pageContext.request.contextPath}/userPhoto?idUser=${ep.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/>
+                                        <span class="appel-avatar-fallback" style="display:none;">${fn:substring(ep.prenom,0,1)}${fn:substring(ep.nom,0,1)}</span>
+                                        <span>${ep.prenom} ${ep.nom}</span>
+                                        <span class="ponctuel-badge">Ponctuel</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="statut_${ep.id}" value="PRESENT"   ${pres.statut=='PRESENT'   ?'checked':''}/> <span class="text-success">Présent</span></label>
+                                        <label><input type="radio" name="statut_${ep.id}" value="EN_RETARD" ${pres.statut=='EN_RETARD' ?'checked':''}/> <span class="text-warning">Retard</span></label>
+                                        <label><input type="radio" name="statut_${ep.id}" value="ABSENT"    ${pres.statut=='ABSENT'    ?'checked':''}/> <span class="text-danger">Absent</span></label>
+                                    </div>
+                                    <span class="print-statut"><c:choose><c:when test="${pres.statut=='EN_RETARD'}">En retard</c:when><c:when test="${pres.statut=='ABSENT'}">Absent</c:when><c:otherwise>Présent</c:otherwise></c:choose></span>
+                                </td>
+                                <td>
+                                    <input type="text" name="annotation_${ep.id}" value="${not empty pres.annotation ? pres.annotation : 'changement de groupe'}" class="form-control" style="width:220px;"/>
+                                    <span class="print-annot">${not empty pres.annotation ? pres.annotation : 'changement de groupe'}</span>
+                                </td>
+                                <td class="no-print"><button type="submit"
+                                        formaction="${pageContext.request.contextPath}/appel/etudiant-ponctuel?idSeance=${seance.idSeance}&amp;idEtudiant=${ep.id}&amp;actionPonctuelle=retirerPonctuel"
+                                        formmethod="post" class="btn btn-outline-danger btn-sm"
+                                        onclick="return confirm('Retirer ?');"><i class="fas fa-times"></i></button></td>
+                            </tr>
+                        </c:if>
+                    </c:forEach>
+                    </tbody>
+                </table>
+                </div>
+                <div class="mt-16 no-print">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Valider l'appel</button>
+                </div>
+            </div>
+        </form>
+
+        <%-- Ajout ponctuel (changement de groupe) — calcul inline pour rester compatible main --%>
+        <div class="card-section appel-ponctuel-section">
+            <div class="section-title"><i class="fas fa-user-plus"></i> Ajouter ponctuellement <small class="text-muted">(changement de groupe)</small></div>
+            <form method="post" action="${pageContext.request.contextPath}/appel/etudiant-ponctuel" class="form-inline">
+                <input type="hidden" name="actionPonctuelle" value="ajouterPonctuel"/>
+                <input type="hidden" name="idSeance" value="${seance.idSeance}"/>
+                <div class="form-group" style="flex:1;max-width:360px;">
+                    <select name="idEtudiant" class="form-control" required>
+                        <option value="">— Sélectionner un étudiant —</option>
+                        <c:forEach var="u" items="${userDaoAppel.list()}">
+                            <c:if test="${u.role.name() eq 'ELEVEFI' or u.role.name() eq 'ELEVEFA'}">
+                                <c:set var="dejaInscrit" value="false"/>
+                                <c:forEach var="officiel" items="${etudiants}">
+                                    <c:if test="${officiel.id == u.id}"><c:set var="dejaInscrit" value="true"/></c:if>
+                                </c:forEach>
+                                <c:set var="dejaPresence" value="${presenceDaoAppel.findBySeanceAndEtudiant(seance.idSeance, u.id)}"/>
+                                <c:if test="${not dejaInscrit and empty dejaPresence}">
+                                    <option value="${u.id}">${fn:toUpperCase(u.nom)} ${u.prenom} (${u.role.name() eq 'ELEVEFI' ? 'FI' : 'FA'})</option>
+                                </c:if>
+                            </c:if>
+                        </c:forEach>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter</button>
+            </form>
+        </div>
+
+        </c:otherwise>
+    </c:choose>
+</div>
+<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
 </body>
 </html>

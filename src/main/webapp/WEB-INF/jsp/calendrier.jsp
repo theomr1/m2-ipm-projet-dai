@@ -1,214 +1,246 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Calendrier</title>
-    <style>
-        body  { font-family: Arial, sans-serif; padding: 24px; }
-        nav   { margin-bottom: 16px; }
-
-        /* ── navigation ── */
-        .cal-nav { margin-bottom: 12px; font-size: 0.95em; }
-        .cal-nav a { text-decoration: none; color: #0066cc; }
-
-        /* ── wrapper ── */
-        .cal-wrap { display: flex; border: 1px solid #ccc; width: fit-content; }
-
-        /* ── time column ── */
-        .cal-time-col {
-            width: 46px;
-            border-right: 1px solid #ccc;
-            position: relative;
-            height: 600px;   /* 10 h × 60 px */
-            flex-shrink: 0;
-        }
-        .cal-hour-label {
-            position: absolute;
-            right: 5px;
-            font-size: 0.72em;
-            color: #888;
-            transform: translateY(-50%);
-            user-select: none;
-        }
-
-        /* ── day column ── */
-        .cal-day-wrap { display: flex; flex-direction: column; }
-        .cal-day-header {
-            text-align: center;
-            font-weight: bold;
-            font-size: 0.82em;
-            padding: 4px 0;
-            border-bottom: 1px solid #ccc;
-            border-left: 1px solid #ccc;
-            min-width: 130px;
-        }
-        .cal-day-col {
-            position: relative;
-            height: 600px;
-            width: 130px;
-            border-left: 1px solid #ccc;
-        }
-        .cal-grid-line {
-            position: absolute;
-            left: 0; right: 0;
-            border-top: 1px solid #eee;
-        }
-        .cal-grid-line.half {
-            border-top: 1px dashed #f0f0f0;
-        }
-
-        /* ── seance block ── */
-        .cal-seance {
-            position: absolute;
-            left: 2px; right: 2px;
-            background: #ddeeff;
-            border: 1px solid #7aaed4;
-            border-radius: 3px;
-            padding: 3px 5px;
-            font-size: 0.75em;
-            overflow: hidden;
-            box-sizing: border-box;
-            cursor: default;
-        }
-        .cal-seance.done {
-            background: #d4edda;
-            border-color: #74b98a;
-        }
-        .cal-seance-name { font-weight: bold; line-height: 1.3; }
-        .cal-seance-time { color: #555; }
-        .cal-seance-check { color: #155724; font-size: 0.9em; }
-    </style>
+    <title>Calendrier — IPM Scolarité</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
-    <nav>
-        <a href="${pageContext.request.contextPath}/home">← Accueil</a>
-    </nav>
+<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
 
-    <h2>Calendrier des séances</h2>
+<%-- Padding dédié calendrier (variable --cal-page-side dans miage.css) --%>
+<div class="page-wrapper-cal">
 
-    <div class="cal-nav">
-        <a href="?semaine=${semainePrev}">← Semaine précédente</a>
-        &nbsp;&nbsp;
-        <strong>
-            Semaine du ${lundi.dayOfMonth}/${lundi.monthValue}
-            au ${vendredi.dayOfMonth}/${vendredi.monthValue}/${vendredi.year}
-        </strong>
-        &nbsp;&nbsp;
-        <a href="?semaine=${semaineNext}">Semaine suivante →</a>
+    <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-calendar-alt"></i> Calendrier des séances</h1>
     </div>
 
-    <%-- Outer wrapper: header row then body row side by side --%>
-    <div style="display:flex; flex-direction:column; width:fit-content;">
+    <%-- Layout : grille | panneau latéral --%>
+    <div class="cal-layout">
 
-        <%-- Header row (time-col spacer + 5 day labels) --%>
-        <div style="display:flex;">
-            <div style="width:46px; border:1px solid #ccc; border-right:none; border-bottom:none; flex-shrink:0;"></div>
-            <div class="cal-day-header">Lun ${jour1.dayOfMonth}/${jour1.monthValue}</div>
-            <div class="cal-day-header">Mar ${jour2.dayOfMonth}/${jour2.monthValue}</div>
-            <div class="cal-day-header">Mer ${jour3.dayOfMonth}/${jour3.monthValue}</div>
-            <div class="cal-day-header">Jeu ${jour4.dayOfMonth}/${jour4.monthValue}</div>
-            <div class="cal-day-header">Ven ${jour5.dayOfMonth}/${jour5.monthValue}</div>
+        <%-- ══ Grille calendrier ══════════════════════════════════════════ --%>
+        <div class="card-section">
+            <div class="cal-nav">
+                <a href="?semaine=${semainePrev}" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-chevron-left"></i> Préc.
+                </a>
+                <span class="cal-nav-title">
+                    Semaine du ${lundi.dayOfMonth}/${lundi.monthValue}
+                    au ${vendredi.dayOfMonth}/${vendredi.monthValue}/${vendredi.year}
+                </span>
+                <a href="?semaine=${semaineNext}" class="btn btn-outline-primary btn-sm">
+                    Suiv. <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <div class="cal-outer">
+                <div id="cal-container"
+                     data-week-start="${lundi}"
+                     data-week-end="${vendredi}"
+                     style="display:flex;flex-direction:column;width:100%;">
+
+                    <%-- En-tête jours --%>
+                    <div style="display:flex;">
+                        <div style="width:52px;flex-shrink:0;border:1px solid #eee;border-right:none;border-bottom:none;background:#f5f5f5;"></div>
+                        <div class="cal-day-header">Lun ${jour1.dayOfMonth}/${jour1.monthValue}</div>
+                        <div class="cal-day-header">Mar ${jour2.dayOfMonth}/${jour2.monthValue}</div>
+                        <div class="cal-day-header">Mer ${jour3.dayOfMonth}/${jour3.monthValue}</div>
+                        <div class="cal-day-header">Jeu ${jour4.dayOfMonth}/${jour4.monthValue}</div>
+                        <div class="cal-day-header">Ven ${jour5.dayOfMonth}/${jour5.monthValue}</div>
+                    </div>
+
+                    <%-- Corps --%>
+                    <div class="cal-grid">
+
+                        <div class="cal-time-col">
+                            <c:forEach var="h" begin="8" end="18">
+                                <div class="cal-hour-label" style="top:${(h-8)*60}px">${h}h</div>
+                                <div class="cal-grid-line"  style="top:${(h-8)*60}px"></div>
+                            </c:forEach>
+                        </div>
+
+                        <%-- Macro : colonne de jour --%>
+                        <div class="cal-day-col">
+                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
+                            <c:forEach var="seance" items="${day1}">
+                                <div class="cal-seance ${seance.appelFait?'done':''}"
+                                     data-id-seance="${seance.idSeance}"
+                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
+                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
+                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
+                                </div>
+                            </c:forEach>
+                        </div>
+
+                        <div class="cal-day-col">
+                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
+                            <c:forEach var="seance" items="${day2}">
+                                <div class="cal-seance ${seance.appelFait?'done':''}"
+                                     data-id-seance="${seance.idSeance}"
+                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
+                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
+                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
+                                </div>
+                            </c:forEach>
+                        </div>
+
+                        <div class="cal-day-col">
+                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
+                            <c:forEach var="seance" items="${day3}">
+                                <div class="cal-seance ${seance.appelFait?'done':''}"
+                                     data-id-seance="${seance.idSeance}"
+                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
+                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
+                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
+                                </div>
+                            </c:forEach>
+                        </div>
+
+                        <div class="cal-day-col">
+                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
+                            <c:forEach var="seance" items="${day4}">
+                                <div class="cal-seance ${seance.appelFait?'done':''}"
+                                     data-id-seance="${seance.idSeance}"
+                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
+                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
+                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
+                                </div>
+                            </c:forEach>
+                        </div>
+
+                        <div class="cal-day-col">
+                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
+                            <c:forEach var="seance" items="${day5}">
+                                <div class="cal-seance ${seance.appelFait?'done':''}"
+                                     data-id-seance="${seance.idSeance}"
+                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
+                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
+                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
+                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
+                                </div>
+                            </c:forEach>
+                        </div>
+
+                    </div><%-- end cal-grid --%>
+                </div>
+            </div>
+
+            <div class="cal-legend mt-3">
+                <span><span class="cal-legend-dot" style="background:var(--cal-seance-bg);border:1px solid var(--cal-seance-border);"></span> Appel à faire</span>
+                <span><span class="cal-legend-dot" style="background:var(--cal-done-bg);border:1px solid var(--cal-done-border);"></span> Appel effectué</span>
+            </div>
+        </div><%-- end .card-section calendrier --%>
+
+        <%-- ══ Panneau latéral ════════════════════════════════════════════ --%>
+        <div class="cal-side-panel" id="side-panel">
+            <div class="cal-side-panel-header">
+                <span class="cal-side-panel-title" id="panel-title">
+                    <i class="fas fa-clipboard-list"></i> Détail de la séance
+                </span>
+                <button class="btn btn-link btn-sm" id="close-panel"
+                        style="color:var(--color-muted);padding:0;">
+                    <i class="fas fa-times fa-lg"></i>
+                </button>
+            </div>
+            <div class="cal-side-panel-body" id="side-panel-body">
+                <p class="empty-state">Cliquez sur une séance pour voir les détails et faire l'appel.</p>
+            </div>
         </div>
 
-        <%-- Body row (time labels + 5 day columns) --%>
-        <div class="cal-wrap">
+    </div><%-- end .cal-layout --%>
+</div><%-- end .page-wrapper-cal --%>
 
-            <%-- Time labels ─────────────────────────────────────────────── --%>
-            <div class="cal-time-col">
-                <c:forEach var="h" begin="8" end="18">
-                    <div class="cal-hour-label" style="top:${(h-8)*60}px">${h}h</div>
-                    <div class="cal-grid-line"  style="top:${(h-8)*60}px"></div>
-                </c:forEach>
-            </div>
+<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
+<script>
+var CTX = '${pageContext.request.contextPath}';
 
-            <%-- Monday ──────────────────────────────────────────────────── --%>
-            <div class="cal-day-col">
-                <c:forEach var="h" begin="8" end="18">
-                    <div class="cal-grid-line" style="top:${(h-8)*60}px"></div>
-                </c:forEach>
-                <c:forEach var="seance" items="${day1}">
-                    <div class="cal-seance ${seance.appelFait ? 'done' : ''}"
-                         style="top:${(seance.heureDebut.hour-8)*60 + seance.heureDebut.minute}px;
-                                height:${seance.heureFin.hour*60 + seance.heureFin.minute - seance.heureDebut.hour*60 - seance.heureDebut.minute - 2}px;">
-                        <div class="cal-seance-name">${seance.getCours() == null ? "" : seance.getCours().getNomCours()}</div>
-                        <div class="cal-seance-time">${seance.heureDebut.hour}h – ${seance.heureFin.hour}h</div>
-                        <c:if test="${seance.appelFait}"><div class="cal-seance-check">✓ appel fait</div></c:if>
-                    </div>
-                </c:forEach>
-            </div>
+/* ── Ligne rouge heure courante ───────────────────────────────── */
+(function() {
+    var container = document.getElementById('cal-container');
+    if (!container) return;
+    function localDate(s) { var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+    var ws = localDate(container.dataset.weekStart);
+    var we = localDate(container.dataset.weekEnd);
+    we.setHours(23,59,59,999);
+    var now = new Date();
+    if (now < ws || now > we) return;
+    var h = now.getHours(), m = now.getMinutes();
+    if (h < 8 || h >= 18) return;
+    var top = (h - 8) * 60 + m;
+    var jd  = now.getDay();
+    if (jd < 1 || jd > 5) return;
+    var cols = document.querySelectorAll('.cal-day-col');
+    if (jd - 1 >= cols.length) return;
+    var line = document.createElement('div');
+    line.className = 'cal-time-now';
+    line.style.top  = top + 'px';
+    cols[jd - 1].appendChild(line);
+})();
 
-            <%-- Tuesday ─────────────────────────────────────────────────── --%>
-            <div class="cal-day-col">
-                <c:forEach var="h" begin="8" end="18">
-                    <div class="cal-grid-line" style="top:${(h-8)*60}px"></div>
-                </c:forEach>
-                <c:forEach var="seance" items="${day2}">
-                    <div class="cal-seance ${seance.appelFait ? 'done' : ''}"
-                         style="top:${(seance.heureDebut.hour-8)*60 + seance.heureDebut.minute}px;
-                                height:${seance.heureFin.hour*60 + seance.heureFin.minute - seance.heureDebut.hour*60 - seance.heureDebut.minute - 2}px;">
-                        <div class="cal-seance-name">${seance.getCours() == null ? "" : seance.getCours().getNomCours()}</div>
-                        <div class="cal-seance-time">${seance.heureDebut.hour}h – ${seance.heureFin.hour}h</div>
-                        <c:if test="${seance.appelFait}"><div class="cal-seance-check">✓ appel fait</div></c:if>
-                    </div>
-                </c:forEach>
-            </div>
+/* ── Panneau latéral de détail ───────────────────────────────── */
+document.querySelectorAll('.cal-seance').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var id   = this.dataset.idSeance;
+        var name = this.querySelector('.cal-seance-name');
+        openPanel(id, name ? name.textContent.trim() : 'Séance');
+    });
+});
 
-            <%-- Wednesday ───────────────────────────────────────────────── --%>
-            <div class="cal-day-col">
-                <c:forEach var="h" begin="8" end="18">
-                    <div class="cal-grid-line" style="top:${(h-8)*60}px"></div>
-                </c:forEach>
-                <c:forEach var="seance" items="${day3}">
-                    <div class="cal-seance ${seance.appelFait ? 'done' : ''}"
-                         style="top:${(seance.heureDebut.hour-8)*60 + seance.heureDebut.minute}px;
-                                height:${seance.heureFin.hour*60 + seance.heureFin.minute - seance.heureDebut.hour*60 - seance.heureDebut.minute - 2}px;">
-                        <div class="cal-seance-name">${seance.getCours() == null ? "" : seance.getCours().getNomCours()}</div>
-                        <div class="cal-seance-time">${seance.heureDebut.hour}h – ${seance.heureFin.hour}h</div>
-                        <c:if test="${seance.appelFait}"><div class="cal-seance-check">✓ appel fait</div></c:if>
-                    </div>
-                </c:forEach>
-            </div>
+document.getElementById('close-panel').addEventListener('click', function() {
+    document.getElementById('side-panel').classList.remove('open');
+});
 
-            <%-- Thursday ────────────────────────────────────────────────── --%>
-            <div class="cal-day-col">
-                <c:forEach var="h" begin="8" end="18">
-                    <div class="cal-grid-line" style="top:${(h-8)*60}px"></div>
-                </c:forEach>
-                <c:forEach var="seance" items="${day4}">
-                    <div class="cal-seance ${seance.appelFait ? 'done' : ''}"
-                         style="top:${(seance.heureDebut.hour-8)*60 + seance.heureDebut.minute}px;
-                                height:${seance.heureFin.hour*60 + seance.heureFin.minute - seance.heureDebut.hour*60 - seance.heureDebut.minute - 2}px;">
-                        <div class="cal-seance-name">${seance.getCours() == null ? "" : seance.getCours().getNomCours()}</div>
-                        <div class="cal-seance-time">${seance.heureDebut.hour}h – ${seance.heureFin.hour}h</div>
-                        <c:if test="${seance.appelFait}"><div class="cal-seance-check">✓ appel fait</div></c:if>
-                    </div>
-                </c:forEach>
-            </div>
+function openPanel(idSeance, nomSeance) {
+    var panel = document.getElementById('side-panel');
+    var body  = document.getElementById('side-panel-body');
+    var title = document.getElementById('panel-title');
 
-            <%-- Friday ──────────────────────────────────────────────────── --%>
-            <div class="cal-day-col">
-                <c:forEach var="h" begin="8" end="18">
-                    <div class="cal-grid-line" style="top:${(h-8)*60}px"></div>
-                </c:forEach>
-                <c:forEach var="seance" items="${day5}">
-                    <div class="cal-seance ${seance.appelFait ? 'done' : ''}"
-                         style="top:${(seance.heureDebut.hour-8)*60 + seance.heureDebut.minute}px;
-                                height:${seance.heureFin.hour*60 + seance.heureFin.minute - seance.heureDebut.hour*60 - seance.heureDebut.minute - 2}px;">
-                        <div class="cal-seance-name">${seance.getCours() == null ? "" : seance.getCours().getNomCours()}</div>
-                        <div class="cal-seance-time">${seance.heureDebut.hour}h – ${seance.heureFin.hour}h</div>
-                        <c:if test="${seance.appelFait}"><div class="cal-seance-check">✓ appel fait</div></c:if>
-                    </div>
-                </c:forEach>
-            </div>
+    title.innerHTML = '<i class="fas fa-clipboard-list"></i> ' +
+        nomSeance.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    panel.classList.add('open');
+    body.innerHTML  = '<div style="text-align:center;padding:40px 16px;color:#aaa;">' +
+        '<i class="fas fa-spinner fa-spin fa-2x"></i>' +
+        '<p style="margin-top:12px;">Chargement…</p></div>';
 
-        </div><%-- end .cal-wrap --%>
-    </div>
-
-    <p style="margin-top:10px; font-size:0.82em; color:#888;">
-        <span style="display:inline-block;width:14px;height:14px;background:#ddeeff;border:1px solid #7aaed4;vertical-align:middle;"></span> Appel à faire &nbsp;
-        <span style="display:inline-block;width:14px;height:14px;background:#d4edda;border:1px solid #74b98a;vertical-align:middle;"></span> Appel effectué
-    </p>
+    /* Récupère la page /appel et extrait .page-wrapper (réutilisation totale) */
+    fetch(CTX + '/appel?idSeance=' + encodeURIComponent(idSeance), { credentials: 'same-origin' })
+        .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            /* Détecte un redirect vers /home ou /connection (rôle non autorisé) */
+            var finalPath = new URL(r.url).pathname;
+            if (finalPath === CTX + '/home' || finalPath === '/home' ||
+                finalPath === CTX + '/connection' || finalPath === '/connection') {
+                body.innerHTML =
+                    '<div style="text-align:center;padding:32px 16px;color:var(--color-muted);">' +
+                    '<i class="fas fa-eye-slash fa-2x"></i>' +
+                    '<p style="margin-top:12px;">Vous n\'avez pas accès à la fiche d\'appel.</p>' +
+                    '<a href="' + CTX + '/appel?idSeance=' + idSeance + '" class="btn btn-outline-primary btn-sm mt-8">' +
+                    '<i class="fas fa-external-link-alt"></i> Ouvrir en plein écran</a>' +
+                    '</div>';
+                return Promise.resolve(null);
+            }
+            return r.text();
+        })
+        .then(function(html) {
+            if (!html) return;
+            var doc     = new DOMParser().parseFromString(html, 'text/html');
+            var wrapper = doc.querySelector('.page-wrapper');
+            body.innerHTML = wrapper
+                ? wrapper.innerHTML
+                : '<p class="text-danger">Contenu non disponible.</p>';
+        })
+        .catch(function(err) {
+            body.innerHTML = '<p class="text-danger"><i class="fas fa-exclamation-triangle"></i> ' +
+                'Erreur : ' + err.message + '</p>';
+        });
+}
+</script>
 </body>
 </html>

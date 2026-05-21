@@ -1,111 +1,81 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Gestion des utilisateurs</title>
+    <title>Utilisateurs — IPM Scolarité</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
-<body style="padding: 24px;">
-    <nav>
-        <a href="${pageContext.request.contextPath}/home">← Accueil</a> |
-        <a href="${pageContext.request.contextPath}/classes">Classes</a> |
-        <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
-        <a href="${pageContext.request.contextPath}/seances">Séances</a>
-    </nav>
+<body>
+<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
+<div class="page-wrapper">
+    <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-user-cog"></i> Gestion des utilisateurs</h1>
+    </div>
 
-    <h2>Gestion des utilisateurs</h2>
-
-    <h3>Nouvel utilisateur</h3>
-    <form method="post" action="${pageContext.request.contextPath}/utilisateurs">
-        <input type="hidden" name="action" value="create"/>
-        <table>
-            <tr>
-                <td><label>Prénom</label></td>
-                <td><input type="text" name="prenom" required/></td>
-            </tr>
-            <tr>
-                <td><label>Nom</label></td>
-                <td><input type="text" name="nom" required/></td>
-            </tr>
-            <tr>
-                <td><label>Email</label></td>
-                <td><input type="email" name="mail" required/></td>
-            </tr>
-            <tr>
-                <td><label>Mot de passe</label></td>
-                <td><input type="password" name="mdp" placeholder="changeme si vide"/></td>
-            </tr>
-            <tr>
-                <td><label>Date de naissance</label></td>
-                <td><input type="date" name="dateNaissance"/></td>
-            </tr>
-            <tr>
-                <td><label>Rôle</label></td>
-                <td>
-                    <select name="role">
+    <div class="card-section mb-4">
+        <div class="section-title"><i class="fas fa-user-plus"></i> Nouvel utilisateur</div>
+        <form method="post" action="${pageContext.request.contextPath}/utilisateurs">
+            <input type="hidden" name="action" value="create"/>
+            <div class="form-row form-row-3">
+                <div class="form-group"><label class="form-label">Prénom</label><input type="text" name="prenom" class="form-control" required/></div>
+                <div class="form-group"><label class="form-label">Nom</label><input type="text" name="nom" class="form-control" required/></div>
+                <div class="form-group"><label class="form-label">E-mail</label><input type="email" name="mail" class="form-control" required/></div>
+                <div class="form-group"><label class="form-label">Mot de passe</label><input type="password" name="mdp" class="form-control" placeholder="Laisser vide = changeme"/></div>
+                <div class="form-group"><label class="form-label">Date de naissance</label><input type="date" name="dateNaissance" class="form-control"/></div>
+                <div class="form-group"><label class="form-label">Rôle</label>
+                    <select name="role" class="form-control">
                         <option value="">— Aucun —</option>
-                        <c:forEach var="r" items="${roles}">
-                            <option value="${r}">${r}</option>
-                        </c:forEach>
+                        <c:forEach var="r" items="${roles}"><option value="${r.name}">${r.name}</option></c:forEach>
                     </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-2"><i class="fas fa-plus"></i> Créer</button>
+        </form>
+    </div>
+
+    <div class="card-section">
+        <div class="section-title"><i class="fas fa-list"></i> Utilisateurs existants</div>
+        <div class="table-responsive">
+        <table class="miage-table">
+            <thead><tr><th>#</th><th>Prénom</th><th>Nom</th><th>E-mail</th><th>Rôle</th><th>Naissance</th><th></th><th></th></tr></thead>
+            <tbody>
+            <c:forEach var="u" items="${utilisateurs}">
+            <tr>
+                <td class="text-muted text-sm">${u.id}</td>
+                <td colspan="6">
+                <form method="post" action="${pageContext.request.contextPath}/utilisateurs" style="display:contents;">
+                    <input type="hidden" name="action" value="edit"/>
+                    <input type="hidden" name="id" value="${u.id}"/>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <input type="text"  name="prenom" value="${u.prenom}" class="form-control" style="width:110px;" required/>
+                        <input type="text"  name="nom"    value="${u.nom}"    class="form-control" style="width:110px;" required/>
+                        <input type="email" name="mail"   value="${u.mail}"   class="form-control" style="width:200px;" required/>
+                        <select name="role" class="form-control" style="width:130px;">
+                            <option value="">— Aucun —</option>
+                            <c:forEach var="r" items="${roles}">
+                                <option value="${r.name}" ${u.role != null and u.role.name == r.name ? 'selected' : ''}>${r.name}</option>
+                            </c:forEach>
+                        </select>
+                        <input type="password" name="mdp" class="form-control" style="width:120px;" placeholder="Nouveau mdp"/>
+                        <button type="submit" class="btn btn-secondary btn-sm"><i class="fas fa-save"></i></button>
+                    </div>
+                </form>
+                </td>
+                <td>
+                    <form method="post" action="${pageContext.request.contextPath}/utilisateurs">
+                        <input type="hidden" name="action" value="delete"/>
+                        <input type="hidden" name="id" value="${u.id}"/>
+                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></button>
+                    </form>
                 </td>
             </tr>
-            <tr>
-                <td></td>
-                <td><button type="submit">Créer</button></td>
-            </tr>
-        </table>
-    </form>
-
-    <h3>Utilisateurs existants (${utilisateurs.size()})</h3>
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>ID</th><th>Prénom</th><th>Nom</th><th>Email</th>
-                <th>Rôle</th><th>Naissance</th><th>Modifier</th><th>Supprimer</th>
-            </tr>
-        </thead>
-        <tbody>
-            <c:forEach var="u" items="${utilisateurs}">
-                <tr>
-                    <td>${u.id}</td>
-                    <td>${u.prenom}</td>
-                    <td>${u.nom}</td>
-                    <td>${u.mail}</td>
-                    <td>${empty u.role ? '—' : u.role}</td>
-                    <td>${empty u.dateNaissance ? '—' : u.dateNaissance}</td>
-                    <td>
-                        <form method="post" action="${pageContext.request.contextPath}/utilisateurs"
-                              style="display:inline;" onsubmit="return validateEdit(this)">
-                            <input type="hidden" name="action" value="edit"/>
-                            <input type="hidden" name="id" value="${u.id}"/>
-                            <input type="text"  name="prenom" value="${u.prenom}" size="8" required/>
-                            <input type="text"  name="nom"    value="${u.nom}"    size="8" required/>
-                            <input type="email" name="mail"   value="${u.mail}"   size="14" required/>
-                            <select name="role">
-                                <option value="">— Aucun —</option>
-                                <c:forEach var="r" items="${roles}">
-                                    <option value="${r}" ${u.role == r ? 'selected' : ''}>${r}</option>
-                                </c:forEach>
-                            </select>
-                            <input type="password" name="mdp" placeholder="nouveau mdp" size="10"/>
-                            <button type="submit">Enregistrer</button>
-                        </form>
-                    </td>
-                    <td>
-                        <form method="post" action="${pageContext.request.contextPath}/utilisateurs">
-                            <input type="hidden" name="action" value="delete"/>
-                            <input type="hidden" name="id" value="${u.id}"/>
-                            <button type="submit" onclick="return confirm('Supprimer ${u.prenom} ${u.nom} ?')">Supprimer</button>
-                        </form>
-                    </td>
-                </tr>
             </c:forEach>
-            <c:if test="${empty utilisateurs}">
-                <tr><td colspan="8">Aucun utilisateur.</td></tr>
-            </c:if>
-        </tbody>
-    </table>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
 </body>
 </html>

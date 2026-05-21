@@ -1,176 +1,120 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Gestion des séances</title>
+    <title>Séances — IPM Scolarité</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
-<body style="padding: 24px;">
-    <nav>
-        <a href="${pageContext.request.contextPath}/home">← Accueil</a> |
-        <a href="${pageContext.request.contextPath}/classes">Classes</a> |
-        <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
-        <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
-    </nav>
+<body>
+<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
+<div class="page-wrapper">
+    <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-calendar-alt"></i> Séances</h1>
+    </div>
 
-    <h2>Gestion des séances</h2>
+    <div class="row">
+        <c:if test="${not readOnly}">
+        <div class="col-lg-4 mb-4">
+        <div class="card-section h-100">
+            <div class="section-title"><i class="fas fa-plus-circle"></i> Nouvelle séance</div>
+            <form method="post" action="${pageContext.request.contextPath}/seances">
+                <input type="hidden" name="action" value="create"/>
+                <div class="form-group"><label class="form-label">Cours</label>
+                    <select name="idCours" class="form-control">
+                        <option value="">— Aucun —</option>
+                        <c:forEach var="c" items="${cours}"><option value="${c.idCours}">${c.nomCours}</option></c:forEach>
+                    </select>
+                </div>
+                <div class="form-row form-row-2">
+                    <div class="form-group"><label class="form-label">Début</label><input type="datetime-local" name="heureDebut" class="form-control" required/></div>
+                    <div class="form-group"><label class="form-label">Fin</label><input type="datetime-local" name="heureFin" class="form-control" required/></div>
+                </div>
+                <div class="form-group"><label class="form-label">Enseignant</label>
+                    <select name="idEnseignant" class="form-control">
+                        <option value="">— Aucun —</option>
+                        <c:forEach var="u" items="${utilisateurs}"><option value="${u.id}">${u.prenom} ${u.nom}</option></c:forEach>
+                    </select>
+                </div>
+                <div class="form-group"><label class="form-label">Classes</label>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <c:forEach var="cl" items="${classes}">
+                        <label style="display:flex;align-items:center;gap:4px;font-weight:normal;">
+                            <input type="checkbox" name="idClasses" value="${cl.idClasse}" data-classe-id="${cl.idClasse}" class="classe-cb" onchange="syncGroupes()"/>
+                            ${cl.nomClasse}
+                        </label>
+                    </c:forEach>
+                    </div>
+                </div>
+                <div class="form-group"><label class="form-label">Groupes <small class="text-muted">(filtrés par classe)</small></label>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <c:forEach var="g" items="${groupes}">
+                        <label class="groupe-item" data-classe-id="${g.classe.idClasse}" style="display:flex;align-items:center;gap:4px;font-weight:normal;">
+                            <input type="checkbox" name="idGroupes" value="${g.idGroupe}" data-classe-id="${g.classe.idClasse}" class="groupe-cb" onchange="syncClasses(this)"/>
+                            ${g.nomGroupe} <small class="text-muted">(${g.classe.nomClasse})</small>
+                        </label>
+                    </c:forEach>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-save"></i> Créer la séance</button>
+            </form>
+        </div>
+        </div>
+        </c:if>
 
-    <c:if test="${not readOnly}">
-    <form method="post" action="${pageContext.request.contextPath}/seances">
-        <input type="hidden" name="action" value="create"/>
-
-        <p>
-            <label>Heure de début<br/>
-            <input type="datetime-local" name="heureDebut" required/></label>
-            &nbsp;&nbsp;
-            <label>Heure de fin<br/>
-            <input type="datetime-local" name="heureFin" required/></label>
-        </p>
-        <p>
-            <label>Enseignant<br/>
-            <select name="idEnseignant">
-                <option value="">— Aucun —</option>
-                <c:forEach var="u" items="${utilisateurs}">
-                    <option value="${u.id}">${u.prenom} ${u.nom}</option>
-                </c:forEach>
-            </select></label>
-        </p>
-        <p>
-            <label>Cours<br/>
-            <select name="idCours">
-                <option value="">— Aucun —</option>
-                <c:forEach var="c" items="${cours}">
-                    <option value="${c.idCours}">${c.nomCours}</option>
-                </c:forEach>
-            </select></label>
-        </p>
-
-        <fieldset style="padding: 12px;">
-            <legend>Classes</legend>
-            <c:forEach var="cl" items="${classes}">
-                <label style="padding-right: 16px;">
-                    <input type="checkbox" name="idClasses" value="${cl.idClasse}"
-                           data-classe-id="${cl.idClasse}" class="classe-cb" onchange="syncGroupes()"/>
-                    ${cl.nomClasse}
-                </label>
-            </c:forEach>
-            <c:if test="${empty classes}">Aucune classe disponible.</c:if>
-        </fieldset>
-
-        <fieldset style="padding: 12px; margin-top: 8px;">
-            <legend>Groupes <small>(filtrés par classe sélectionnée)</small></legend>
-            <c:forEach var="g" items="${groupes}">
-                <label style="padding-right: 16px;" class="groupe-item" data-classe-id="${g.classe.idClasse}">
-                    <input type="checkbox" name="idGroupes" value="${g.idGroupe}"
-                           data-classe-id="${g.classe.idClasse}" class="groupe-cb" onchange="syncClasses(this)"/>
-                    ${g.nomGroupe} <small>(${g.classe.nomClasse})</small>
-                </label>
-            </c:forEach>
-            <c:if test="${empty groupes}">Aucun groupe disponible.</c:if>
-            <br/><small>Sélectionner un groupe associe automatiquement sa classe.</small>
-        </fieldset>
-
-        <p><button type="submit">Créer la séance</button></p>
-    </form>
-    </c:if>
-
-    <h3>Séances existantes</h3>
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>Cours</th><th>Début</th><th>Fin</th><th>Enseignant</th>
-                <th>Classes</th><th>Groupes</th><th>Appel</th><th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <c:forEach var="s" items="${seances}">
-                <tr>
-                    <td>
-                        <c:choose>
-                            <c:when test="${not empty s.cours}">${s.cours.nomCours}</c:when>
-                            <c:otherwise>—</c:otherwise>
-                        </c:choose>
-                    </td>
-                    <td>${s.heureDebut}</td>
-                    <td>${s.heureFin}</td>
-                    <td>
-                        <c:choose>
-                            <c:when test="${not empty s.enseignant}">${s.enseignant.prenom} ${s.enseignant.nom}</c:when>
-                            <c:otherwise>—</c:otherwise>
-                        </c:choose>
-                    </td>
-                    <td>
-                        <c:choose>
-                            <c:when test="${not empty s.classes}">
-                                <c:forEach var="cl" items="${s.classes}" varStatus="st">
-                                    ${cl.nomClasse}<c:if test="${!st.last}">, </c:if>
-                                </c:forEach>
-                            </c:when>
-                            <c:otherwise>—</c:otherwise>
-                        </c:choose>
-                    </td>
-                    <td>
-                        <c:choose>
-                            <c:when test="${not empty s.groupes}">
-                                <c:forEach var="g" items="${s.groupes}" varStatus="st">
-                                    ${g.nomGroupe}<c:if test="${!st.last}">, </c:if>
-                                </c:forEach>
-                            </c:when>
-                            <c:otherwise>—</c:otherwise>
-                        </c:choose>
-                    </td>
-                    <td>
-                        <c:choose>
-                            <c:when test="${s.appelFait}">
-                                <span style="color: green;">✓ Fait</span>
-                            </c:when>
-                            <c:otherwise>
-                                <span style="color: gray;">Non</span>
-                            </c:otherwise>
-                        </c:choose>
-                    </td>
-                    <td>
-                        <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}">
-                            ${s.appelFait ? 'Modifier l\'appel' : 'Faire l\'appel'}
-                        </a>
-                        <c:if test="${not readOnly}">
-                        &nbsp;
-                        <form method="post" action="${pageContext.request.contextPath}/seances" style="display:inline;">
-                            <input type="hidden" name="action" value="delete"/>
-                            <input type="hidden" name="id" value="${s.idSeance}"/>
-                            <button type="submit">Supprimer</button>
-                        </form>
-                        </c:if>
-                    </td>
-                </tr>
-            </c:forEach>
-            <c:if test="${empty seances}">
-                <tr><td colspan="9">Aucune séance créée.</td></tr>
-            </c:if>
-        </tbody>
-    </table>
-
-    <script>
-        function getSelectedClasseIds() {
-            return Array.from(document.querySelectorAll('.classe-cb:checked'))
-                        .map(cb => cb.dataset.classeId);
-        }
-
-        function syncGroupes() {
-            const selected = getSelectedClasseIds();
-            document.querySelectorAll('.groupe-item').forEach(item => {
-                item.style.opacity = (selected.length === 0 || selected.includes(item.dataset.classeId)) ? '1' : '0.3';
-            });
-        }
-
-        function syncClasses(groupeCb) {
-            if (groupeCb.checked) {
-                const cb = document.querySelector('.classe-cb[data-classe-id="' + groupeCb.dataset.classeId + '"]');
-                if (cb) cb.checked = true;
-                syncGroupes();
-            }
-        }
-    </script>
+        <div class="${readOnly ? 'col-12' : 'col-lg-8'} mb-4">
+        <div class="card-section">
+            <div class="section-title"><i class="fas fa-list"></i> Séances existantes</div>
+            <c:choose>
+                <c:when test="${empty seances}"><p class="empty-state">Aucune séance créée.</p></c:when>
+                <c:otherwise>
+                <div class="table-responsive">
+                <table class="miage-table">
+                    <thead><tr><th>Cours</th><th>Début</th><th>Fin</th><th>Enseignant</th><th>Classes</th><th class="text-center">Appel</th><th></th></tr></thead>
+                    <tbody>
+                    <c:forEach var="s" items="${seances}">
+                        <tr>
+                            <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
+                            <td class="text-sm">${s.heureDebut}</td>
+                            <td class="text-sm">${s.heureFin}</td>
+                            <td class="text-sm">${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : '—'}</td>
+                            <td class="text-sm">
+                                <c:forEach var="cl" items="${s.classes}" varStatus="st">${cl.nomClasse}<c:if test="${!st.last}">, </c:if></c:forEach>
+                            </td>
+                            <td class="text-center">
+                                <c:choose>
+                                    <c:when test="${s.appelFait}"><span class="badge badge-valide"><i class="fas fa-check"></i> Fait</span></c:when>
+                                    <c:otherwise><span class="badge badge-pending">À faire</span></c:otherwise>
+                                </c:choose>
+                            </td>
+                            <td class="actions">
+                                <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-clipboard-list"></i> ${s.appelFait ? 'Modifier' : 'Appel'}
+                                </a>
+                                <c:if test="${not readOnly}">
+                                <form method="post" action="${pageContext.request.contextPath}/seances" style="display:inline;">
+                                    <input type="hidden" name="action" value="delete"/>
+                                    <input type="hidden" name="id" value="${s.idSeance}"/>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></button>
+                                </form>
+                                </c:if>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                    </tbody>
+                </table>
+                </div>
+                </c:otherwise>
+            </c:choose>
+        </div>
+        </div>
+    </div>
+</div>
+<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
+<script>
+function getSelectedClasseIds(){return Array.from(document.querySelectorAll('.classe-cb:checked')).map(cb=>cb.dataset.classeId);}
+function syncGroupes(){const s=getSelectedClasseIds();document.querySelectorAll('.groupe-item').forEach(item=>{item.style.opacity=(s.length===0||s.includes(item.dataset.classeId))?'1':'0.3';});}
+function syncClasses(cb){if(cb.checked){const c=document.querySelector('.classe-cb[data-classe-id="'+cb.dataset.classeId+'"]');if(c)c.checked=true;syncGroupes();}}
+</script>
 </body>
 </html>
