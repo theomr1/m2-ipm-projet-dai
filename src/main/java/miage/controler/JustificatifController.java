@@ -50,12 +50,8 @@ public class JustificatifController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User user = (User) session.getAttribute("user");
+        
+        User user = (User) request.getSession().getAttribute("user");
 
         List<Presence> allPresencesUnfiltered = presenceDao.listByEtudiant(user).stream()
             .filter(p -> p.getStatut() == StatutPresence.ABSENT || p.getStatut() == StatutPresence.EN_RETARD)
@@ -140,12 +136,8 @@ public class JustificatifController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession httpSession = request.getSession(false);
-        if (httpSession == null || httpSession.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User user = (User) httpSession.getAttribute("user");
+
+        User user = (User) request.getSession().getAttribute("user");
         String action = request.getParameter("action");
 
         if ("demande".equals(action)) {

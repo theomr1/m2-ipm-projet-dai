@@ -35,18 +35,18 @@ public class HomeController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        HttpSession session = request.getSession(false);
+    	HttpSession session = request.getSession(false);
+        User user = (User) request.getSession().getAttribute("user");
+       
         if (session == null || session.getAttribute("user") == null) {
-            request.getRequestDispatcher("/WEB-INF/jsp/index.jsp").forward(request, response);
-            return;
+        	request.getRequestDispatcher("/WEB-INF/jsp/index.jsp").forward(request, response);
+        	return;
         }
-
-        User user = (User) session.getAttribute("user");
+        
         Role role = user.getRole();
         request.setAttribute("roleName", role != null ? role.getName() : "");
 
-        // Enseignant connecté pendant une séance en cours → rediriger directement vers l'appel
+        // Enseignant connecté pendant une séance en cours donc rediriger directement vers l'appel
         if (role == Role.ENSEIGNANT && !"true".equals(request.getParameter("noredirect"))) {
             try {
                 LocalDateTime now = LocalDateTime.now();

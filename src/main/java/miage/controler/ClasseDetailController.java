@@ -13,6 +13,7 @@ import javax.servlet.http.HttpServletResponse;
 import miage.dao.ClasseDao;
 import miage.dao.GroupeDao;
 import miage.dao.HibernateUtil;
+import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.Groupe;
 import miage.metier.User;
@@ -24,6 +25,7 @@ public class ClasseDetailController extends HttpServlet {
 
     private final ClasseDao classeDao = new ClasseDao();
     private final GroupeDao groupeDao = new GroupeDao();
+    private final UserDao userDao = new UserDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -34,7 +36,7 @@ public class ClasseDetailController extends HttpServlet {
         Set<Integer> eleveIds = new HashSet<>();
         for (User u : classe.getEleves()) eleveIds.add(u.getId());
 
-        List<User> allUsers = listAllUsers();
+        List<User> allUsers = userDao.list();
         List<User> notEnrolled = new ArrayList<>();
         for (User u : allUsers) {
             if (!eleveIds.contains(u.getId())) notEnrolled.add(u);
@@ -90,14 +92,5 @@ public class ClasseDetailController extends HttpServlet {
         }
 
         response.sendRedirect(request.getContextPath() + "/classe?idClasse=" + idClasse);
-    }
-
-    private List<User> listAllUsers() {
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            session.beginTransaction();
-            List<User> result = session.createQuery("FROM User", User.class).list();
-            session.getTransaction().commit();
-            return result;
-        }
     }
 }

@@ -49,19 +49,6 @@ public class AppelController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession httpSession = request.getSession(false);
-        if (httpSession == null || httpSession.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-
-        User caller = (User) httpSession.getAttribute("user");
-        if (caller != null && (caller.getRole() == miage.metier.Role.ELEVEFI
-                || caller.getRole() == miage.metier.Role.ELEVEFA)) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
         String idParam = request.getParameter("idSeance");
         if (idParam == null) {
             response.sendRedirect(request.getContextPath() + "/seances");
@@ -101,6 +88,7 @@ public class AppelController extends HttpServlet {
 
         request.setAttribute("seance", seance);
         request.setAttribute("etudiants", etudiants);
+        request.setAttribute("tousEtudiants", tousEtudiants);
         request.setAttribute("presenceMap", presenceMap);
         request.setAttribute("historyMap", historyMap);
         request.setAttribute("declarationMap", declarationMap);
@@ -118,12 +106,6 @@ public class AppelController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession httpSession = request.getSession(false);
-        if (httpSession == null || httpSession.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-
         int idSeance = Integer.parseInt(request.getParameter("idSeance"));
         Seance seance = seanceDao.read(idSeance);
         if (seance == null) {

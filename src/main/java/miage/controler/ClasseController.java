@@ -20,15 +20,11 @@ public class ClasseController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
-
-        if (isEleve(user)) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
-        request.setAttribute("readOnly", user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE);
+    	User user = (User) request.getSession().getAttribute("user");
+        
+        boolean isReadOnly = (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE);
+        
+        request.setAttribute("readOnly", isReadOnly);
         request.setAttribute("classes", dao.list());
         request.getRequestDispatcher("/WEB-INF/jsp/classes.jsp").forward(request, response);
     }
@@ -36,8 +32,8 @@ public class ClasseController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
+    	
+    	User user = (User) request.getSession().getAttribute("user");
 
         if (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE) {
             response.sendRedirect(request.getContextPath() + "/classes");
@@ -59,18 +55,5 @@ public class ClasseController extends HttpServlet {
         }
 
         response.sendRedirect(request.getContextPath() + "/classes");
-    }
-
-    private User authenticated(HttpServletRequest req, HttpServletResponse res) throws IOException {
-        HttpSession s = req.getSession(false);
-        if (s == null || s.getAttribute("user") == null) {
-            res.sendRedirect(req.getContextPath() + "/connection");
-            return null;
-        }
-        return (User) s.getAttribute("user");
-    }
-
-    private boolean isEleve(User u) {
-        return u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA;
     }
 }

@@ -23,15 +23,9 @@ public class GroupeController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
-
-        if (isEleve(user)) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
-        request.setAttribute("readOnly", user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE);
+    	User user = (User) request.getSession().getAttribute("user");
+    	
+        request.setAttribute("readOnly", user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE); // Only if it ENSEIGNANT
         request.setAttribute("groupes", groupeDao.list());
         request.setAttribute("classes", classeDao.list());
         request.getRequestDispatcher("/WEB-INF/jsp/groupes.jsp").forward(request, response);
@@ -40,9 +34,9 @@ public class GroupeController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
-
+        User user = (User) request.getSession().getAttribute("user");
+        
+        // Only if it ENSEIGNANT
         if (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE) {
             response.sendRedirect(request.getContextPath() + "/groupes");
             return;

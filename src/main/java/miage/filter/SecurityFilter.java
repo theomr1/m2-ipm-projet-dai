@@ -62,6 +62,8 @@ public class SecurityFilter implements Filter {
     private boolean isPublicPath(String path) {
         return path.equals("/home") || 
         		path.equals("/connection") || 
+        		path.equals("/forgot-password") ||
+        		path.equals("/reset-password") ||
         	   path.equals("/registration") ||
                path.startsWith("/css/") || 
                path.startsWith("/js/") || 
@@ -71,27 +73,37 @@ public class SecurityFilter implements Filter {
     private boolean isAuthorized(String path, Role userRole) {
         
         // ADMIN only routes
-        if (path.startsWith("/utilisateurs")) {
+        if (path.equals("/utilisateurs")) {
             return userRole == Role.ADMIN;
         }
         
-        // SCOLARITE only routes
-        if (path.startsWith("/classes") || path.startsWith("/classe") || path.startsWith("/classe-eleves") ||
-        		path.startsWith("/groupes") || path.startsWith("/groupe-eleves") || 
-        		path.startsWith("/scolarite/listing-pdf") || path.startsWith("/scolarite/listing") ||
-        		path.startsWith("/gestion-justificatifs")) {
+        // ADMIN + SCOLARITE only routes
+        if (path.equals("/classes") || path.equals("/classe") || path.equals("/classe-eleves") ||
+        		path.equals("/groupe-eleves") || 
+        		path.equals("/scolarite/listing-pdf") || path.equals("/scolarite/listing") ||
+        		path.equals("/gestion-justificatifs")) {
             return userRole == Role.ADMIN || userRole == Role.SCOLARITE;
         }
         
+        // ADMIN + SCOLARITE + ENSEIGNANT only routes
+        if (path.equals("/groupes")) {
+        	return userRole == Role.ADMIN || userRole == Role.SCOLARITE || userRole == Role.ENSEIGNANT; 
+        }
+        
         // ENSEIGNANT only routes
-        if (path.startsWith("/enseignant/statistiques-absences")) {
+        if (path.equals("/enseignant/statistiques-absences")) {
         	return userRole == Role.ADMIN || userRole == Role.ENSEIGNANT; 
         }
 
-        // SCOLARITE + ENSEIGNANT
-        if (path.startsWith("/seances") || path.startsWith("/appel") ||
-        		path.startsWith("/appel/etudiant-ponctuel")) {
+        // SCOLARITE + ENSEIGNANT only routes
+        if (path.equals("/seances") || path.equals("/appel") || path.equals("/appel/print") ||
+        		path.equals("/appel/etudiant-ponctuel")) {
             return userRole == Role.ADMIN || userRole == Role.SCOLARITE || userRole == Role.ENSEIGNANT;
+        }
+        
+        // ADMIN + SCOLARITE only routes
+        if (path.equals("/cours")) {
+        	return userRole == Role.ADMIN || userRole == Role.SCOLARITE;
         }
 
         return true; 

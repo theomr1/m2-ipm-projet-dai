@@ -40,18 +40,6 @@ public class AppelPrintController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User caller = (User) session.getAttribute("user");
-        if (caller.getRole() == Role.ELEVEFI || caller.getRole() == Role.ELEVEFA) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
         String idParam = request.getParameter("idSeance");
         if (idParam == null) {
             response.sendRedirect(request.getContextPath() + "/seances");

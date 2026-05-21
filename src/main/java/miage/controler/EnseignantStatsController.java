@@ -38,17 +38,13 @@ public class EnseignantStatsController extends HttpServlet {
             throws ServletException, IOException {
         
         User user = (User) request.getSession().getAttribute("user");
-        if (user == null || user.getRole() != Role.ENSEIGNANT) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Accès réservé aux enseignants.");
-            return;
-        }
 
-        // 1. Récupérer uniquement les séances de cet enseignant
+        // Récupérer uniquement les séances de cet enseignant
         List<Seance> mySeances = seanceDao.list().stream()
                 .filter(s -> s.getEnseignant() != null && s.getEnseignant().getId() == user.getId())
                 .collect(Collectors.toList());
 
-        // 2. Extraire uniquement les noms de cours liés à ces séances
+        // Extraire uniquement les noms de cours liés à ces séances
         List<String> cours = mySeances.stream()
                 .map(s -> s.getCours() != null ? s.getCours().getNomCours() : null)
                 .filter(name -> name != null && !name.trim().isEmpty())
@@ -56,7 +52,7 @@ public class EnseignantStatsController extends HttpServlet {
                 .sorted()
                 .collect(Collectors.toList());
 
-        // 3. Extraire uniquement les étudiants qui participent à ces séances
+        // Extraire uniquement les étudiants qui participent à ces séances
         Set<User> myStudentsSet = new HashSet<>();
         for (Seance s : mySeances) {
             if (s.getGroupes() != null && !s.getGroupes().isEmpty()) {
@@ -85,7 +81,7 @@ public class EnseignantStatsController extends HttpServlet {
             Integer etudiantId = Integer.parseInt(etudiantIdParam);
             User selectedEtudiant = userDao.read(etudiantId);
             
-            // 4. L'enseignant NE DOIT VOIR que les absences de ses propres séances pour cet étudiant
+            // L'enseignant NE DOIT VOIR que les absences de ses propres séances pour cet étudiant
             List<Presence> allPresences = presenceDao.listByEtudiant(selectedEtudiant).stream()
                     .filter(p -> p.getSeance() != null && p.getSeance().getEnseignant() != null && p.getSeance().getEnseignant().getId() == user.getId())
                     .collect(Collectors.toList());

@@ -39,14 +39,6 @@ public class CoursController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-    	HttpSession s = request.getSession(true);
-    	User u = (User) s.getAttribute("user");
-    	
-    	if (u == null || (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE)) {
-    		response.sendRedirect(request.getContextPath() + "/home");
-    		return;
-    	}
-    	
         request.setAttribute("seances", seanceDao.list());
         request.setAttribute("classes", classeDao.list());
         request.setAttribute("groupes", groupeDao.list());
@@ -59,17 +51,10 @@ public class CoursController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-    	HttpSession s = request.getSession(true);
-    	User u = (User) s.getAttribute("user");
-    	
-    	if (u == null || (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE)) {
-    		response.sendRedirect(request.getContextPath() + "/home");
-    		return;
-    	}
-    	
         String action = request.getParameter("action");
         String nomCours = request.getParameter("nomCours");
         String idCours = request.getParameter("idCours");
+        
         int id = 0;
         
         if ("create".equals(action)) {
