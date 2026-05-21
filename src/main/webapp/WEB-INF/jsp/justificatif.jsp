@@ -168,7 +168,6 @@
             </c:when>
             <c:otherwise>
             <div class="justif-demande-form">
-                <p class="text-sm text-muted mb-3"><i class="fas fa-info-circle"></i> L'enseignant sera notifié par e-mail.</p>
                 <form method="post" action="${pageContext.request.contextPath}/justificatif" enctype="multipart/form-data">
                     <input type="hidden" name="action" value="demande_seance"/>
                     <div class="form-group">
