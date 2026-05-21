@@ -145,15 +145,24 @@
                                 </c:choose>
                             </td>
                             <td class="actions">
-                                <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}" class="btn btn-outline-primary btn-sm">
-                                    <i class="fas fa-clipboard-list"></i> ${s.appelFait ? 'Modifier' : 'Appel'}
-                                </a>
+                                <c:choose>
+                                    <c:when test="${s.appelFait}">
+                                        <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}&readOnly=true" class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-eye"></i> Visualiser
+                                        </a>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-clipboard-list"></i> Appel
+                                        </a>
+                                    </c:otherwise>
+                                </c:choose>
                                 <c:if test="${not readOnly}">
-                                <form method="post" action="${pageContext.request.contextPath}/seances" style="display:inline;">
-                                    <input type="hidden" name="action" value="delete"/>
-                                    <input type="hidden" name="id" value="${s.idSeance}"/>
-                                    <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></button>
-                                </form>
+                                    <form method="post" action="${pageContext.request.contextPath}/seances" style="display:inline;">
+                                        <input type="hidden" name="action" value="delete"/>
+                                        <input type="hidden" name="id" value="${s.idSeance}"/>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></button>
+                                    </form>
                                 </c:if>
                             </td>
                         </tr>

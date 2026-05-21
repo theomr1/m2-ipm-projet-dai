@@ -94,7 +94,13 @@ public class AppelController extends HttpServlet {
         request.setAttribute("presenceMap", presenceMap);
         request.setAttribute("historyMap", historyMap);
         request.setAttribute("declarationMap", declarationMap);
-        request.getRequestDispatcher("/WEB-INF/jsp/appel.jsp").forward(request, response);
+        boolean readOnly = "true".equals(request.getParameter("readOnly"));
+        request.setAttribute("appelReadOnly", readOnly);
+        if (readOnly) {
+            request.getRequestDispatcher("/WEB-INF/jsp/appel-view.jsp").forward(request, response);
+        } else {
+            request.getRequestDispatcher("/WEB-INF/jsp/appel.jsp").forward(request, response);
+        }
     }
 
     @Override
