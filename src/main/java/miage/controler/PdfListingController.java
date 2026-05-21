@@ -45,13 +45,6 @@ public class PdfListingController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        User user = (User) request.getSession().getAttribute("user");
-        if (user == null || user.getRole() != Role.SCOLARITE) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Accès réservé à la scolarité.");
-            return;
-        }
-
         // --- Période ---
         String debutStr = request.getParameter("dateDebut");
         String finStr   = request.getParameter("dateFin");

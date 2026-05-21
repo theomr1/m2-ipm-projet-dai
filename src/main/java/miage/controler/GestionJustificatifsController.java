@@ -35,17 +35,6 @@ public class GestionJustificatifsController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User user = (User) session.getAttribute("user");
-        if (user.getRole() != Role.SCOLARITE && user.getRole() != Role.ADMIN) {
-            request.getRequestDispatcher("/WEB-INF/jsp/unauthorized.jsp").forward(request, response);
-            return;
-        }
-
         String filtre = request.getParameter("filtre");
         List<Presence> presences;
         if ("valide".equals(filtre)) {
@@ -77,17 +66,6 @@ public class GestionJustificatifsController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User user = (User) session.getAttribute("user");
-        if (user.getRole() != Role.SCOLARITE && user.getRole() != Role.ADMIN) {
-            request.getRequestDispatcher("/WEB-INF/jsp/unauthorized.jsp").forward(request, response);
-            return;
-        }
-
         String action = request.getParameter("action");
 
         if ("valider".equals(action) || "refuser".equals(action)) {

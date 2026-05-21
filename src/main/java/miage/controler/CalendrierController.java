@@ -28,11 +28,6 @@ public class CalendrierController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-
         User user = (User) session.getAttribute("user");
 
         // Monday of the requested (or current) week

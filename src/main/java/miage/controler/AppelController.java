@@ -7,6 +7,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -49,19 +50,6 @@ public class AppelController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession httpSession = request.getSession(false);
-        if (httpSession == null || httpSession.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-
-        User caller = (User) httpSession.getAttribute("user");
-        if (caller != null && (caller.getRole() == miage.metier.Role.ELEVEFI
-                || caller.getRole() == miage.metier.Role.ELEVEFA)) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
         String idParam = request.getParameter("idSeance");
         if (idParam == null) {
             response.sendRedirect(request.getContextPath() + "/seances");
@@ -75,8 +63,10 @@ public class AppelController extends HttpServlet {
         }
 
         Set<User> etudiants = new LinkedHashSet<>();
+        Set<String> nomClasses = new HashSet<>();
         for (Classe c : seance.getClasses()) {
             etudiants.addAll(c.getEleves());
+            nomClasses.add(c.getNomClasse());
         }
 
         List<Presence> existantes = presenceDao.listBySeance(seance);
@@ -99,8 +89,10 @@ public class AppelController extends HttpServlet {
             .sorted(Comparator.comparing(User::getNom).thenComparing(User::getPrenom))
             .collect(Collectors.toList());
 
+        request.setAttribute("nomClasses", nomClasses);
         request.setAttribute("seance", seance);
         request.setAttribute("etudiants", etudiants);
+        request.setAttribute("tousEtudiants", tousEtudiants);
         request.setAttribute("presenceMap", presenceMap);
         request.setAttribute("historyMap", historyMap);
         request.setAttribute("declarationMap", declarationMap);
@@ -118,12 +110,6 @@ public class AppelController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession httpSession = request.getSession(false);
-        if (httpSession == null || httpSession.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-
         int idSeance = Integer.parseInt(request.getParameter("idSeance"));
         Seance seance = seanceDao.read(idSeance);
         if (seance == null) {

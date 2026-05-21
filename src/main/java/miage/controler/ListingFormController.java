@@ -28,13 +28,6 @@ public class ListingFormController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        User user = (User) request.getSession().getAttribute("user");
-        if (user == null || user.getRole() != Role.SCOLARITE) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Accès réservé à la scolarité.");
-            return;
-        }
-
         List<User> students = userDao.list().stream()
                 .filter(u -> u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA)
                 .sorted(java.util.Comparator.comparing(User::getNom).thenComparing(User::getPrenom))

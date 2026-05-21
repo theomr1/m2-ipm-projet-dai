@@ -21,6 +21,7 @@ import miage.dao.CoursDao;
 import miage.dao.GroupeDao;
 import miage.dao.HibernateUtil;
 import miage.dao.SeanceDao;
+import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.Cours;
 import miage.metier.Groupe;
@@ -37,18 +38,13 @@ public class SeanceController extends HttpServlet {
     private final ClasseDao classeDao = new ClasseDao();
     private final GroupeDao groupeDao = new GroupeDao();
     private final CoursDao coursDao = new CoursDao();
+    private final UserDao userDao = new UserDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
-
-        // L'étudiant n'a pas accès à la liste globale des séances
-        if (isEleve(user)) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
+    	
+        User user = (User) request.getSession().getAttribute("user");
 
         boolean readOnly = user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE;
         request.setAttribute("readOnly", readOnly);
@@ -78,7 +74,7 @@ public class SeanceController extends HttpServlet {
         request.setAttribute("seances", seancesAffichees);
         request.setAttribute("classes", classeDao.list());
         request.setAttribute("groupes", groupeDao.list());
-        request.setAttribute("utilisateurs", listUsers());
+        request.setAttribute("utilisateurs", userDao.list());
         request.setAttribute("cours", coursAffiches);
         
         request.getRequestDispatcher("/WEB-INF/jsp/seances.jsp").forward(request, response);
@@ -87,9 +83,9 @@ public class SeanceController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
-
+        User user = (User) request.getSession().getAttribute("user");
+        
+        // Only if ENSEIGNANT
         if (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE) {
             response.sendRedirect(request.getContextPath() + "/seances");
             return;
@@ -104,7 +100,7 @@ public class SeanceController extends HttpServlet {
 
             String idEnseignant = request.getParameter("idEnseignant");
             if (idEnseignant != null && !idEnseignant.isEmpty())
-                s.setEnseignant(getUser(Integer.parseInt(idEnseignant)));
+                s.setEnseignant(userDao.getUser(Integer.parseInt(idEnseignant)));
 
             String idCours = request.getParameter("idCours");
             if (idCours != null && !idCours.isEmpty()) {
@@ -151,36 +147,5 @@ public class SeanceController extends HttpServlet {
     private LocalDateTime parseDateTime(String v) {
         if (v == null || v.isEmpty()) return null;
         return LocalDateTime.parse(v.length() == 16 ? v : v.substring(0, 16), FMT);
-    }
-
-    private List<User> listUsers() {
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            session.beginTransaction();
-            List<User> r = session.createQuery("FROM User", User.class).list();
-            session.getTransaction().commit();
-            return r;
-        }
-    }
-
-    private User getUser(int id) {
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            session.beginTransaction();
-            User u = session.get(User.class, id);
-            session.getTransaction().commit();
-            return u;
-        }
-    }
-
-    private User authenticated(HttpServletRequest req, HttpServletResponse res) throws IOException {
-        HttpSession s = req.getSession(false);
-        if (s == null || s.getAttribute("user") == null) {
-            res.sendRedirect(req.getContextPath() + "/connection");
-            return null;
-        }
-        return (User) s.getAttribute("user");
-    }
-
-    private boolean isEleve(User u) {
-        return u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA;
     }
 }

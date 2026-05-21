@@ -11,6 +11,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import miage.dao.ClasseDao;
 import miage.dao.HibernateUtil;
+import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.User;
 import javax.servlet.annotation.WebServlet;
@@ -20,13 +21,14 @@ import org.hibernate.Session;
 public class ClasseElevesController extends HttpServlet {
 
     private final ClasseDao classeDao = new ClasseDao();
+    private final UserDao userDao = new UserDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         int idClasse = Integer.parseInt(request.getParameter("idClasse"));
         Classe classe = classeDao.read(idClasse);
-        List<User> allUsers = listAllUsers();
+        List<User> allUsers = userDao.list();
 
         Set<Integer> eleveIds = new HashSet<>();
         for (User u : classe.getEleves()) {
@@ -53,14 +55,5 @@ public class ClasseElevesController extends HttpServlet {
         }
 
         response.sendRedirect(request.getContextPath() + "/classe-eleves?idClasse=" + idClasse);
-    }
-
-    private List<User> listAllUsers() {
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            session.beginTransaction();
-            List<User> result = session.createQuery("FROM User", User.class).list();
-            session.getTransaction().commit();
-            return result;
-        }
     }
 }

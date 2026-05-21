@@ -41,11 +41,6 @@ public class UserProfileController extends HttpServlet {
 		HttpSession session = request.getSession();
 		User user = (User) session.getAttribute("user");
 		
-		if (user == null) {
-			response.sendRedirect(request.getContextPath() + "/connection");
-			return;
-		}
-		
 		request.setAttribute("user", user);
 		
 		RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/userProfile.jsp");
