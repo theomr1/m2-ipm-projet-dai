@@ -165,7 +165,7 @@
                                                                         <i class="${history.level >= 2 ? 'filled' : ''}"></i>
                                                                         <i class="${history.level >= 3 ? 'filled' : ''}"></i>
                                                                     </span>
-                                                                    <span class="appel-history-label">${history.absences} abs. / ${history.retards} ret. - ${history.label}</span>
+                                                                    <span class="appel-history-label">${history.absences} abs. / ${history.retards} ret.</span>
                                                                 </span>
                                                             </c:if>
                                                         </div>
@@ -240,7 +240,7 @@
                                                                         <i class="${history.level >= 2 ? 'filled' : ''}"></i>
                                                                         <i class="${history.level >= 3 ? 'filled' : ''}"></i>
                                                                     </span>
-                                                                    <span class="appel-history-label">${history.absences} abs. / ${history.retards} ret. - ${history.label}</span>
+                                                                    <span class="appel-history-label">${history.absences} abs. / ${history.retards} ret.</span>
                                                                 </span>
                                                             </c:if>
                                                         </div>
