@@ -10,6 +10,7 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
 @Entity
@@ -29,6 +30,9 @@ public class Classe {
         inverseJoinColumns = @JoinColumn(name = "idUser")
     )
     private Set<User> eleves = new HashSet<>();
+    
+    @OneToMany(mappedBy = "classe", fetch = FetchType.EAGER)
+    private Set<Groupe> groupes = new HashSet<>();
 
     public Classe() {}
 
@@ -59,4 +63,13 @@ public class Classe {
     public String toString() {
         return "Classe{id=" + idClasse + ", nom='" + nomClasse + "'}";
     }
+
+	public Set<Groupe> getGroupes() {
+		return groupes;
+	}
+
+	public void setGroupes(Set<Groupe> groupes) {
+		this.groupes = groupes;
+	}
+    
 }
