@@ -7,6 +7,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Date;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 import javax.imageio.ImageIO;
 import javax.servlet.RequestDispatcher;
@@ -80,7 +82,23 @@ public class UserProfileController extends HttpServlet {
 			}
 
 			String errorMessage = null;
+			
+			/* Check the dateNaissance field */
+			if (dateStr == null || dateStr.trim().isEmpty()) {
+				errorMessage = "La date est invalide.";
+		    }
+			try {
+		        LocalDate birthDate = LocalDate.parse(dateStr);
+		        LocalDate today = LocalDate.now();
 
+		        if (birthDate.isAfter(today)) {
+		        	errorMessage = "La date est invalide.";
+		        }
+		    } catch (DateTimeParseException e) {
+		        errorMessage = "La date est invalide.";
+		    }
+			
+			/* Check the email */
 			if (mail == null || mail.isEmpty() || !EmailService.isAValidEmail(mail)) {
 				errorMessage = "L'email est invalide !";
 			} else {
@@ -89,12 +107,13 @@ public class UserProfileController extends HttpServlet {
 					errorMessage = "L'utilisateur existe déjà !";
 				}
 			}
-
-if (errorMessage == null && newPassword != null && !newPassword.isEmpty()) {
-			if (newPassword.length() < 8) {
-				errorMessage = "Le mot de passe doit faire 8 caractères !";
-			} else if (confirmPassword == null || !newPassword.equals(confirmPassword)) {
-				errorMessage = "Les deux mots de passe ne correspondent pas !";
+			
+			/* Check the password */
+			if (errorMessage == null && newPassword != null && !newPassword.isEmpty()) {
+				if (newPassword.length() < 8) {
+					errorMessage = "Le mot de passe doit faire 8 caractères !";
+				} else if (confirmPassword == null || !newPassword.equals(confirmPassword)) {
+					errorMessage = "Les deux mots de passe ne correspondent pas !";
 				}
 			}
 
@@ -110,9 +129,7 @@ if (errorMessage == null && newPassword != null && !newPassword.isEmpty()) {
 			persistedUser.setNom(nom);
 			persistedUser.setMail(mail);
 
-			if (dateStr != null && !dateStr.isEmpty()) {
-				persistedUser.setDateNaissance(Date.valueOf(dateStr));
-			}
+			persistedUser.setDateNaissance(Date.valueOf(dateStr));
 
 			if (newPassword != null && !newPassword.isEmpty()) {
 				persistedUser.setMdp(Hash.hash(newPassword));
