@@ -61,10 +61,15 @@ public class GestionJustificatifsController extends HttpServlet {
 
         List<Justificatif> declarations = justificatifDao.listAllDeclarations();
         List<User> utilisateurs = userDao.list();
+        List<User> tousEtudiants = utilisateurs.stream()
+            .filter(u -> u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA)
+            .sorted(java.util.Comparator.comparing(User::getNom).thenComparing(User::getPrenom))
+            .collect(java.util.stream.Collectors.toList());
 
         request.setAttribute("presences", presences);
         request.setAttribute("declarations", declarations);
         request.setAttribute("utilisateurs", utilisateurs);
+        request.setAttribute("tousEtudiants", tousEtudiants);
         request.setAttribute("filtre", filtre);
         request.getRequestDispatcher("/WEB-INF/jsp/gestionJustificatifs.jsp").forward(request, response);
     }
@@ -94,7 +99,6 @@ public class GestionJustificatifsController extends HttpServlet {
                     boolean valide = "valider".equals(action);
                     if (valide) {
                         j.setValidation(StatutValidation.VALIDE);
-                        j.setCommentaire(null);
                         justificatifDao.update(j);
                         // Story 12 : lier automatiquement toutes les absences couvertes par la plage
                         if (j.isDeclaration()) {

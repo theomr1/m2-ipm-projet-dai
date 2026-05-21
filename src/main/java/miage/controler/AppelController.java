@@ -5,11 +5,13 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -88,6 +90,14 @@ public class AppelController extends HttpServlet {
 
         // Build a map of validated declarations covering this seance for each student
         Map<Integer, Justificatif> declarationMap = buildDeclarationMap(etudiants, seance);
+
+        // Étudiants disponibles pour ajout ponctuel (hors classes de la séance, sans présence existante)
+        List<User> tousEtudiants = userDao.list().stream()
+            .filter(u -> u.getRole() == miage.metier.Role.ELEVEFI || u.getRole() == miage.metier.Role.ELEVEFA)
+            .filter(u -> etudiants.stream().noneMatch(e -> e.getId() == u.getId()))
+            .filter(u -> !presenceMap.containsKey(u.getId()))
+            .sorted(Comparator.comparing(User::getNom).thenComparing(User::getPrenom))
+            .collect(Collectors.toList());
 
         request.setAttribute("seance", seance);
         request.setAttribute("etudiants", etudiants);
