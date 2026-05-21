@@ -31,7 +31,7 @@ public class GroupeController extends HttpServlet {
             return;
         }
 
-        request.setAttribute("readOnly", user.getRole() != Role.ADMIN);
+        request.setAttribute("readOnly", user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE);
         request.setAttribute("groupes", groupeDao.list());
         request.setAttribute("classes", classeDao.list());
         request.getRequestDispatcher("/WEB-INF/jsp/groupes.jsp").forward(request, response);
@@ -43,7 +43,7 @@ public class GroupeController extends HttpServlet {
         User user = authenticated(request, response);
         if (user == null) return;
 
-        if (user.getRole() != Role.ADMIN) {
+        if (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE) {
             response.sendRedirect(request.getContextPath() + "/groupes");
             return;
         }
