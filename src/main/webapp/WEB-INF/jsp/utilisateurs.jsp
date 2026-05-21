@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Utilisateurs — IPM Scolarité</title>
+    <title>Utilisateurs — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>

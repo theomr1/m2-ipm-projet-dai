@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Nouveau mot de passe — IPM Scolarité</title>
+    <title>Nouveau mot de passe — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">

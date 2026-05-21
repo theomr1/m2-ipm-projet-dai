@@ -5,7 +5,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Mon profil — IPM Scolarité</title>
+    <title>Mon profil — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>

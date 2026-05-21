@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <jsp:useBean id="userDaoAppel" class="miage.dao.UserDao" scope="page" />
 <jsp:useBean id="presenceDaoAppel" class="miage.dao.PresenceDao" scope="page" />
 <!DOCTYPE html>
@@ -23,19 +23,11 @@
                 <h1 class="page-title"><i class="fas fa-clipboard-list"></i> Fiche d'Appel</h1>
                 <div class="appel-meta">
                     <c:if test="${not empty seance.heureDebut}">
-                        <c:set var="dtDebut" value="${seance.heureDebut}" />
-                        <fmt:parseDate value="${dtDebut}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedDebut" />
                         <span><i class="fas fa-calendar-day"></i>
-                            <fmt:formatDate value="${parsedDebut}" pattern="dd/MM/yyyy" />
+							${DateFormatUtil.formatDateOnly(seance.heureDebut)}
                         </span>
                         <span><i class="fas fa-clock"></i>
-                            <fmt:formatDate value="${parsedDebut}" pattern="HH:mm" />
-                            <c:if test="${not empty seance.heureFin}">
-                                <c:set var="dtFin" value="${seance.heureFin}" />
-                                <fmt:parseDate value="${dtFin}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedFin" />
-                                –
-                                <fmt:formatDate value="${parsedFin}" pattern="HH:mm" />
-                            </c:if>
+							${DateFormatUtil.formatTimeOnly(seance.heureDebut)} – ${DateFormatUtil.formatTimeOnly(seance.heureFin)}
                         </span>
                     </c:if>
 					<span>
@@ -112,7 +104,8 @@
                                                 </td>
                                                 <td><span class="badge badge-abj"><i class="fas fa-check"></i> ABJ</span></td>
                                                 <td class="text-sm">${not empty decl.commentaire ? decl.commentaire : '—'}</td>
-                                                <td class="text-sm text-muted">${decl.dateDebut} → ${decl.dateFin}</td>
+												
+                                                <td class="text-sm text-muted">${DateFormatUtil.formatDateTime(decl.dateDebut)} → ${DateFormatUtil.formatDateTime(decl.dateFin)}</td>
                                             </tr>
                                         </c:if>
                                     </c:forEach>
