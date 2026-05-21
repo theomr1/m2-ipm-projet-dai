@@ -7,6 +7,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -62,8 +63,10 @@ public class AppelController extends HttpServlet {
         }
 
         Set<User> etudiants = new LinkedHashSet<>();
+        Set<String> nomClasses = new HashSet<>();
         for (Classe c : seance.getClasses()) {
             etudiants.addAll(c.getEleves());
+            nomClasses.add(c.getNomClasse());
         }
 
         List<Presence> existantes = presenceDao.listBySeance(seance);
@@ -86,6 +89,7 @@ public class AppelController extends HttpServlet {
             .sorted(Comparator.comparing(User::getNom).thenComparing(User::getPrenom))
             .collect(Collectors.toList());
 
+        request.setAttribute("nomClasses", nomClasses);
         request.setAttribute("seance", seance);
         request.setAttribute("etudiants", etudiants);
         request.setAttribute("tousEtudiants", tousEtudiants);

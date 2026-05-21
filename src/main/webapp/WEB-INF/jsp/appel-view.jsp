@@ -36,6 +36,11 @@
                             </c:if>
                         </span>
                     </c:if>
+					<span>
+						<c:forEach var="nomClasse" items="${nomClasses}" varStatus="loopStatus">
+							${nomClasse}<c:if test="${!loopStatus.last}">, </c:if>
+						</c:forEach>
+					</span>
                     <span><i class="fas fa-chalkboard"></i> <strong>${not empty seance.cours ? seance.cours.nomCours : '—'}</strong></span>
                     <c:if test="${not empty seance.enseignant}">
                         <span><i class="fas fa-user-tie"></i> ${seance.enseignant.prenom} ${seance.enseignant.nom}</span>
