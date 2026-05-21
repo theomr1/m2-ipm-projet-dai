@@ -50,7 +50,7 @@ public class SeanceController extends HttpServlet {
             return;
         }
 
-        boolean readOnly = user.getRole() == Role.SCOLARITE;
+        boolean readOnly = user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE;
         request.setAttribute("readOnly", readOnly);
 
         List<Seance> seancesAffichees;
@@ -90,7 +90,7 @@ public class SeanceController extends HttpServlet {
         User user = authenticated(request, response);
         if (user == null) return;
 
-        if (user.getRole() != Role.ADMIN && user.getRole() != Role.ENSEIGNANT) {
+        if (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE) {
             response.sendRedirect(request.getContextPath() + "/seances");
             return;
         }

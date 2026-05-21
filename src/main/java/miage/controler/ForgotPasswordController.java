@@ -85,7 +85,7 @@ public class ForgotPasswordController extends HttpServlet {
             response.getWriter().write("Un lien de réinitialisation vous a été envoyé à l'email : " + userEmail);
         } else {
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write("Erreur durant l'envoie du lien de réinitialisation par mail.");
+            response.getWriter().write("Erreur durant l'envoi du lien de réinitialisation par mail.");
         }
     }
 }
