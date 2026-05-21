@@ -117,6 +117,18 @@ public class EmailService {
 		// return sendEmail(fromEmail, fromName, toEmail, subject, body);
 	}
     
+    public boolean sendNotificationScolariteJustificatif(String fromEmail, String toEmail) {
+		String subject = "Justificatif d'absence à vérifier";
+		String body = "<html><body style=\"font-family:Arial,sans-serif;color:#333\">"
+		+ "<h2>Justificatif d'absence à vérifier</h2>"
+		+ "<p>Vous avez un nouveau justificatif d'absence à vérifier."
+		+ "<p>Veuillez vous connecter à votre espace.</p>"
+		+ "</body></html>";
+		return sendEmail(this.senderEmail, "noreply", this.senderEmail, subject, body);
+		//TODO: uncomment when the email exists
+		// return sendEmail(fromEmail, "noreply", toEmail, subject, body);
+	}
+    
     private Session buildSession() {
     	// Create an authenticated session using our properties and environment variables
         Session session = Session.getInstance(this.mailProperties, new Authenticator() {

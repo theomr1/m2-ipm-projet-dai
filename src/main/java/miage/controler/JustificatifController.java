@@ -3,7 +3,9 @@ package miage.controler;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -25,8 +27,10 @@ import javax.servlet.http.Part;
 import miage.dao.JustificatifDao;
 import miage.dao.PresenceDao;
 import miage.dao.SeanceDao;
+import miage.dao.UserDao;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
+import miage.metier.Role;
 import miage.metier.Seance;
 import miage.metier.StatutPresence;
 import miage.metier.StatutValidation;
@@ -40,6 +44,8 @@ public class JustificatifController extends HttpServlet {
     private final PresenceDao     presenceDao     = new PresenceDao();
     private final JustificatifDao justificatifDao = new JustificatifDao();
     private final SeanceDao       seanceDao       = new SeanceDao();
+    private final EmailService emailService = new EmailService();
+    private final UserDao userDao = new UserDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -154,6 +160,13 @@ public class JustificatifController extends HttpServlet {
             // Upload justificatif for an existing absence
             handleUploadJustificatif(request, user);
         }
+        
+        /* Send email to scolarite */       
+        int idRole = Role.SCOLARITE.getId();
+        User scolarite = userDao.getByRole(idRole);
+        String toEmail = scolarite.getMail();
+        // TODO : change the sender email to the noreply email
+        emailService.sendNotificationScolariteJustificatif("emailToChange@ut-capitole.fr", toEmail);
 
         response.sendRedirect(request.getContextPath() + "/justificatif");
     }
