@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Listing FCV2A — IPM Scolarité</title>
+    <title>Listing FCV2A — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>

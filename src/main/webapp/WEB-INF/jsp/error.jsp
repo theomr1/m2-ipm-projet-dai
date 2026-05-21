@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Erreur — IPM Scolarité</title>
+    <title>Erreur — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">

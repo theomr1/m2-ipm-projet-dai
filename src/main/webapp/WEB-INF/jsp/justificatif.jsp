@@ -1,9 +1,10 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Mes absences — IPM Scolarité</title>
+    <title>Mes absences — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -62,7 +63,7 @@
                 <c:forEach var="p" items="${presences}">
                     <tr>
                         <td class="text-bold">${not empty p.seance.cours ? p.seance.cours.nomCours : '—'}</td>
-                        <td class="text-sm">${p.seance.heureDebut}</td>
+                        <td class="text-sm">${DateFormatUtil.formatDateTime(p.seance.heureDebut)}</td>
                         <td>
 							<span class="badge badge-absent"><i class="fas fa-times"></i> Absent</span>
                         </td>
@@ -130,10 +131,10 @@
                 <tbody>
                 <c:forEach var="d" items="${declarations}">
                     <tr>
-                        <td class="text-sm">${d.dateDebut}</td>
-                        <td class="text-sm">${d.dateFin}</td>
+                        <td class="text-sm">${DateFormatUtil.formatDateTime(d.dateDebut)}</td>
+                        <td class="text-sm">${DateFormatUtil.formatDateTime(d.dateFin)}</td>
                         <td class="text-sm">${not empty d.commentaire ? d.commentaire : '—'}</td>
-                        <td class="text-sm text-muted">${d.dateDepot}</td>
+                        <td class="text-sm text-muted">${DateFormatUtil.formatDateTime(d.dateDepot)}</td>
                         <td>
                             <c:if test="${not empty d.nomFichier}">
                                 <a href="${pageContext.request.contextPath}/justificatif-pdf?id=${d.idJustificatif}" target="_blank" class="btn btn-link btn-sm"><i class="fas fa-file-pdf text-danger"></i> ${d.nomFichier}</a>
@@ -171,7 +172,7 @@
                         <select name="idSeance" class="form-control" required>
                             <option value="">— Choisir —</option>
                             <c:forEach var="s" items="${seancesAVenir}">
-                                <option value="${s.idSeance}">${not empty s.cours ? s.cours.nomCours : '—'} — ${s.heureDebut}</option>
+                                <option value="${s.idSeance}">${not empty s.cours ? s.cours.nomCours : '—'} — ${DateFormatUtil.formatDateTime(s.heureDebut)}</option>
                             </c:forEach>
                         </select>
                     </div>

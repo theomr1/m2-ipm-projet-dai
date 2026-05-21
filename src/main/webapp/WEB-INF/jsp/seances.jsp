@@ -2,10 +2,11 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Séances — IPM Scolarité</title>
+    <title>Séances — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
     <style>
         .filter-panel {
@@ -120,19 +121,11 @@
                     <c:forEach var="s" items="${seances}">
                         <tr class="seance-row" data-cours="${not empty s.cours ? s.cours.nomCours : ''}" data-enseignant="${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : ''}" data-date="${s.heureDebut}" data-status="${s.appelFait ? 'FAIT' : 'AFAIRE'}">
                             <td class="text-bold row-cours">${not empty s.cours ? s.cours.nomCours : '—'}</td>
-							
-							<c:set var="dtDebut" value="${s.heureDebut}" />
-                            <fmt:parseDate value="${dtDebut}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedDebut" />
-							
                             <td class="text-sm row-debut">
-								<fmt:formatDate value="${parsedDebut}" pattern="dd/MM/yyyy HH:mm" />
+								${DateFormatUtil.formatDateTime(s.heureDebut)}
 							</td>
-							
-							<c:set var="dtFin" value="${s.heureFin}" />
-                            <fmt:parseDate value="${dtFin}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedFin" />
-
                             <td class="text-sm row-fin">
-								<fmt:formatDate value="${parsedFin}" pattern="dd/MM/yyyy HH:mm" />
+								${DateFormatUtil.formatDateTime(s.heureFin)}
 							</td>
                             <td class="text-sm row-enseignant">${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : '—'}</td>
                             <td class="text-sm">

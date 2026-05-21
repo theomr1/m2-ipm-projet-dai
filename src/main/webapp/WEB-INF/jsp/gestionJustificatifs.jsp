@@ -1,9 +1,10 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Gestion des justificatifs — IPM Scolarité</title>
+    <title>Gestion des justificatifs — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -78,7 +79,7 @@
                                 <td class="text-sm">
                                     <c:if test="${not empty p.seance}">
                                         <strong>${not empty p.seance.cours ? p.seance.cours.nomCours : '—'}</strong><br/>
-                                        <small class="text-muted">${p.seance.heureDebut}</small>
+                                        <small class="text-muted">${DateFormatUtil.formatDateTime(p.seance.heureDebut)}</small>
                                     </c:if>
                                 </td>
                                 <td class="text-sm">${not empty p.justificatif.commentaire ? p.justificatif.commentaire : '—'}</td>
@@ -128,7 +129,7 @@
                                     <small class="text-muted">${d.etudiant.mail}</small>
                                 </td>
                                 <td><span class="badge badge-abj">Période</span></td>
-                                <td class="text-sm">Du : ${d.dateDebut}<br/>Au : ${d.dateFin}</td>
+                                <td class="text-sm">Du : ${DateFormatUtil.formatDateTime(d.dateDebut)}<br/>Au : ${DateFormatUtil.formatDateTime(d.dateFin)}</td>
                                 <td class="text-sm">${not empty d.commentaire ? d.commentaire : '—'}</td>
                                 <td>
                                     <c:if test="${not empty d.nomFichier}">
