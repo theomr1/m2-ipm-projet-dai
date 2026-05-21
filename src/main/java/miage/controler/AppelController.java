@@ -12,6 +12,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import javax.servlet.ServletException;
@@ -62,7 +63,11 @@ public class AppelController extends HttpServlet {
             return;
         }
 
-        Set<User> etudiants = new LinkedHashSet<>();
+        Set<User> etudiants = new TreeSet<>(
+        	    Comparator.comparing(User::getNom, String.CASE_INSENSITIVE_ORDER)
+        	              .thenComparing(User::getPrenom, String.CASE_INSENSITIVE_ORDER)
+        	);
+        
         Set<String> nomClasses = new HashSet<>();
         for (Classe c : seance.getClasses()) {
             etudiants.addAll(c.getEleves());
