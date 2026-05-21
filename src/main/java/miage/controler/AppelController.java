@@ -7,12 +7,14 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+
 import miage.dao.JustificatifDao;
 import miage.dao.PresenceDao;
 import miage.dao.SeanceDao;
@@ -20,10 +22,12 @@ import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
+import miage.metier.PresenceHistory;
 import miage.metier.Seance;
 import miage.metier.StatutPresence;
 import miage.metier.StatutValidation;
 import miage.metier.User;
+import miage.utils.PresenceHistoryBuilder;
 
 @WebServlet(name = "Appel", urlPatterns = "/appel")
 public class AppelController extends HttpServlet {
@@ -72,12 +76,16 @@ public class AppelController extends HttpServlet {
             presenceMap.put(p.getEtudiant().getId(), p);
         }
 
+        Map<Integer, PresenceHistory> historyMap = PresenceHistoryBuilder.buildHistoryMap(
+                presenceDao.listByCoursBeforeSeance(seance));
+
         // Build a map of validated declarations covering this seance for each student
         Map<Integer, Justificatif> declarationMap = buildDeclarationMap(etudiants, seance);
 
         request.setAttribute("seance", seance);
         request.setAttribute("etudiants", etudiants);
         request.setAttribute("presenceMap", presenceMap);
+        request.setAttribute("historyMap", historyMap);
         request.setAttribute("declarationMap", declarationMap);
         request.getRequestDispatcher("/WEB-INF/jsp/appel.jsp").forward(request, response);
     }
