@@ -100,6 +100,23 @@ public class EmailService {
         return sendEmail(toEmail, subject, body);
     }
     
+    public boolean sendDemandeStudentJustificatif(String fromEmail, String fromName, String toEmail, String nomCours, 
+    		String date, String heureDeb, String heureFin) {
+		String subject = "Absence à justifier";
+		String body = "<html><body style=\"font-family:Arial,sans-serif;color:#333\">"
+		+ "<h2>Absence à justifier</h2>"
+		+ "<p>Bonjour</p>" 
+		+ "<p>Vous avez été déclaré absent(e) pour le cours " + nomCours 
+		+ " du " + date + " de " + heureDeb + " à " + heureFin + ".</p>"
+		+ "<p>Veuillez déposer un justificatif dans votre espace étudiant.</p>"
+		+ "<p>Cordialement,</p>"
+		+ "<p>Le Service de Scolarite</p>"
+		+ "</body></html>";
+		return sendEmail(this.senderEmail, fromName, toEmail, subject, body);
+		//TODO: uncomment when the email exists
+		// return sendEmail(fromEmail, fromName, toEmail, subject, body);
+	}
+    
     private Session buildSession() {
     	// Create an authenticated session using our properties and environment variables
         Session session = Session.getInstance(this.mailProperties, new Authenticator() {
@@ -109,6 +126,28 @@ public class EmailService {
             }
         });
 		return session;
+    }
+    
+    private boolean sendEmail(String fromEmail, String fromName, String to,String subject, String htmlBody) {
+        Session session = buildSession();
+
+        try {
+            MimeMessage message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(fromEmail, fromName));
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
+            message.setSubject(subject, "UTF-8");
+            message.setSentDate(new Date());
+            message.setContent(htmlBody, "text/html; charset=UTF-8");
+
+            Transport.send(message);
+            
+            return true;
+
+        } catch (MessagingException | UnsupportedEncodingException e) {
+            //throw new RuntimeException("Email sending error : " + to, e);
+        	e.printStackTrace();
+            return false;
+        }
     }
     
     private boolean sendEmail(String to, String subject, String htmlBody) {

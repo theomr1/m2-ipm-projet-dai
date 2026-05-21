@@ -1,7 +1,10 @@
 package miage.controler;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -20,10 +23,12 @@ import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
+import miage.metier.Role;
 import miage.metier.Seance;
 import miage.metier.StatutPresence;
 import miage.metier.StatutValidation;
 import miage.metier.User;
+import miage.service.EmailService;
 
 @WebServlet(name = "Appel", urlPatterns = "/appel")
 public class AppelController extends HttpServlet {
@@ -32,6 +37,8 @@ public class AppelController extends HttpServlet {
     private final PresenceDao presenceDao = new PresenceDao();
     private final UserDao userDao = new UserDao();
     private final JustificatifDao justificatifDao = new JustificatifDao();
+    private final EmailService emailService = new EmailService();
+
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -126,6 +133,7 @@ public class AppelController extends HttpServlet {
                     Presence p = presenceMap.get(idEtudiant);
                     p.setStatut(statut);
                     p.setAnnotation(annotationVal);
+                    System.out.println("Before if");
                     // Auto-link declaration if student is absent and no justificatif yet
                     if (statut == StatutPresence.ABSENT && p.getJustificatif() == null && declaration != null) {
                         p.setJustificatif(declaration);
@@ -135,6 +143,33 @@ public class AppelController extends HttpServlet {
                     Justificatif justif = (statut == StatutPresence.ABSENT && declaration != null) ? declaration : null;
                     presenceDao.create(new Presence(etudiant, seance, statut, annotationVal, justif));
                 }
+               
+                System.out.println("Before if");
+                if (statut == StatutPresence.ABSENT) {
+	                System.out.println("In if");
+	                
+	                /* Send email to missing students */
+	                String toEmail = etudiant.getMail();
+	                String nomCours = seance.getCours().getNomCours();
+	                LocalTime heureDeb = seance.getHeureDebut().toLocalTime();
+	                LocalTime heureFin = seance.getHeureFin().toLocalTime();
+	                LocalDate date = seance.getHeureDebut().toLocalDate();
+	                
+	                DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	                String dateFormatted = date.format(dateFormatter);
+	                
+	                DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
+	                String heureDebFormatted = heureDeb.format(timeFormatter);
+	                String heureFinFormatted = heureFin.format(timeFormatter);
+	                
+	                int idRole = Role.SCOLARITE.getId();
+	                User scolarite = userDao.getByRole(idRole);
+	                String fromEmail = scolarite.getMail();
+	                emailService.sendDemandeStudentJustificatif("sloane.metayer@ut-capitole.fr", "Scolarite UT Capitole", toEmail, nomCours, 
+	                		dateFormatted, heureDebFormatted, heureFinFormatted);
+	           
+                }
+                System.out.println("After if");
             }
         }
 
