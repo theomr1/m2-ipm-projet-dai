@@ -1547,9 +1547,9 @@ select.form-control {
 }
 
 .appel-avatar {
-   width: 36px;
-   height: 36px;
-   border-radius: 50%;
+   width: 100px;
+   height: 100%;
+   border-radius: 5px;
    object-fit: cover;
    border: 2px solid var(--color-border, #e1e4e8);
    background: #f3f3f3;
@@ -1558,9 +1558,9 @@ select.form-control {
 }
 
 .appel-avatar-fallback {
-   width: 36px;
-   height: 36px;
-   border-radius: 50%;
+   width: 100px;
+   height: 100%;
+   border-radius: 5px;
    background: linear-gradient(135deg, #6b1f2e, #a23a4f);
    color: #fff;
    font-weight: 700;
