@@ -9,15 +9,7 @@
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding: 24px;">
-
-    <nav>
-        <a href="${pageContext.request.contextPath}/home">← Accueil</a> |
-        <a href="${pageContext.request.contextPath}/classes">Classes</a> |
-        <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
-        <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a> |
-        <a href="${pageContext.request.contextPath}/seances">Séances</a>
-    </nav>
-
+	<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp" />
     <h2>Gestion des cours</h2>
 
     <%-- ===== Formulaire de création ===== --%>
