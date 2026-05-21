@@ -29,9 +29,10 @@
             <div class="form-group" style="flex:1;max-width:320px;">
                 <select name="idUser" class="form-control" required>
                     <option value="">— Choisir un étudiant à ajouter —</option>
-                    <%-- CORRECTION ICI : On utilise notEnrolled (envoyé par le Controller) --%>
                     <c:forEach var="u" items="${notEnrolled}">
-                        <option value="${u.id}">${u.prenom} ${u.nom} (${u.role.name})</option>
+                        <c:if test="${u.role == 'ELEVEFI' or u.role == 'ELEVEFA'}">
+                            <option value="${u.id}">${u.prenom} ${u.nom} (${u.role.name})</option>
+                        </c:if>
                     </c:forEach>
                 </select>
             </div>
