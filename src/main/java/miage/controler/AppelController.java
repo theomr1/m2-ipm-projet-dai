@@ -104,7 +104,9 @@ public class AppelController extends HttpServlet {
         request.setAttribute("presenceMap", presenceMap);
         request.setAttribute("historyMap", historyMap);
         request.setAttribute("declarationMap", declarationMap);
-        boolean readOnly = "true".equals(request.getParameter("readOnly"));
+        
+        boolean isAlreadyDone = seance.isAppelFait();
+        boolean readOnly = isAlreadyDone || "true".equals(request.getParameter("readOnly"));
         request.setAttribute("appelReadOnly", readOnly);
         if (readOnly) {
             request.getRequestDispatcher("/WEB-INF/jsp/appel-view.jsp").forward(request, response);
