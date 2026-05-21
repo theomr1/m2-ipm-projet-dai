@@ -2271,3 +2271,48 @@ select.form-control {
       height: 260px;
    }
 }
+
+/* ============================================================
+   BOUTONS STATUT APPEL (PRÉSENT / RETARD / ABSENT)
+   ============================================================ */
+.btn-group-toggle-appel {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.btn-status {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 2px solid #e0e0e0;
+    background-color: #ffffff;
+    color: #6c757d;
+    transition: all 0.2s ease-in-out;
+    user-select: none;
+}
+
+.btn-status:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-1px);
+}
+
+.btn-status-present.active {
+    background-color: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+}
+
+.btn-status-absent.active {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+    color: #721c24;
+}
+
+.btn-status-retard.active {
+    background-color: #fff3cd;
+    border-color: #ffc107;
+    color: #856404;
+}

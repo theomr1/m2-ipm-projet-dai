@@ -169,10 +169,19 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <div class="radio-group">
-                                                        <label><input type="radio" name="statut_${e.id}" value="PRESENT" ${(p==null or p.statut=='PRESENT' ) ?'checked':''} /> <span class="text-success">Présent</span></label>
-                                                        <label><input type="radio" name="statut_${e.id}" value="EN_RETARD" ${(p!=null and p.statut=='EN_RETARD')?'checked':''} /> <span class="text-warning">Retard</span></label>
-                                                        <label><input type="radio" name="statut_${e.id}" value="ABSENT" ${(p!=null and p.statut=='ABSENT' ) ?'checked':''} /> <span class="text-danger">Absent</span></label>
+                                                    <div class="btn-group-toggle-appel no-print">
+                                                        <label class="btn-status btn-status-present ${(p==null or p.statut=='PRESENT') ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${e.id}" value="PRESENT" ${(p==null or p.statut=='PRESENT') ?'checked':''} hidden/>
+                                                            Présent
+                                                        </label>
+                                                        <label class="btn-status btn-status-retard ${(p!=null and p.statut=='EN_RETARD') ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${e.id}" value="EN_RETARD" ${(p!=null and p.statut=='EN_RETARD')?'checked':''} hidden/>
+                                                            Retard
+                                                        </label>
+                                                        <label class="btn-status btn-status-absent ${(p!=null and p.statut=='ABSENT') ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${e.id}" value="ABSENT" ${(p!=null and p.statut=='ABSENT') ?'checked':''} hidden/>
+                                                            Absent
+                                                        </label>
                                                     </div>
                                                     <span class="print-statut">
                                                         <c:choose>
@@ -222,10 +231,19 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <div class="radio-group">
-                                                        <label><input type="radio" name="statut_${ep.id}" value="PRESENT" ${pres.statut=='PRESENT' ?'checked':''} /> <span class="text-success">Présent</span></label>
-                                                        <label><input type="radio" name="statut_${ep.id}" value="EN_RETARD" ${pres.statut=='EN_RETARD' ?'checked':''} /> <span class="text-warning">Retard</span></label>
-                                                        <label><input type="radio" name="statut_${ep.id}" value="ABSENT" ${pres.statut=='ABSENT' ?'checked':''} /> <span class="text-danger">Absent</span></label>
+                                                    <div class="btn-group-toggle-appel no-print">
+                                                        <label class="btn-status btn-status-present ${pres.statut=='PRESENT' ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${ep.id}" value="PRESENT" ${pres.statut=='PRESENT' ?'checked':''} hidden/>
+                                                            Présent
+                                                        </label>
+                                                        <label class="btn-status btn-status-retard ${pres.statut=='EN_RETARD' ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${ep.id}" value="EN_RETARD" ${pres.statut=='EN_RETARD' ?'checked':''} hidden/>
+                                                            Retard
+                                                        </label>
+                                                        <label class="btn-status btn-status-absent ${pres.statut=='ABSENT' ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${ep.id}" value="ABSENT" ${pres.statut=='ABSENT' ?'checked':''} hidden/>
+                                                            Absent
+                                                        </label>
                                                     </div>
                                                     <span class="print-statut">
                                                         <c:choose>
@@ -292,16 +310,24 @@
          * pour tous les étudiants de la liste d'appel.
          * @param {string} statut - 'PRESENT', 'ABSENT' ou 'EN_RETARD'
          */
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio' && e.target.closest('.btn-group-toggle-appel')) {
+                const group = e.target.closest('.btn-group-toggle-appel');
+                group.querySelectorAll('.btn-status').forEach(b => b.classList.remove('active'));
+                e.target.closest('.btn-status').classList.add('active');
+            }
+        });
+
         function marquerTous(statut) {
-            // Sélectionne tous les inputs radio de la page dont la valeur correspond au statut demandé
-            const radios = document.querySelectorAll('input[type="radio"][value="' + statut + '"]');
-            
-            // Parcourt et coche chaque radio trouvé
-            radios.forEach(function(radio) {
-                radio.checked = true;
-                
-                // Optionnel : Déclencher un événement 'change' si des CSS dynamiques en dépendent
-                radio.dispatchEvent(new Event('change'));
+            document.querySelectorAll('.btn-group-toggle-appel').forEach(function(group) {
+                group.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+                    radio.checked = (radio.value === statut);
+                });
+                group.querySelectorAll('.btn-status').forEach(function(btn) {
+                    btn.classList.remove('active');
+                });
+                const target = group.querySelector('input[value="' + statut + '"]');
+                if (target) target.closest('.btn-status').classList.add('active');
             });
         }
     </script>
