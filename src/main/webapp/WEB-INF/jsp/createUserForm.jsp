@@ -41,7 +41,11 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label"><i class="fas fa-calendar text-primary"></i> Date de naissance</label>
-                    <input type="date" name="birthdate" class="form-control" required/>
+					
+					<jsp:useBean id="now" class="java.util.Date" />
+										<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" var="todayString" />
+
+                    <input type="date" name="birthdate" class="form-control" max="${todayString}" required/>
                 </div>
             </div>
             <div class="form-row form-row-2">
