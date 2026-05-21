@@ -187,9 +187,6 @@
                                                                                                     class="${history.level >= 3 ? 'filled' : ''}"></i>
                                                                                             </span>
                                                                                             <span
-                                                                                                class="appel-history-count"><strong>${history.total}</strong>
-                                                                                                infractions</span>
-                                                                                            <span
                                                                                                 class="appel-history-label">${history.absences}
                                                                                                 abs. /
                                                                                                 ${history.retards}
@@ -296,9 +293,6 @@
                                                                                                     <i
                                                                                                         class="${history.level >= 3 ? 'filled' : ''}"></i>
                                                                                                 </span>
-                                                                                                <span
-                                                                                                    class="appel-history-count"><strong>${history.total}</strong>
-                                                                                                    infractions</span>
                                                                                                 <span
                                                                                                     class="appel-history-label">${history.absences}
                                                                                                     abs. /

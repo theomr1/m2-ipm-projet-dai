@@ -593,9 +593,6 @@
                                                                                 class="${history.level >= 3 ? 'filled' : ''}"></i>
                                                                         </span>
                                                                         <span
-                                                                            class="print-history-count"><strong>${history.total}</strong>
-                                                                            infractions</span>
-                                                                        <span
                                                                             class="print-history-label">${history.absences}
                                                                             abs. / ${history.retards} ret. -
                                                                             ${history.label}</span>
@@ -653,9 +650,6 @@
                                                                             <i
                                                                                 class="${history.level >= 3 ? 'filled' : ''}"></i>
                                                                         </span>
-                                                                        <span
-                                                                            class="print-history-count"><strong>${history.total}</strong>
-                                                                            infractions</span>
                                                                         <span
                                                                             class="print-history-label">${history.absences}
                                                                             abs. / ${history.retards} ret. -
