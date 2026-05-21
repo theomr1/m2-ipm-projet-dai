@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -126,7 +127,7 @@
                 <c:forEach var="s" items="${appelAFaire}">
                     <tr>
                         <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
-                        <td>${s.heureDebut}</td>
+                        <td>${DateFormatUtil.formatDateTime(s.heureDebut)}</td>
                         <td class="text-right">
                             <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}"
                                class="btn btn-primary btn-sm">
@@ -152,8 +153,8 @@
                     <c:forEach var="s" items="${seancesAVenir}">
                         <tr>
                             <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
-                            <td>${s.heureDebut}</td>
-                            <td>${s.heureFin}</td>
+                            <td>${DateFormatUtil.formatDateTime(s.heureDebut)}</td>
+                            <td>${DateFormatUtil.formatDateTime(s.heureFin)}</td>
                         </tr>
                     </c:forEach>
                     </tbody>
