@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Connexion — IPM Scolarité</title>
+    <title>Connexion — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">
@@ -11,7 +11,7 @@
     <div class="auth-card">
         <div class="text-center mb-4">
             <i class="fas fa-university fa-2x text-primary"></i>
-            <h1 class="auth-title mt-2">IPM Scolarité</h1>
+            <h1 class="auth-title mt-2">UT Capitole</h1>
             <p class="auth-subtitle">Connectez-vous à votre espace</p>
         </div>
 
