@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Accueil — IPM Scolarité</title>
+    <title>Accueil — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -18,7 +18,7 @@
         <div class="col-md-8 text-center">
             <div class="card-section py-5">
                 <i class="fas fa-university fa-3x text-primary mb-3"></i>
-                <h1 style="font-size:2rem; font-weight:700;">IPM Scolarité</h1>
+                <h1 style="font-size:2rem; font-weight:700;">UT Capitole</h1>
                 <p class="text-muted mb-4">Plateforme de gestion de la scolarité, des absences et des justificatifs.</p>
                 <a href="${pageContext.request.contextPath}/connection"   class="btn btn-primary mr-2"><i class="fas fa-sign-in-alt"></i> Se connecter</a>
                 <a href="${pageContext.request.contextPath}/registration" class="btn btn-outline-primary"><i class="fas fa-user-plus"></i> S'inscrire</a>

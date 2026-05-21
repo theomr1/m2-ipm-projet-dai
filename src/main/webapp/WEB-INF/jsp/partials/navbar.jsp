@@ -4,7 +4,7 @@
 <nav class="miage-navbar">
 
     <a href="${pageContext.request.contextPath}/home" class="miage-brand">
-        <i class="fas fa-university"></i> IPM Scolarité
+        <i class="fas fa-university"></i>UT Capitole
     </a>
 
     <c:choose>
@@ -47,9 +47,8 @@
             <div class="miage-nav-user">
                 <span>
                     <i class="fas fa-user-circle"></i>
-                    <strong>${sessionScope.user.prenom} ${sessionScope.user.nom}</strong>
+                    <a href="${pageContext.request.contextPath}/profil" title="Profil">${sessionScope.user.prenom} ${sessionScope.user.nom}</a>
                 </span>
-                <a href="${pageContext.request.contextPath}/profil" title="Profil"><i class="fas fa-id-card"></i></a>
                 <a href="${pageContext.request.contextPath}/deconnection" title="Déconnexion"><i class="fas fa-sign-out-alt"></i></a>
             </div>
 
