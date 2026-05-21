@@ -1,119 +1,158 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Gestion des cours</title>
-    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
-</head>
-<body style="padding: 24px;">
-	<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp" />
-    <h2>Gestion des cours</h2>
+    <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+        <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
+            <!DOCTYPE html>
+            <html lang="fr">
 
-    <%-- ===== Formulaire de création ===== --%>
-    <form method="post" action="${pageContext.request.contextPath}/cours">
-        <input type="hidden" name="action" value="create"/>
-        <p>
-            <label>Nom du cours<br/>
-                <input type="text" name="nomCours" placeholder="ex: Algorithmique" required/>
-            </label>
-            &nbsp;
-            <button type="submit">Ajouter le cours</button>
-        </p>
-    </form>
+            <head>
+                <meta charset="UTF-8">
+                <title>Gestion des cours</title>
+                <jsp:include page="/WEB-INF/jsp/partials/head.jsp" />
+            </head>
 
-    <%-- ===== Tableau des cours ===== --%>
-    <h3>Cours existants</h3>
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>Séances associées</th>
-                <th>Statut</th>
-            </tr>
-        </thead>
-        <tbody>
-            <c:forEach var="c" items="${cours}">
-                <tr class="${c.actif ? '' : 'inactif'}">
+            <body>
+                <jsp:include page="/WEB-INF/jsp/partials/navbar.jsp" />
+                <div class="page-wrapper">
+                    <div class="page-header">
+                        <h1 class="page-title"><i class="fas fa-book"></i> Gestion des cours</h1>
+                    </div>
 
-                    <%-- ===== Nom + formulaire de modification inline ===== --%>
-                    <td>
-                        <span id="label-${c.idCours}">${c.nomCours}</span>
-                        <br/>
-                        <button class="btn-edit-toggle" onclick="toggleEdit(${c.idCours})">✏ Modifier</button>
-
-                        <form method="post" action="${pageContext.request.contextPath}/cours"
-                              class="edit-form" id="edit-form-${c.idCours}">
-                            <input type="hidden" name="action"  value="update"/>
-                            <input type="hidden" name="idCours" value="${c.idCours}"/>
-                            <input type="text"   name="nomCours" value="${c.nomCours}" required/>
-                            <button type="submit">Valider</button>
-                            <button type="button" onclick="toggleEdit(${c.idCours})">Annuler</button>
+                    <div class="card-section">
+                        <div class="section-title"><i class="fas fa-plus-circle"></i> Nouveau cours</div>
+                        <form method="post" action="${pageContext.request.contextPath}/cours" class="form-inline mb-4">
+                            <input type="hidden" name="action" value="create" />
+                            <div class="form-group" style="flex:1; max-width:420px;">
+                                <input type="text" name="nomCours" class="form-control" placeholder="ex: Algorithmique"
+                                    required />
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter</button>
                         </form>
-                    </td>
 
-                    <%-- ===== Liste déroulante des séances ===== --%>
-                    <td>
+                        <div class="section-title"><i class="fas fa-list"></i> Cours existants</div>
+
                         <c:choose>
-                            <c:when test="${not empty c.seances}">
-                                <details>
-                                    <summary>${fn:length(c.seances)} séance(s) — cliquer pour afficher</summary>
-                                    <ul class="seances-list">
-                                        <c:forEach var="s" items="${c.seances}">
-                                            <li>
-                                                ${s.heureDebut} → ${s.heureFin}
-                                                <c:if test="${not empty s.enseignant}">
-                                                    (${s.enseignant.prenom} ${s.enseignant.nom})
-                                                </c:if>
-                                            </li>
-                                        </c:forEach>
-                                    </ul>
-                                </details>
+                            <c:when test="${empty cours}">
+                                <p class="empty-state">Aucun cours créé.</p>
                             </c:when>
                             <c:otherwise>
-                                <em style="color: #999;">Aucune séance</em>
+                                <div class="table-responsive">
+                                    <table class="miage-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Nom du cours</th>
+                                                <th>Séances associées</th>
+                                                <th class="col-actions">Statut</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <c:forEach var="c" items="${cours}">
+                                                <tr class="${c.actif ? '' : 'inactif'}">
+                                                    <td class="text-bold">
+                                                        <span id="label-${c.idCours}">${c.nomCours}</span>
+                                                        <br />
+                                                        <button class="btn btn-outline-primary btn-sm mt-2"
+                                                            onclick="toggleEdit('${c.idCours}')">✏ Modifier</button>
+
+                                                        <form method="post"
+                                                            action="${pageContext.request.contextPath}/cours"
+                                                            class="edit-form" id="edit-form-${c.idCours}"
+                                                            style="display:none;margin-top:8px;">
+                                                            <input type="hidden" name="action" value="update" />
+                                                            <input type="hidden" name="idCours" value="${c.idCours}" />
+                                                            <input type="text" name="nomCours" class="form-control"
+                                                                value="${c.nomCours}" required />
+                                                            <div style="margin-top:8px; display:flex; gap:8px;">
+                                                                <button type="submit"
+                                                                    class="btn btn-primary btn-sm">Valider</button>
+                                                                <button type="button"
+                                                                    class="btn btn-outline-danger btn-sm"
+                                                                    onclick="toggleEdit('${c.idCours}')">Annuler</button>
+                                                            </div>
+                                                        </form>
+                                                    </td>
+
+                                                    <td>
+                                                        <c:choose>
+                                                            <c:when test="${not empty c.seances}">
+                                                                <details>
+                                                                    <summary>${fn:length(c.seances)} séance(s) — cliquer
+                                                                        pour afficher</summary>
+                                                                    <ul class="seances-list">
+                                                                        <c:forEach var="s" items="${c.seances}">
+                                                                            <li>
+                                                                                ${s.heureDebut} → ${s.heureFin}
+                                                                                <c:if test="${not empty s.enseignant}">
+                                                                                    (${s.enseignant.prenom}
+                                                                                    ${s.enseignant.nom})</c:if>
+                                                                            </li>
+                                                                        </c:forEach>
+                                                                    </ul>
+                                                                </details>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <em class="text-muted">Aucune séance</em>
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                    </td>
+
+                                                    <td class="actions">
+                                                        <div class="status-cell">
+                                                            <c:choose>
+                                                                <c:when test="${c.actif}">
+                                                                    <span class="text-success">✔ Actif</span>
+                                                                    <form method="post"
+                                                                        action="${pageContext.request.contextPath}/cours"
+                                                                        style="display:inline;margin-left:8px;">
+                                                                        <input type="hidden" name="action"
+                                                                            value="desactiver" />
+                                                                        <input type="hidden" name="idCours"
+                                                                            value="${c.idCours}" />
+                                                                        <button type="submit"
+                                                                            class="btn btn-outline-danger btn-sm">Désactiver</button>
+                                                                    </form>
+                                                                </c:when>
+                                                                <c:otherwise>
+                                                                    <span class="text-muted">✘ Inactif</span>
+                                                                    <form method="post"
+                                                                        action="${pageContext.request.contextPath}/cours"
+                                                                        style="display:inline;margin-left:8px;">
+                                                                        <input type="hidden" name="action"
+                                                                            value="activer" />
+                                                                        <input type="hidden" name="idCours"
+                                                                            value="${c.idCours}" />
+                                                                        <button type="submit"
+                                                                            class="btn btn-success btn-sm">Activer</button>
+                                                                    </form>
+                                                                </c:otherwise>
+                                                            </c:choose>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </c:forEach>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </c:otherwise>
                         </c:choose>
-                    </td>
 
-                    <%-- ===== Activation / Désactivation ===== --%>
-                    <td>
-                        <c:choose>
-                            <c:when test="${c.actif}">
-                                <span style="color: green;">✔ Actif</span>
-                                &nbsp;
-                                <form method="post" action="${pageContext.request.contextPath}/cours" style="display:inline;">
-                                    <input type="hidden" name="action"  value="desactiver"/>
-                                    <input type="hidden" name="idCours" value="${c.idCours}"/>
-                                    <button type="submit" style="color: #c0392b; cursor: pointer;">Désactiver</button>
-                                </form>
-                            </c:when>
-                            <c:otherwise>
-                                <span style="color: #999;">✘ Inactif</span>
-                                &nbsp;
-                                <form method="post" action="${pageContext.request.contextPath}/cours" style="display:inline;">
-                                    <input type="hidden" name="action"  value="activer"/>
-                                    <input type="hidden" name="idCours" value="${c.idCours}"/>
-                                    <button type="submit" style="color: green; cursor: pointer;">Activer</button>
-                                </form>
-                            </c:otherwise>
-                        </c:choose>
-                    </td>
+                    </div>
+                </div>
 
-                </tr>
-            </c:forEach>
-            <c:if test="${empty cours}">
-                <tr><td colspan="3">Aucun cours créé.</td></tr>
-            </c:if>
-        </tbody>
-    </table>
+                <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp" />
+                <script>
+                    function toggleEdit(id) {
+                        var form = document.getElementById('edit-form-' + id);
+                        if (!form) return;
+                        var isActive = form.style.display === 'block' || form.classList.contains('active');
+                        if (isActive) {
+                            form.style.display = 'none';
+                            form.classList.remove('active');
+                        } else {
+                            form.style.display = 'block';
+                            form.classList.add('active');
+                        }
+                    }
+                </script>
+            </body>
 
-    <script>
-        function toggleEdit(id) {
-            var form = document.getElementById('edit-form-' + id);
-            form.classList.toggle('active');
-        }
-    </script>
-</body>
-</html>
+            </html>
