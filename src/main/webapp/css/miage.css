@@ -18,587 +18,636 @@
    ════════════════════════════════════════════════════════════ */
 :root {
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        COULEURS PRINCIPALES
        Pages affectées : TOUTES les pages
     ────────────────────────────────────────────────────────── */
 
-    /* Couleur principale de l'université (bordeaux).
+   /* Couleur principale de l'université (bordeaux).
        Contrôle : navbar active, bordures de section, boutons primaires,
        titres de section, focus des champs, liens hover, badges. */
-    --color-primary:       #791F1F;
+   --color-primary: #791F1F;
 
-    /* Variante foncée utilisée au survol des éléments primaires
+   /* Variante foncée utilisée au survol des éléments primaires
        (boutons, liens, items navbar). */
-    --color-primary-hover: #5A1717;
+   --color-primary-hover: #5A1717;
 
-    /* Version transparente de la couleur principale (8% d'opacité).
+   /* Version transparente de la couleur principale (8% d'opacité).
        Contrôle : fond au survol de certains éléments, ombre de focus. */
-    --color-primary-light: rgba(121, 31, 31, 0.08);
+   --color-primary-light: rgba(121, 31, 31, 0.08);
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        COULEURS SÉMANTIQUES
        Pages affectées : TOUTES les pages (alertes, badges, boutons)
     ────────────────────────────────────────────────────────── */
 
-    /* Vert : validations, présences confirmées, appel fait.
+   /* Vert : validations, présences confirmées, appel fait.
        Contrôle : boutons .btn-success, badges présent/validé,
        indicateurs appel effectué sur le calendrier. */
-    --color-success:  #28a745;
+   --color-success: #28a745;
 
-    /* Rouge : erreurs, absences, refus, ligne heure courante.
+   /* Rouge : erreurs, absences, refus, ligne heure courante.
        Contrôle : boutons .btn-danger, badges absent/refusé,
        ligne rouge du calendrier, messages d'erreur. */
-    --color-danger:   #dc3545;
+   --color-danger: #dc3545;
 
-    /* Jaune/ambre : retards, justificatifs en attente, ponctuels.
+   /* Jaune/ambre : retards, justificatifs en attente, ponctuels.
        Contrôle : badges retard/pending/ponctuel. */
-    --color-warning:  #e0a800;
+   --color-warning: #e0a800;
 
-    /* Bleu-gris : informations neutres, badge ABJ.
+   /* Bleu-gris : informations neutres, badge ABJ.
        Contrôle : badges d'information, alertes informatives. */
-    --color-info:     #17a2b8;
+   --color-info: #17a2b8;
 
-    /* Gris moyen : textes secondaires, labels discrets, sous-titres.
+   /* Gris moyen : textes secondaires, labels discrets, sous-titres.
        Contrôle : .text-muted, métadonnées, informations secondaires. */
-    --color-muted:    #6c757d;
+   --color-muted: #6c757d;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        ARRIÈRE-PLANS
        Pages affectées : TOUTES les pages
     ────────────────────────────────────────────────────────── */
 
-    /* Fond global de toutes les pages (gris très clair).
+   /* Fond global de toutes les pages (gris très clair).
        Contrôle : couleur du <body> derrière les cartes. */
-    --bg-page:    #F4F6F8;
+   --bg-page: #F4F6F8;
 
-    /* Fond des cartes et panneaux (.card-section, .auth-card,
+   /* Fond des cartes et panneaux (.card-section, .auth-card,
        panneau latéral du calendrier). */
-    --bg-card:    #ffffff;
+   --bg-card: #ffffff;
 
-    /* Fond de la barre de navigation fixe en haut.
+   /* Fond de la barre de navigation fixe en haut.
        Contrôle : fond du .miage-navbar. */
-    --bg-navbar:  #ffffff;
+   --bg-navbar: #ffffff;
 
-    /* Fond des zones secondaires (formulaires de création dans
+   /* Fond des zones secondaires (formulaires de création dans
        les pages justificatifs, profil, etc.). */
-    --bg-sidebar: #fafafa;
+   --bg-sidebar: #fafafa;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        TYPOGRAPHIE
        Pages affectées : TOUTES les pages
     ────────────────────────────────────────────────────────── */
 
-    /* Famille de polices principale chargée via Google Fonts.
+   /* Famille de polices principale chargée via Google Fonts.
        Contrôle : tout le texte de l'application. */
-    --font-family:      'Open Sans', Helvetica, Arial, sans-serif;
+   --font-family: 'Open Sans', Helvetica, Arial, sans-serif;
 
-    /* Taille de base du texte du corps (paragraphes, cellules).
+   /* Taille de base du texte du corps (paragraphes, cellules).
        Contrôle : <body>, tables, formulaires. */
-    --font-size-base:   0.93rem;
+   --font-size-base: 0.93rem;
 
-    /* Taille réduite pour les textes secondaires et étiquettes.
+   /* Taille réduite pour les textes secondaires et étiquettes.
        Contrôle : .text-sm, en-têtes de tableau, labels, badges,
        métadonnées (date, email), textes explicatifs. */
-    --font-size-sm:     0.80rem;
+   --font-size-sm: 0.80rem;
 
-    /* Taille des liens de la barre de navigation.
+   /* Taille des liens de la barre de navigation.
        Contrôle : items du .miage-navbar. */
-    --font-size-nav:    0.83rem;
+   --font-size-nav: 0.83rem;
 
-    /* Graisse "gras" utilisée pour les titres et libellés.
+   /* Graisse "gras" utilisée pour les titres et libellés.
        Contrôle : .text-bold, th, section-title, labels de formulaire. */
-    --font-weight-bold: 600;
+   --font-weight-bold: 600;
 
-    /* Hauteur de ligne par défaut du corps du texte.
+   /* Hauteur de ligne par défaut du corps du texte.
        Contrôle : lisibilité des paragraphes et cellules. */
-    --line-height:      1.6;
+   --line-height: 1.6;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        ESPACEMENTS GLOBAUX
        Pages affectées : TOUTES les pages (sauf calendrier)
     ────────────────────────────────────────────────────────── */
 
-    /* Espacement vertical entre le haut de la page et le contenu.
+   /* Espacement vertical entre le haut de la page et le contenu.
        Doit être ≥ --navbar-height pour éviter que la navbar fixe
        ne masque le contenu. Contrôle : padding-top du .page-wrapper. 
        (Ajusté à 54px, soit la valeur exacte de la navbar, pour 0 espace vide) */
-    --padding-page-top:  54px;
+   --padding-page-top: 54px;
 
-    /* Marges latérales gauche et droite des pages standard.
+   /* Marges latérales gauche et droite des pages standard.
        Contrôle : padding latéral du .page-wrapper. */
-    --padding-page-side: 12px;
+   --padding-page-side: 12px;
 
-    /* Padding interne des cartes en taille normale.
+   /* Padding interne des cartes en taille normale.
        Contrôle : .card-section (toutes les pages). */
-    --padding-card:      16px 20px;
+   --padding-card: 16px 20px;
 
-    /* Padding interne des cartes en taille réduite.
+   /* Padding interne des cartes en taille réduite.
        Contrôle : .card-section-sm, formulaires compacts. */
-    --padding-card-sm:   12px 16px;
+   --padding-card-sm: 12px 16px;
 
-    /* Espace vertical entre les sections d'une même page.
+   /* Espace vertical entre les sections d'une même page.
        Contrôle : margin-bottom des .card-section. */
-    --gap-section:       16px;
+   --gap-section: 16px;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        ESPACEMENTS PAGE CALENDRIER
        Pages affectées : /calendrier uniquement
     ────────────────────────────────────────────────────────── */
 
-    /* Marges latérales de la page calendrier, volontairement
+   /* Marges latérales de la page calendrier, volontairement
        plus réduites que --padding-page-side pour maximiser
        l'espace disponible pour la grille horaire. */
-    --cal-page-side:   8px;
+   --cal-page-side: 8px;
 
-    /* Largeur du panneau de détail de séance qui glisse depuis
+   /* Largeur du panneau de détail de séance qui glisse depuis
        la droite lors du clic sur un bloc de séance. 
        (Ajusté à 50vw pour prendre exactement la moitié de l'écran) */
-    --cal-panel-width: 50vw;
+   --cal-panel-width: 50vw;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        BARRE DE NAVIGATION
        Pages affectées : TOUTES les pages (composant navbar)
     ────────────────────────────────────────────────────────── */
 
-    /* Hauteur totale de la navbar fixe.
+   /* Hauteur totale de la navbar fixe.
        Modifier cette valeur nécessite d'ajuster --padding-page-top
        en conséquence pour éviter le masquage du contenu. */
-    --navbar-height:       54px;
+   --navbar-height: 54px;
 
-    /* Padding horizontal interne de chaque item de navigation.
+   /* Padding horizontal interne de chaque item de navigation.
        Contrôle : espace autour des liens Calendrier, Séances, etc. */
-    --navbar-item-padding: 0 12px;
+   --navbar-item-padding: 0 12px;
 
-    /* Ombre portée sous la navbar pour la détacher du contenu.
+   /* Ombre portée sous la navbar pour la détacher du contenu.
        Contrôle : profondeur visuelle de la barre de navigation. */
-    --navbar-shadow:       0 2px 8px rgba(0,0,0,0.08);
+   --navbar-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        CARTES ET PANNEAUX
        Pages affectées : TOUTES les pages
     ────────────────────────────────────────────────────────── */
 
-    /* Arrondi des angles des cartes, panneaux et boutons.
+   /* Arrondi des angles des cartes, panneaux et boutons.
        Contrôle : .card-section, .auth-card, panneau latéral,
        .cal-side-panel. */
-    --card-radius:  6px;
+   --card-radius: 6px;
 
-    /* Ombre portée des cartes pour créer de la profondeur.
+   /* Ombre portée des cartes pour créer de la profondeur.
        Contrôle : .card-section, .auth-card, .cal-side-panel. */
-    --card-shadow:  0 2px 10px rgba(0,0,0,0.07);
+   --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
 
-    /* Bordure fine des cartes.
+   /* Bordure fine des cartes.
        Contrôle : contour des .card-section. */
-    --card-border:  1px solid #e8eaed;
+   --card-border: 1px solid #e8eaed;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        BOUTONS
        Pages affectées : TOUTES les pages
     ────────────────────────────────────────────────────────── */
 
-    /* Arrondi des angles des boutons (0 = carré, 50% = pilule).
+   /* Arrondi des angles des boutons (0 = carré, 50% = pilule).
        Contrôle : tous les éléments .btn. */
-    --btn-radius:      4px;
+   --btn-radius: 4px;
 
-    /* Padding interne des boutons en taille normale.
+   /* Padding interne des boutons en taille normale.
        Contrôle : .btn (hors .btn-sm et .btn-block). */
-    --btn-padding:     6px 14px;
+   --btn-padding: 6px 14px;
 
-    /* Padding interne des boutons en taille réduite.
+   /* Padding interne des boutons en taille réduite.
        Contrôle : .btn-sm (boutons dans les tableaux, panneaux). */
-    --btn-padding-sm:  4px 10px;
+   --btn-padding-sm: 4px 10px;
 
-    /* Taille de la police des boutons.
+   /* Taille de la police des boutons.
        Contrôle : texte de tous les .btn. */
-    --btn-font-size:   0.85rem;
+   --btn-font-size: 0.85rem;
 
-    /* Graisse de la police des boutons.
+   /* Graisse de la police des boutons.
        Contrôle : texte de tous les .btn. */
-    --btn-font-weight: 600;
+   --btn-font-weight: 600;
 
-    /* Durée et propriétés de la transition au survol des boutons.
+   /* Durée et propriétés de la transition au survol des boutons.
        Contrôle : animation hover sur background, border, couleur. */
-    --btn-transition:  background-color 0.2s, border-color 0.2s, color 0.2s;
+   --btn-transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        FORMULAIRES
        Pages affectées : connexion, inscription, profil, séances,
        classes, groupes, justificatifs, gestion justificatifs,
        utilisateurs, listing PDF
     ────────────────────────────────────────────────────────── */
 
-    /* Arrondi des champs de saisie (input, select, textarea).
+   /* Arrondi des champs de saisie (input, select, textarea).
        Contrôle : .form-control. */
-    --input-radius:       4px;
+   --input-radius: 4px;
 
-    /* Couleur de la bordure des champs au repos.
+   /* Couleur de la bordure des champs au repos.
        Contrôle : bordure de .form-control. */
-    --input-border:       #ced4da;
+   --input-border: #ced4da;
 
-    /* Couleur de la bordure des champs au focus (actif).
+   /* Couleur de la bordure des champs au focus (actif).
        Contrôle : bordure de .form-control:focus. */
-    --input-focus-border: var(--color-primary);
+   --input-focus-border: var(--color-primary);
 
-    /* Halo coloré autour d'un champ au focus.
+   /* Halo coloré autour d'un champ au focus.
        Contrôle : box-shadow de .form-control:focus. */
-    --input-focus-shadow: 0 0 0 3px rgba(121,31,31,0.15);
+   --input-focus-shadow: 0 0 0 3px rgba(121, 31, 31, 0.15);
 
-    /* Padding interne des champs de saisie.
+   /* Padding interne des champs de saisie.
        Contrôle : espace entre le texte et la bordure du champ. */
-    --input-padding:      6px 10px;
+   --input-padding: 6px 10px;
 
-    /* Graisse des étiquettes de formulaire (label).
+   /* Graisse des étiquettes de formulaire (label).
        Contrôle : .form-label. */
-    --label-weight:       600;
+   --label-weight: 600;
 
-    /* Taille de la police des étiquettes de formulaire.
+   /* Taille de la police des étiquettes de formulaire.
        Contrôle : .form-label. */
-    --label-size:         0.85rem;
+   --label-size: 0.85rem;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        TABLEAUX
        Pages affectées : classes, groupes, séances, appel,
        utilisateurs, justificatifs, gestion justificatifs,
        classeEleves, groupeEleves, profil étudiant (absences)
     ────────────────────────────────────────────────────────── */
 
-    /* Fond des en-têtes de colonnes (ligne <thead>).
+   /* Fond des en-têtes de colonnes (ligne <thead>).
        Contrôle : background des <th>. */
-    --table-header-bg:    #f5f5f5;
+   --table-header-bg: #f5f5f5;
 
-    /* Couleur du texte dans les en-têtes de colonnes.
+   /* Couleur du texte dans les en-têtes de colonnes.
        Contrôle : color des <th>. */
-    --table-header-color: #444;
+   --table-header-color: #444;
 
-    /* Couleur des séparateurs horizontaux entre les lignes.
+   /* Couleur des séparateurs horizontaux entre les lignes.
        Contrôle : border-bottom des <td>. */
-    --table-border-color: #e0e0e0;
+   --table-border-color: #e0e0e0;
 
-    /* Fond d'une ligne au survol de la souris.
+   /* Fond d'une ligne au survol de la souris.
        Contrôle : background de <tr>:hover. */
-    --table-hover-bg:     #fdf6f6;
+   --table-hover-bg: #fdf6f6;
 
-    /* Padding interne des cellules (haut/bas gauche/droite).
+   /* Padding interne des cellules (haut/bas gauche/droite).
        Contrôle : espace dans chaque <th> et <td>. */
-    --table-row-padding:  8px 12px;
+   --table-row-padding: 8px 12px;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        BADGES DE STATUT
        Pages affectées : appel (/appel), justificatifs (/justificatif),
        gestion justificatifs (/gestion-justificatifs),
        classeEleves, groupeEleves
     ────────────────────────────────────────────────────────── */
 
-    /* Badge PRÉSENT — fond vert clair / texte vert foncé.
+   /* Badge PRÉSENT — fond vert clair / texte vert foncé.
        Contrôle : .badge-present (statut de présence dans l'appel). */
-    --badge-present-bg:   #d4edda;  --badge-present-color:  #155724;
+   --badge-present-bg: #d4edda;
+   --badge-present-color: #155724;
 
-    /* Badge ABSENT — fond rouge clair / texte rouge foncé.
+   /* Badge ABSENT — fond rouge clair / texte rouge foncé.
        Contrôle : .badge-absent (absences non justifiées). */
-    --badge-absent-bg:    #f8d7da;  --badge-absent-color:   #721c24;
+   --badge-absent-bg: #f8d7da;
+   --badge-absent-color: #721c24;
 
-    /* Badge EN RETARD — fond jaune / texte ocre.
+   /* Badge EN RETARD — fond jaune / texte ocre.
        Contrôle : .badge-retard (retards dans la fiche d'appel). */
-    --badge-retard-bg:    #fff3cd;  --badge-retard-color:   #856404;
+   --badge-retard-bg: #fff3cd;
+   --badge-retard-color: #856404;
 
-    /* Badge EN ATTENTE — fond jaune / texte ocre.
+   /* Badge EN ATTENTE — fond jaune / texte ocre.
        Contrôle : .badge-pending (justificatifs en cours de validation,
        demandes d'absence en attente de traitement scolarité). */
-    --badge-pending-bg:   #fff3cd;  --badge-pending-color:  #856404;
+   --badge-pending-bg: #fff3cd;
+   --badge-pending-color: #856404;
 
-    /* Badge VALIDÉ — fond vert clair / texte vert foncé.
+   /* Badge VALIDÉ — fond vert clair / texte vert foncé.
        Contrôle : .badge-valide (justificatifs validés par la scolarité,
        statut "dans la classe/groupe"). */
-    --badge-valide-bg:    #d4edda;  --badge-valide-color:   #155724;
+   --badge-valide-bg: #d4edda;
+   --badge-valide-color: #155724;
 
-    /* Badge REFUSÉ — fond rouge clair / texte rouge foncé.
+   /* Badge REFUSÉ — fond rouge clair / texte rouge foncé.
        Contrôle : .badge-refuse (justificatifs refusés, statut non inscrit). */
-    --badge-refuse-bg:    #f8d7da;  --badge-refuse-color:   #721c24;
+   --badge-refuse-bg: #f8d7da;
+   --badge-refuse-color: #721c24;
 
-    /* Badge ABJ (Absence Justifiée) — fond bleu clair / texte bleu.
+   /* Badge ABJ (Absence Justifiée) — fond bleu clair / texte bleu.
        Contrôle : .badge-abj (statut ABJ dans la fiche d'appel,
        badge compteur dans les tableaux). */
-    --badge-abj-bg:       #d1ecf1;  --badge-abj-color:      #0c5460;
+   --badge-abj-bg: #d1ecf1;
+   --badge-abj-color: #0c5460;
 
-    /* Badge PONCTUEL — fond jaune vif / texte sombre.
+   /* Badge PONCTUEL — fond jaune vif / texte sombre.
        Contrôle : .badge-ponctuel (étudiant ajouté hors classe
        dans la fiche d'appel). */
-    --badge-ponctuel-bg:  #ffc107;  --badge-ponctuel-color: #212529;
+   --badge-ponctuel-bg: #ffc107;
+   --badge-ponctuel-color: #212529;
 
-    /* Badge FI — fond bleu pastel / texte bleu foncé.
+   /* Badge FI — fond bleu pastel / texte bleu foncé.
        Contrôle : .badge-fi (indicateur formation initiale
        dans la fiche d'appel). */
-    --badge-fi-bg:        #d0e8ff;  --badge-fi-color:       #004080;
+   --badge-fi-bg: #d0e8ff;
+   --badge-fi-color: #004080;
 
-    /* Badge FA — fond orange pastel / texte orange foncé.
+   /* Badge FA — fond orange pastel / texte orange foncé.
        Contrôle : .badge-fa (indicateur formation alternance
        dans la fiche d'appel). */
-    --badge-fa-bg:        #ffe0cc;  --badge-fa-color:       #7a3500;
+   --badge-fa-bg: #ffe0cc;
+   --badge-fa-color: #7a3500;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        CALENDRIER — GRILLE
        Pages affectées : /calendrier uniquement
     ────────────────────────────────────────────────────────── */
 
-    /* Hauteur d'une heure dans la grille.
+   /* Hauteur d'une heure dans la grille.
        1h = 60px par défaut. Augmenter pour une grille plus haute
        (plus de détail), réduire pour une vue condensée.
        Contrôle : hauteur des colonnes, position des blocs séances
        et de la ligne rouge (tous calculés dynamiquement en JS). */
-    --cal-cell-height:   60px;
+   --cal-cell-height: 60px;
 
-    /* Largeur de la colonne des labels horaires (8h, 9h…).
+   /* Largeur de la colonne des labels horaires (8h, 9h…).
        Contrôle : colonne de gauche dans la grille horaire.
        Modifier si les étiquettes d'heure sont tronquées. */
-    --cal-time-width:    52px;
+   --cal-time-width: 52px;
 
-    /* Couleur des lignes de séparation de la grille (horizontales
+   /* Couleur des lignes de séparation de la grille (horizontales
        et verticales entre les colonnes de jours). */
-    --cal-grid-color:    #eeeeee;
+   --cal-grid-color: #eeeeee;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        CALENDRIER — BLOCS DE SÉANCE
        Pages affectées : /calendrier uniquement
     ────────────────────────────────────────────────────────── */
 
-    /* Fond d'un bloc séance dont l'appel n'est pas encore fait.
+   /* Fond d'un bloc séance dont l'appel n'est pas encore fait.
        Contrôle : .cal-seance (bleu clair par défaut). */
-    --cal-seance-bg:     #e8f0fe;
+   --cal-seance-bg: #e8f0fe;
 
-    /* Bordure d'un bloc séance dont l'appel n'est pas encore fait.
+   /* Bordure d'un bloc séance dont l'appel n'est pas encore fait.
        Contrôle : bordure de .cal-seance. */
-    --cal-seance-border: #4a7fd4;
+   --cal-seance-border: #4a7fd4;
 
-    /* Fond d'un bloc séance dont l'appel a été effectué.
+   /* Fond d'un bloc séance dont l'appel a été effectué.
        Contrôle : .cal-seance.done (vert pour indiquer appel fait). */
-    --cal-done-bg:       #d4edda;
+   --cal-done-bg: #d4edda;
 
-    /* Bordure d'un bloc séance dont l'appel a été effectué.
+   /* Bordure d'un bloc séance dont l'appel a été effectué.
        Contrôle : bordure de .cal-seance.done. */
-    --cal-done-border:   #5aaa75;
+   --cal-done-border: #5aaa75;
 
-    /* Durée de l'animation d'ouverture/fermeture du panneau latéral.
+   /* Durée de l'animation d'ouverture/fermeture du panneau latéral.
        Contrôle : transition CSS de .cal-side-panel. */
-    --cal-panel-transition: 0.28s ease;
+   --cal-panel-transition: 0.28s ease;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        PAGES D'AUTHENTIFICATION
        Pages affectées : /connection, /registration,
        /forgot-password, /reset-password
     ────────────────────────────────────────────────────────── */
 
-    /* Largeur maximale des formulaires d'authentification centrés.
+   /* Largeur maximale des formulaires d'authentification centrés.
        Contrôle : .auth-card (connexion, mot de passe oublié,
        reset password). */
-    --auth-card-width:   440px;
+   --auth-card-width: 440px;
 
-    /* Largeur maximale des formulaires larges (inscription).
+   /* Largeur maximale des formulaires larges (inscription).
        Contrôle : .auth-card-wide (page inscription avec 2 colonnes). */
-    --auth-card-width-wide: 680px;
+   --auth-card-width-wide: 680px;
 
-    /* Padding interne des cartes d'authentification.
+   /* Padding interne des cartes d'authentification.
        Contrôle : espace intérieur de .auth-card. */
-    --auth-card-padding: 24px 32px;
+   --auth-card-padding: 24px 32px;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        DASHBOARD — TUILES DE STATISTIQUES
        Pages affectées : /home (accueil, rôles ADMIN / SCOLARITE /
        ÉLÈVE)
     ────────────────────────────────────────────────────────── */
 
-    /* Taille du chiffre principal dans une tuile de statistique.
+   /* Taille du chiffre principal dans une tuile de statistique.
        Contrôle : .stat-card-value (ex : "3" absences, "5" séances). */
-    --stat-value-size:   2rem;
+   --stat-value-size: 2rem;
 
-    /* Largeur minimale d'une tuile de statistique avant que
+   /* Largeur minimale d'une tuile de statistique avant que
        la grille passe à la ligne.
        Contrôle : grid-template-columns de .stat-grid. */
-    --stat-card-min-width: 180px;
+   --stat-card-min-width: 180px;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        ANIMATIONS ET TRANSITIONS
        Pages affectées : TOUTES les pages (boutons, hover)
        + calendrier (panneau latéral)
     ────────────────────────────────────────────────────────── */
 
-    /* Durée standard des transitions (hover boutons, focus champs).
+   /* Durée standard des transitions (hover boutons, focus champs).
        Contrôle : transitions de couleur sur .btn, .form-control. */
-    --transition-speed:  0.2s;
+   --transition-speed: 0.2s;
 
-    /* ──────────────────────────────────────────────────────────
+   /* ──────────────────────────────────────────────────────────
        Z-INDEX (ordre d'empilement)
        Pages affectées : TOUTES les pages
     ────────────────────────────────────────────────────────── */
 
-    /* Priorité d'empilement de la navbar pour qu'elle reste
+   /* Priorité d'empilement de la navbar pour qu'elle reste
        visible par-dessus tout le contenu lors du défilement.
        Contrôle : z-index du .miage-navbar. */
-    --z-navbar:  1030;
+   --z-navbar: 1030;
 
-    /* Priorité des panneaux et modales (sous la navbar).
+   /* Priorité des panneaux et modales (sous la navbar).
        Contrôle : z-index du panneau latéral calendrier,
        en-tête sticky du panneau. */
-    --z-panel:   200;
+   --z-panel: 200;
 
-    /* Priorité de la ligne rouge de l'heure courante dans
+   /* Priorité de la ligne rouge de l'heure courante dans
        la grille calendrier (par-dessus les séances).
        Contrôle : z-index de .cal-time-now. */
-    --z-timenow: 20;
+   --z-timenow: 20;
 }
 
 /* ------------------------------------------------------------
    RESET & BASE
    ------------------------------------------------------------ */
-*, *::before, *::after { box-sizing: border-box; }
-
-body {
-    font-family: var(--font-family);
-    font-size: var(--font-size-base);
-    line-height: var(--line-height);
-    background-color: var(--bg-page);
-    color: #333;
-    padding-top: var(--padding-page-top);
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
 }
 
-a { color: var(--color-primary); text-decoration: none; }
-a:hover { color: var(--color-primary-hover); text-decoration: underline; }
+body {
+   font-family: var(--font-family);
+   font-size: var(--font-size-base);
+   line-height: var(--line-height);
+   background-color: var(--bg-page);
+   color: #333;
+   padding-top: var(--padding-page-top);
+}
+
+a {
+   color: var(--color-primary);
+   text-decoration: none;
+}
+
+a:hover {
+   color: var(--color-primary-hover);
+   text-decoration: underline;
+}
 
 /* ------------------------------------------------------------
    NAVBAR
    ------------------------------------------------------------ */
 .miage-navbar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: var(--navbar-height);
-    background: var(--bg-navbar);
-    box-shadow: var(--navbar-shadow);
-    z-index: var(--z-navbar);
-    display: flex;
-    align-items: center;
-    padding: 0 var(--padding-page-side);
-    gap: 0;
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
+   height: var(--navbar-height);
+   background: var(--bg-navbar);
+   box-shadow: var(--navbar-shadow);
+   z-index: var(--z-navbar);
+   display: flex;
+   align-items: center;
+   padding: 0 var(--padding-page-side);
+   gap: 0;
 }
 
 .miage-brand {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--color-primary) !important;
-    text-decoration: none;
-    white-space: nowrap;
-    margin-right: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+   font-size: 1.15rem;
+   font-weight: 700;
+   color: var(--color-primary) !important;
+   text-decoration: none;
+   white-space: nowrap;
+   margin-right: 12px;
+   display: flex;
+   align-items: center;
+   gap: 8px;
 }
-.miage-brand:hover { text-decoration: none; color: var(--color-primary-hover) !important; }
+
+.miage-brand:hover {
+   text-decoration: none;
+   color: var(--color-primary-hover) !important;
+}
 
 .miage-nav {
-    display: flex;
-    align-items: stretch;
-    height: var(--navbar-height);
-    gap: 0;
-    flex: 1;
-    border-left: 1px solid #eee;
+   display: flex;
+   align-items: stretch;
+   height: var(--navbar-height);
+   gap: 0;
+   flex: 1;
+   border-left: 1px solid #eee;
 }
 
 .miage-nav-item {
-    display: flex;
-    align-items: center;
-    padding: var(--navbar-item-padding);
-    font-size: var(--font-size-nav);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: #555;
-    border-right: 1px solid #eee;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: var(--btn-transition);
-    gap: 6px;
+   display: flex;
+   align-items: center;
+   padding: var(--navbar-item-padding);
+   font-size: var(--font-size-nav);
+   font-weight: var(--font-weight-bold);
+   text-transform: uppercase;
+   letter-spacing: 0.03em;
+   color: #555;
+   border-right: 1px solid #eee;
+   text-decoration: none;
+   white-space: nowrap;
+   transition: var(--btn-transition);
+   gap: 6px;
 }
+
 .miage-nav-item:hover,
 .miage-nav-item.active {
-    background-color: var(--color-primary);
-    color: #fff;
-    text-decoration: none;
+   background-color: var(--color-primary);
+   color: #fff;
+   text-decoration: none;
 }
 
 .miage-nav-user {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: var(--font-size-sm);
-    color: var(--color-muted);
-    padding-left: 16px;
-    border-left: 1px solid #eee;
+   margin-left: auto;
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   font-size: var(--font-size-sm);
+   color: var(--color-muted);
+   padding-left: 16px;
+   border-left: 1px solid #eee;
 }
-.miage-nav-user strong { color: #333; }
-.miage-nav-user a { color: var(--color-muted); font-size: var(--font-size-sm); }
-.miage-nav-user a:hover { color: var(--color-primary); }
+
+.miage-nav-user strong {
+   color: #333;
+}
+
+.miage-nav-user a {
+   color: var(--color-muted);
+   font-size: var(--font-size-sm);
+}
+
+.miage-nav-user a:hover {
+   color: var(--color-primary);
+}
 
 /* ------------------------------------------------------------
    LAYOUT PAGE
    ------------------------------------------------------------ */
 .page-wrapper {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: var(--gap-section) var(--padding-page-side) 48px;
+   max-width: 1140px;
+   margin: 0 auto;
+   padding: var(--gap-section) var(--padding-page-side) 48px;
 }
 
 .page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--gap-section);
-    gap: 12px;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   margin-bottom: var(--gap-section);
+   gap: 12px;
 }
+
 .page-title {
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #222;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+   font-size: 1.35rem;
+   font-weight: 700;
+   color: #222;
+   margin: 0;
+   display: flex;
+   align-items: center;
+   gap: 10px;
 }
-.page-title i { color: var(--color-primary); }
+
+.page-title i {
+   color: var(--color-primary);
+}
 
 /* Breadcrumb back link */
 .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--color-muted);
-    font-size: var(--font-size-sm);
-    margin-bottom: 14px;
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   color: var(--color-muted);
+   font-size: var(--font-size-sm);
+   margin-bottom: 14px;
 }
-.back-link:hover { color: var(--color-primary); text-decoration: none; }
+
+.back-link:hover {
+   color: var(--color-primary);
+   text-decoration: none;
+}
 
 /* ------------------------------------------------------------
    CARTES / SECTIONS
    ------------------------------------------------------------ */
 .card-section {
-    background: var(--bg-card);
-    border: var(--card-border);
-    border-radius: var(--card-radius);
-    box-shadow: var(--card-shadow);
-    padding: var(--padding-card);
-    margin-bottom: var(--gap-section);
+   background: var(--bg-card);
+   border: var(--card-border);
+   border-radius: var(--card-radius);
+   box-shadow: var(--card-shadow);
+   padding: var(--padding-card);
+   margin-bottom: var(--gap-section);
 }
-.card-section-sm { padding: var(--padding-card-sm); }
+
+.card-section-sm {
+   padding: var(--padding-card-sm);
+}
 
 .section-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #333;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--color-primary);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+   font-size: 1rem;
+   font-weight: 700;
+   color: #333;
+   padding-bottom: 10px;
+   border-bottom: 2px solid var(--color-primary);
+   margin-bottom: 20px;
+   display: flex;
+   align-items: center;
+   gap: 8px;
 }
 
 /* ------------------------------------------------------------
@@ -607,763 +656,1479 @@ a:hover { color: var(--color-primary-hover); text-decoration: underline; }
 
 /* Tout tableau est enveloppé dans .table-responsive pour le scroll horizontal */
 .table-responsive {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+   display: block;
+   width: 100%;
+   overflow-x: auto;
+   -webkit-overflow-scrolling: touch;
 }
 
 .miage-table {
-    width: 100%;
-    /* Déclenche le scroll horizontal avant d'écraser le contenu */
-    min-width: 480px;
-    border-collapse: collapse;
-    font-size: var(--font-size-base);
+   width: 100%;
+   /* Déclenche le scroll horizontal avant d'écraser le contenu */
+   min-width: 480px;
+   border-collapse: collapse;
+   font-size: var(--font-size-base);
 }
+
 .miage-table thead th {
-    background: var(--table-header-bg);
-    color: var(--table-header-color);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: var(--table-row-padding);
-    border-bottom: 2px solid var(--color-primary);
-    /* Les en-têtes ne wrappent jamais — lisibilité garantie */
-    white-space: nowrap;
+   background: var(--table-header-bg);
+   color: var(--table-header-color);
+   font-size: var(--font-size-sm);
+   font-weight: var(--font-weight-bold);
+   text-transform: uppercase;
+   letter-spacing: 0.04em;
+   padding: var(--table-row-padding);
+   border-bottom: 2px solid var(--color-primary);
+   /* Les en-têtes ne wrappent jamais — lisibilité garantie */
+   white-space: nowrap;
 }
+
 .miage-table tbody td {
-    padding: var(--table-row-padding);
-    border-bottom: 1px solid var(--table-border-color);
-    vertical-align: middle;
-    /* Le contenu des cellules peut wraper, mais pas sous 80px */
-    min-width: 80px;
-    word-break: break-word;
+   padding: var(--table-row-padding);
+   border-bottom: 1px solid var(--table-border-color);
+   vertical-align: middle;
+   /* Le contenu des cellules peut wraper, mais pas sous 80px */
+   min-width: 80px;
+   word-break: break-word;
 }
-.miage-table tbody tr:hover { background: var(--table-hover-bg); }
-.miage-table tbody tr:last-child td { border-bottom: none; }
+
+.miage-table tbody tr:hover {
+   background: var(--table-hover-bg);
+}
+
+.miage-table tbody tr:last-child td {
+   border-bottom: none;
+}
 
 /* Colonne d'actions : colle à son contenu, boutons jamais écrasés */
 .miage-table .col-actions,
-.miage-table td.actions { white-space: nowrap; width: 1%; min-width: unset; }
+.miage-table td.actions {
+   white-space: nowrap;
+   width: 1%;
+   min-width: unset;
+}
 
 /* ------------------------------------------------------------
    BOUTONS
    ------------------------------------------------------------ */
 .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: var(--btn-padding);
-    font-size: var(--btn-font-size);
-    font-weight: var(--btn-font-weight);
-    border-radius: var(--btn-radius);
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: var(--btn-transition);
-    text-decoration: none;
-    line-height: 1.4;
-    white-space: nowrap;
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   padding: var(--btn-padding);
+   font-size: var(--btn-font-size);
+   font-weight: var(--btn-font-weight);
+   border-radius: var(--btn-radius);
+   border: 1px solid transparent;
+   cursor: pointer;
+   transition: var(--btn-transition);
+   text-decoration: none;
+   line-height: 1.4;
+   white-space: nowrap;
 }
-.btn:hover { text-decoration: none; }
 
-.btn-sm { padding: var(--btn-padding-sm); font-size: var(--font-size-sm); }
-.btn-block { display: flex; width: 100%; justify-content: center; }
+.btn:hover {
+   text-decoration: none;
+}
+
+.btn-sm {
+   padding: var(--btn-padding-sm);
+   font-size: var(--font-size-sm);
+}
+
+.btn-block {
+   display: flex;
+   width: 100%;
+   justify-content: center;
+}
 
 .btn-primary {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: #fff;
+   background: var(--color-primary);
+   border-color: var(--color-primary);
+   color: #fff;
 }
+
 .btn-primary:hover {
-    background: var(--color-primary-hover);
-    border-color: var(--color-primary-hover);
-    color: #fff;
+   background: var(--color-primary-hover);
+   border-color: var(--color-primary-hover);
+   color: #fff;
 }
 
 .btn-outline-primary {
-    background: transparent;
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+   background: transparent;
+   border-color: var(--color-primary);
+   color: var(--color-primary);
 }
+
 .btn-outline-primary:hover {
-    background: var(--color-primary);
-    color: #fff;
+   background: var(--color-primary);
+   color: #fff;
 }
 
 .btn-danger {
-    background: var(--color-danger);
-    border-color: var(--color-danger);
-    color: #fff;
+   background: var(--color-danger);
+   border-color: var(--color-danger);
+   color: #fff;
 }
-.btn-danger:hover { background: #b02a37; border-color: #b02a37; color: #fff; }
+
+.btn-danger:hover {
+   background: #b02a37;
+   border-color: #b02a37;
+   color: #fff;
+}
 
 .btn-outline-danger {
-    background: transparent;
-    border-color: var(--color-danger);
-    color: var(--color-danger);
+   background: transparent;
+   border-color: var(--color-danger);
+   color: var(--color-danger);
 }
-.btn-outline-danger:hover { background: var(--color-danger); color: #fff; }
+
+.btn-outline-danger:hover {
+   background: var(--color-danger);
+   color: #fff;
+}
 
 .btn-success {
-    background: var(--color-success);
-    border-color: var(--color-success);
-    color: #fff;
+   background: var(--color-success);
+   border-color: var(--color-success);
+   color: #fff;
 }
-.btn-success:hover { background: #1e7e34; border-color: #1e7e34; color: #fff; }
+
+.btn-success:hover {
+   background: #1e7e34;
+   border-color: #1e7e34;
+   color: #fff;
+}
 
 .btn-secondary {
-    background: #6c757d;
-    border-color: #6c757d;
-    color: #fff;
+   background: #6c757d;
+   border-color: #6c757d;
+   color: #fff;
 }
-.btn-secondary:hover { background: #545b62; border-color: #545b62; color: #fff; }
+
+.btn-secondary:hover {
+   background: #545b62;
+   border-color: #545b62;
+   color: #fff;
+}
 
 .btn-link {
-    background: transparent;
-    border-color: transparent;
-    color: var(--color-primary);
-    padding-left: 0;
+   background: transparent;
+   border-color: transparent;
+   color: var(--color-primary);
+   padding-left: 0;
 }
-.btn-link:hover { color: var(--color-primary-hover); text-decoration: underline; }
+
+.btn-link:hover {
+   color: var(--color-primary-hover);
+   text-decoration: underline;
+}
 
 /* ------------------------------------------------------------
    FORMULAIRES
    ------------------------------------------------------------ */
-.form-group { margin-bottom: 16px; }
+.form-group {
+   margin-bottom: 16px;
+}
 
 .form-label {
-    display: block;
-    font-size: var(--label-size);
-    font-weight: var(--label-weight);
-    color: #444;
-    margin-bottom: 6px;
+   display: block;
+   font-size: var(--label-size);
+   font-weight: var(--label-weight);
+   color: #444;
+   margin-bottom: 6px;
 }
 
 .form-control {
-    display: block;
-    width: 100%;
-    padding: var(--input-padding);
-    font-size: var(--font-size-base);
-    font-family: var(--font-family);
-    border: 1px solid var(--input-border);
-    border-radius: var(--input-radius);
-    background: #fff;
-    color: #333;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    line-height: 1.5;
+   display: block;
+   width: 100%;
+   padding: var(--input-padding);
+   font-size: var(--font-size-base);
+   font-family: var(--font-family);
+   border: 1px solid var(--input-border);
+   border-radius: var(--input-radius);
+   background: #fff;
+   color: #333;
+   transition: border-color 0.2s, box-shadow 0.2s;
+   line-height: 1.5;
 }
-.form-control:focus {
-    outline: none;
-    border-color: var(--input-focus-border);
-    box-shadow: var(--input-focus-shadow);
-}
-.form-control::placeholder { color: #aaa; }
 
-select.form-control { cursor: pointer; }
+.form-control:focus {
+   outline: none;
+   border-color: var(--input-focus-border);
+   box-shadow: var(--input-focus-shadow);
+}
+
+.form-control::placeholder {
+   color: #aaa;
+}
+
+select.form-control {
+   cursor: pointer;
+}
 
 .form-row {
-    display: grid;
-    gap: 16px;
+   display: grid;
+   gap: 16px;
 }
-.form-row-2 { grid-template-columns: 1fr 1fr; }
-.form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.form-row-2 {
+   grid-template-columns: 1fr 1fr;
+}
+
+.form-row-3 {
+   grid-template-columns: 1fr 1fr 1fr;
+}
+
 .form-inline {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    flex-wrap: wrap;
+   display: flex;
+   align-items: flex-end;
+   gap: 10px;
+   flex-wrap: wrap;
 }
-.form-inline .form-group { margin-bottom: 0; }
+
+.form-inline .form-group {
+   margin-bottom: 0;
+}
 
 /* Checkboxes / Radios */
-.radio-group, .check-group {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
+.radio-group,
+.check-group {
+   display: flex;
+   align-items: center;
+   gap: 20px;
+   flex-wrap: wrap;
 }
-.radio-group label, .check-group label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    font-weight: normal;
-    font-size: var(--font-size-base);
+
+.radio-group label,
+.check-group label {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   cursor: pointer;
+   font-weight: normal;
+   font-size: var(--font-size-base);
 }
 
 /* ------------------------------------------------------------
    BADGES DE STATUT
    ------------------------------------------------------------ */
 .badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
-    white-space: nowrap;
+   display: inline-block;
+   padding: 3px 10px;
+   border-radius: 12px;
+   font-size: var(--font-size-sm);
+   font-weight: var(--font-weight-bold);
+   white-space: nowrap;
 }
-.badge-present  { background: var(--badge-present-bg);  color: var(--badge-present-color); }
-.badge-absent   { background: var(--badge-absent-bg);   color: var(--badge-absent-color); }
-.badge-retard   { background: var(--badge-retard-bg);   color: var(--badge-retard-color); }
-.badge-pending  { background: var(--badge-pending-bg);  color: var(--badge-pending-color); }
-.badge-valide   { background: var(--badge-valide-bg);   color: var(--badge-valide-color); }
-.badge-refuse   { background: var(--badge-refuse-bg);   color: var(--badge-refuse-color); }
-.badge-abj      { background: var(--badge-abj-bg);      color: var(--badge-abj-color); }
-.badge-ponctuel { background: var(--badge-ponctuel-bg); color: var(--badge-ponctuel-color); }
-.badge-fi  { background: var(--badge-fi-bg);  color: var(--badge-fi-color); }
-.badge-fa  { background: var(--badge-fa-bg);  color: var(--badge-fa-color); }
+
+.badge-present {
+   background: var(--badge-present-bg);
+   color: var(--badge-present-color);
+}
+
+.badge-absent {
+   background: var(--badge-absent-bg);
+   color: var(--badge-absent-color);
+}
+
+.badge-retard {
+   background: var(--badge-retard-bg);
+   color: var(--badge-retard-color);
+}
+
+.badge-pending {
+   background: var(--badge-pending-bg);
+   color: var(--badge-pending-color);
+}
+
+.badge-valide {
+   background: var(--badge-valide-bg);
+   color: var(--badge-valide-color);
+}
+
+.badge-refuse {
+   background: var(--badge-refuse-bg);
+   color: var(--badge-refuse-color);
+}
+
+.badge-abj {
+   background: var(--badge-abj-bg);
+   color: var(--badge-abj-color);
+}
+
+.badge-ponctuel {
+   background: var(--badge-ponctuel-bg);
+   color: var(--badge-ponctuel-color);
+}
+
+.badge-fi {
+   background: var(--badge-fi-bg);
+   color: var(--badge-fi-color);
+}
+
+.badge-fa {
+   background: var(--badge-fa-bg);
+   color: var(--badge-fa-color);
+}
 
 /* ------------------------------------------------------------
    PAGES D'AUTHENTIFICATION
    ------------------------------------------------------------ */
 .auth-page {
-    min-height: 100vh;
-    background: var(--bg-page);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px var(--padding-page-side);
-    padding-top: 40px; /* pas de navbar fixe */
+   min-height: 100vh;
+   background: var(--bg-page);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   padding: 40px var(--padding-page-side);
+   padding-top: 40px;
+   /* pas de navbar fixe */
 }
+
 .auth-card {
-    background: var(--bg-card);
-    border-radius: var(--card-radius);
-    box-shadow: var(--card-shadow);
-    padding: var(--auth-card-padding);
-    width: 100%;
-    max-width: var(--auth-card-width);
+   background: var(--bg-card);
+   border-radius: var(--card-radius);
+   box-shadow: var(--card-shadow);
+   padding: var(--auth-card-padding);
+   width: 100%;
+   max-width: var(--auth-card-width);
 }
-.auth-card-wide { max-width: var(--auth-card-width-wide); }
+
+.auth-card-wide {
+   max-width: var(--auth-card-width-wide);
+}
+
 .auth-title {
-    text-align: center;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--color-primary);
-    margin-bottom: 6px;
+   text-align: center;
+   font-size: 1.3rem;
+   font-weight: 700;
+   color: var(--color-primary);
+   margin-bottom: 6px;
 }
+
 .auth-subtitle {
-    text-align: center;
-    color: var(--color-muted);
-    font-size: var(--font-size-sm);
-    margin-bottom: 28px;
+   text-align: center;
+   color: var(--color-muted);
+   font-size: var(--font-size-sm);
+   margin-bottom: 28px;
 }
-.auth-divider { border: none; border-top: 1px solid #eee; margin: 20px 0; }
-.auth-footer { text-align: center; margin-top: 20px; font-size: var(--font-size-sm); color: var(--color-muted); }
-.auth-footer a { color: var(--color-primary); }
+
+.auth-divider {
+   border: none;
+   border-top: 1px solid #eee;
+   margin: 20px 0;
+}
+
+.auth-footer {
+   text-align: center;
+   margin-top: 20px;
+   font-size: var(--font-size-sm);
+   color: var(--color-muted);
+}
+
+.auth-footer a {
+   color: var(--color-primary);
+}
 
 /* ------------------------------------------------------------
    DASHBOARD — TUILES DE STATS
    ------------------------------------------------------------ */
 .stat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--stat-card-min-width), 1fr));
-    gap: 16px;
-    margin-bottom: var(--gap-section);
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(var(--stat-card-min-width), 1fr));
+   gap: 16px;
+   margin-bottom: var(--gap-section);
 }
+
 .stat-card {
-    background: var(--bg-card);
-    border: var(--card-border);
-    border-radius: var(--card-radius);
-    box-shadow: var(--card-shadow);
-    padding: 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+   background: var(--bg-card);
+   border: var(--card-border);
+   border-radius: var(--card-radius);
+   box-shadow: var(--card-shadow);
+   padding: 20px 22px;
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
 }
-.stat-card-label { font-size: var(--font-size-sm); color: var(--color-muted); font-weight: var(--font-weight-bold); text-transform: uppercase; letter-spacing: 0.04em; }
-.stat-card-value { font-size: var(--stat-value-size); font-weight: 700; color: var(--color-primary); line-height: 1; }
-.stat-card-link  { font-size: var(--font-size-sm); color: var(--color-muted); margin-top: 6px; }
-.stat-card-link a { color: var(--color-primary); }
+
+.stat-card-label {
+   font-size: var(--font-size-sm);
+   color: var(--color-muted);
+   font-weight: var(--font-weight-bold);
+   text-transform: uppercase;
+   letter-spacing: 0.04em;
+}
+
+.stat-card-value {
+   font-size: var(--stat-value-size);
+   font-weight: 700;
+   color: var(--color-primary);
+   line-height: 1;
+}
+
+.stat-card-link {
+   font-size: var(--font-size-sm);
+   color: var(--color-muted);
+   margin-top: 6px;
+}
+
+.stat-card-link a {
+   color: var(--color-primary);
+}
 
 /* Dashboard shortcuts */
 .shortcut-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-bottom: var(--gap-section);
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+   gap: 16px;
+   margin-bottom: var(--gap-section);
 }
+
 .shortcut-card {
-    background: var(--bg-card);
-    border: var(--card-border);
-    border-radius: var(--card-radius);
-    box-shadow: var(--card-shadow);
-    padding: 24px 20px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+   background: var(--bg-card);
+   border: var(--card-border);
+   border-radius: var(--card-radius);
+   box-shadow: var(--card-shadow);
+   padding: 24px 20px;
+   text-align: center;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 10px;
 }
-.shortcut-card i { font-size: 2rem; color: var(--color-primary); }
-.shortcut-card h4 { font-size: 0.95rem; font-weight: 700; margin: 0; color: #333; }
-.shortcut-card p { font-size: var(--font-size-sm); color: var(--color-muted); margin: 0; }
+
+.shortcut-card i {
+   font-size: 2rem;
+   color: var(--color-primary);
+}
+
+.shortcut-card h4 {
+   font-size: 0.95rem;
+   font-weight: 700;
+   margin: 0;
+   color: #333;
+}
+
+.shortcut-card p {
+   font-size: var(--font-size-sm);
+   color: var(--color-muted);
+   margin: 0;
+}
 
 /* ------------------------------------------------------------
    CALENDRIER
    ------------------------------------------------------------ */
-.cal-outer { overflow-x: auto; width: 100%; }
-.cal-nav { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-.cal-nav-title { font-weight: 700; font-size: 1rem; }
+.cal-outer {
+   overflow-x: auto;
+   width: 100%;
+}
 
-.cal-grid { display: flex; border: 1px solid var(--cal-grid-color); border-radius: var(--card-radius); background: #fff; width: 100%; position: relative; }
+.cal-nav {
+   display: flex;
+   align-items: center;
+   gap: 16px;
+   margin-bottom: 14px;
+}
+
+.cal-nav-title {
+   font-weight: 700;
+   font-size: 1rem;
+}
+
+.cal-grid {
+   display: flex;
+   border: 1px solid var(--cal-grid-color);
+   border-radius: var(--card-radius);
+   background: #fff;
+   width: 100%;
+   position: relative;
+}
 
 .cal-time-col {
-    width: var(--cal-time-width);
-    flex-shrink: 0;
-    border-right: 1px solid var(--cal-grid-color);
-    position: relative;
-    height: calc(var(--cal-cell-height) * 10); /* 8h-18h */
-}
-.cal-hour-label {
-    position: absolute;
-    right: 6px;
-    font-size: 0.70rem;
-    color: #aaa;
-    transform: translateY(-50%);
-    user-select: none;
+   width: var(--cal-time-width);
+   flex-shrink: 0;
+   border-right: 1px solid var(--cal-grid-color);
+   position: relative;
+   height: calc(var(--cal-cell-height) * 10);
+   /* 8h-18h */
 }
 
-.cal-day-wrap { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cal-hour-label {
+   position: absolute;
+   right: 6px;
+   font-size: 0.70rem;
+   color: #aaa;
+   transform: translateY(-50%);
+   user-select: none;
+}
+
+.cal-day-wrap {
+   display: flex;
+   flex-direction: column;
+   flex: 1;
+   min-width: 0;
+}
+
 .cal-day-header {
-    flex: 1;
-    text-align: center;
-    font-weight: 700;
-    font-size: var(--font-size-sm);
-    padding: 6px 4px;
-    border-bottom: 1px solid var(--cal-grid-color);
-    border-left: 1px solid var(--cal-grid-color);
-    background: var(--table-header-bg);
+   flex: 1;
+   text-align: center;
+   font-weight: 700;
+   font-size: var(--font-size-sm);
+   padding: 6px 4px;
+   border-bottom: 1px solid var(--cal-grid-color);
+   border-left: 1px solid var(--cal-grid-color);
+   background: var(--table-header-bg);
 }
+
 .cal-day-col {
-    position: relative;
-    height: calc(var(--cal-cell-height) * 10);
-    border-left: 1px solid var(--cal-grid-color);
-    flex: 1;
+   position: relative;
+   height: calc(var(--cal-cell-height) * 10);
+   border-left: 1px solid var(--cal-grid-color);
+   flex: 1;
 }
-.cal-grid-line { position: absolute; left: 0; right: 0; border-top: 1px solid var(--cal-grid-color); }
+
+.cal-grid-line {
+   position: absolute;
+   left: 0;
+   right: 0;
+   border-top: 1px solid var(--cal-grid-color);
+}
 
 /* Ligne rouge de l'heure courante — positionnée sur le .cal-day-col courant */
 .cal-time-now {
-    position: absolute;
-    left: 0; right: 0;
-    height: 2px;
-    background: var(--color-danger);
-    z-index: var(--z-timenow);
-    pointer-events: none;
+   position: absolute;
+   left: 0;
+   right: 0;
+   height: 2px;
+   background: var(--color-danger);
+   z-index: var(--z-timenow);
+   pointer-events: none;
 }
+
 .cal-time-now::before {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: -5px;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--color-danger);
+   content: '';
+   position: absolute;
+   left: -6px;
+   top: -5px;
+   width: 12px;
+   height: 12px;
+   border-radius: 50%;
+   background: var(--color-danger);
 }
 
 .cal-seance {
-    position: absolute;
-    left: 2px; right: 2px;
-    background: var(--cal-seance-bg);
-    border: 1px solid var(--cal-seance-border);
-    border-radius: 3px;
-    padding: 3px 6px;
-    font-size: 0.72rem;
-    overflow: hidden;
-    box-sizing: border-box;
-    cursor: default;
+   position: absolute;
+   left: 2px;
+   right: 2px;
+   background: var(--cal-seance-bg);
+   border: 1px solid var(--cal-seance-border);
+   border-radius: 3px;
+   padding: 3px 6px;
+   font-size: 0.72rem;
+   overflow: hidden;
+   box-sizing: border-box;
+   cursor: default;
 }
-.cal-seance.done { background: var(--cal-done-bg); border-color: var(--cal-done-border); }
-.cal-seance-name { font-weight: var(--font-weight-bold); line-height: 1.3; }
-.cal-seance-time { color: var(--color-muted); }
-.cal-legend { display: flex; gap: 16px; margin-top: 10px; font-size: var(--font-size-sm); color: var(--color-muted); }
-.cal-legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+
+.cal-seance.done {
+   background: var(--cal-done-bg);
+   border-color: var(--cal-done-border);
+}
+
+.cal-seance-name {
+   font-weight: var(--font-weight-bold);
+   line-height: 1.3;
+}
+
+.cal-seance-time {
+   color: var(--color-muted);
+}
+
+.cal-legend {
+   display: flex;
+   gap: 16px;
+   margin-top: 10px;
+   font-size: var(--font-size-sm);
+   color: var(--color-muted);
+}
+
+.cal-legend-dot {
+   display: inline-block;
+   width: 12px;
+   height: 12px;
+   border-radius: 2px;
+   vertical-align: middle;
+   margin-right: 4px;
+}
 
 /* Séance cliquable */
-.cal-seance { cursor: pointer; }
-.cal-seance:hover { filter: brightness(0.90); }
+.cal-seance {
+   cursor: pointer;
+}
+
+.cal-seance:hover {
+   filter: brightness(0.90);
+}
 
 /* Wrapper page calendrier — padding distinct des autres pages */
 .page-wrapper-cal {
-    max-width: none;
-    margin: 0;
-    padding: var(--gap-section) var(--cal-page-side) 40px;
-    padding-top: var(--padding-page-top);
+   max-width: none;
+   margin: 0;
+   padding: var(--gap-section) var(--cal-page-side) 40px;
+   padding-top: var(--padding-page-top);
 }
 
 /* Layout flex : grille calendrier + panneau latéral */
 .cal-layout {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
+   display: flex;
+   gap: 16px;
+   align-items: flex-start;
 }
-.cal-layout .card-section { flex: 1; min-width: 0; }
+
+.cal-layout .card-section {
+   flex: 1;
+   min-width: 0;
+}
 
 /* Panneau latéral de détail de séance */
 .cal-side-panel {
-    width: 0;
-    min-width: 0;
-    overflow: hidden;
-    flex-shrink: 0;
-    background: var(--bg-card);
-    border: var(--card-border);
-    border-radius: var(--card-radius);
-    box-shadow: var(--card-shadow);
-    transition: width var(--cal-panel-transition), min-width var(--cal-panel-transition);
-    position: sticky;
-    top: calc(var(--navbar-height) + 16px);
-    max-height: calc(100vh - var(--navbar-height) - 32px);
-    display: flex;
-    flex-direction: column;
+   width: 0;
+   min-width: 0;
+   overflow: hidden;
+   flex-shrink: 0;
+   background: var(--bg-card);
+   border: var(--card-border);
+   border-radius: var(--card-radius);
+   box-shadow: var(--card-shadow);
+   transition: width var(--cal-panel-transition), min-width var(--cal-panel-transition);
+   position: sticky;
+   top: calc(var(--navbar-height) + 16px);
+   max-height: calc(100vh - var(--navbar-height) - 32px);
+   display: flex;
+   flex-direction: column;
 }
+
 .cal-side-panel.open {
-    width: var(--cal-panel-width);
-    min-width: var(--cal-panel-width);
-    overflow-y: auto;
+   width: var(--cal-panel-width);
+   min-width: var(--cal-panel-width);
+   overflow-y: auto;
 }
+
 .cal-side-panel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    border-bottom: 2px solid var(--color-primary);
-    position: sticky;
-    top: 0;
-    background: var(--bg-card);
-    z-index: 2;
-    flex-shrink: 0;
-    white-space: nowrap;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 12px 16px;
+   border-bottom: 2px solid var(--color-primary);
+   position: sticky;
+   top: 0;
+   background: var(--bg-card);
+   z-index: 2;
+   flex-shrink: 0;
+   white-space: nowrap;
 }
+
 .cal-side-panel-title {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--color-primary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+   font-size: 0.9rem;
+   font-weight: 700;
+   color: var(--color-primary);
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   overflow: hidden;
+   text-overflow: ellipsis;
 }
+
 .cal-side-panel-body {
-    padding: 16px;
-    font-size: var(--font-size-sm);
-    overflow-y: auto;
+   padding: 16px;
+   font-size: var(--font-size-sm);
+   overflow-y: auto;
 }
+
 /* Adapte le contenu de appel.jsp injecté dans le panneau */
-.cal-side-panel-body .back-link { display: none; }
-.cal-side-panel-body .page-header { margin-bottom: 12px; }
-.cal-side-panel-body .page-title  { font-size: 0.95rem; }
-.cal-side-panel-body .appel-meta  { flex-wrap: wrap; gap: 8px; }
-.cal-side-panel-body .card-section {
-    box-shadow: none;
-    border: none;
-    border-top: 1px solid #eee;
-    padding: 12px 0;
-    margin-bottom: 10px;
-    border-radius: 0;
+.cal-side-panel-body .back-link {
+   display: none;
 }
-.cal-side-panel-body .section-title { font-size: 0.85rem; margin-bottom: 10px; }
-.cal-side-panel-body input[type=text] { width: 100% !important; box-sizing: border-box; }
-.cal-side-panel-body .radio-group { flex-direction: column; gap: 4px; }
+
+.cal-side-panel-body .page-header {
+   margin-bottom: 12px;
+}
+
+.cal-side-panel-body .page-title {
+   font-size: 0.95rem;
+}
+
+.cal-side-panel-body .appel-meta {
+   flex-wrap: wrap;
+   gap: 8px;
+}
+
+.cal-side-panel-body .card-section {
+   box-shadow: none;
+   border: none;
+   border-top: 1px solid #eee;
+   padding: 12px 0;
+   margin-bottom: 10px;
+   border-radius: 0;
+}
+
+.cal-side-panel-body .section-title {
+   font-size: 0.85rem;
+   margin-bottom: 10px;
+}
+
+.cal-side-panel-body input[type=text] {
+   width: 100% !important;
+   box-sizing: border-box;
+}
+
+.cal-side-panel-body .radio-group {
+   flex-direction: column;
+   gap: 4px;
+}
 
 /* ------------------------------------------------------------
    FICHE D'APPEL
    ------------------------------------------------------------ */
-.appel-header { margin-bottom: 20px; }
-.appel-meta { display: flex; gap: 24px; font-size: var(--font-size-sm); color: var(--color-muted); margin-top: 4px; }
-.appel-meta strong { color: #333; }
+.appel-header {
+   margin-bottom: 20px;
+}
 
-.appel-section-abj { background: #f0fff4; border: 1px solid #b2dfdb; border-radius: var(--card-radius); padding: 14px 18px; margin-bottom: 20px; }
-.appel-section-abj h3 { font-size: 0.95rem; color: var(--color-success); margin: 0 0 8px; font-weight: 700; }
+.appel-meta {
+   display: flex;
+   gap: 24px;
+   font-size: var(--font-size-sm);
+   color: var(--color-muted);
+   margin-top: 4px;
+}
 
-.ponctuel-row { background: #fffde7; }
-.row-absent   { background: rgba(220, 53, 69,  0.30) !important; }
-.row-retard   { background: rgba(255, 140, 0,  0.30) !important; }
-.ponctuel-badge { background: var(--badge-ponctuel-bg); color: var(--badge-ponctuel-color); font-size: 0.72rem; padding: 2px 7px; border-radius: 10px; font-weight: var(--font-weight-bold); margin-left: 6px; }
+.appel-meta strong {
+   color: #333;
+}
 
-.appel-ponctuel-section { border-top: 1px solid #eee; margin-top: 24px; padding-top: 16px; }
+.appel-section-abj {
+   background: #f0fff4;
+   border: 1px solid #b2dfdb;
+   border-radius: var(--card-radius);
+   padding: 14px 18px;
+   margin-bottom: 20px;
+}
+
+.appel-section-abj h3 {
+   font-size: 0.95rem;
+   color: var(--color-success);
+   margin: 0 0 8px;
+   font-weight: 700;
+}
+
+.ponctuel-row {
+   background: #fffde7;
+}
+
+.row-absent {
+   background: rgba(220, 53, 69, 0.30) !important;
+}
+
+.row-retard {
+   background: rgba(255, 140, 0, 0.30) !important;
+}
+
+.ponctuel-badge {
+   background: var(--badge-ponctuel-bg);
+   color: var(--badge-ponctuel-color);
+   font-size: 0.72rem;
+   padding: 2px 7px;
+   border-radius: 10px;
+   font-weight: var(--font-weight-bold);
+   margin-left: 6px;
+}
+
+.appel-ponctuel-section {
+   border-top: 1px solid #eee;
+   margin-top: 24px;
+   padding-top: 16px;
+}
 
 /* Avatar initiales */
 .avatar-initial {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    background: #ddd;
-    font-weight: 700;
-    font-size: 0.85rem;
-    color: #555;
-    flex-shrink: 0;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 30px;
+   height: 30px;
+   border-radius: 50%;
+   background: #ddd;
+   font-weight: 700;
+   font-size: 0.85rem;
+   color: #555;
+   flex-shrink: 0;
 }
 
 /* Avatars circulaires fiche d'appel */
 .appel-student {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
 }
+
+.appel-student-text {
+   display: flex;
+   flex-direction: column;
+   gap: 2px;
+   min-width: 0;
+}
+
+.appel-student-name {
+   font-weight: 600;
+   color: #222;
+}
+
+.appel-history {
+   display: inline-flex;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 6px 8px;
+   font-size: 0.72rem;
+   line-height: 1.15;
+   padding: 2px 8px;
+   border-radius: 999px;
+   width: fit-content;
+   border: 1px solid transparent;
+}
+
+.appel-history-gauge {
+   display: inline-flex;
+   gap: 2px;
+}
+
+.appel-history-gauge i {
+   width: 10px;
+   height: 6px;
+   border-radius: 999px;
+   background: #d8d8d8;
+   display: inline-block;
+}
+
+.appel-history-gauge i.filled {
+   background: currentColor;
+}
+
+.history-level-0 {
+   background: #f1f3f5;
+   color: #6c757d;
+   border-color: #e2e6ea;
+}
+
+.history-level-1 {
+   background: #fff3cd;
+   color: #856404;
+   border-color: #ffe69c;
+}
+
+.history-level-2 {
+   background: #ffe8c2;
+   color: #9a5a00;
+   border-color: #f5c38b;
+}
+
+.history-level-3 {
+   background: #f8d7da;
+   color: #721c24;
+   border-color: #f1b0b7;
+}
+
+.appel-history-label {
+   font-weight: 700;
+}
+
+.appel-history-count {
+   opacity: 0.9;
+}
+
 .appel-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--color-border, #e1e4e8);
-    background: #f3f3f3;
-    flex-shrink: 0;
-    vertical-align: middle;
+   width: 36px;
+   height: 36px;
+   border-radius: 50%;
+   object-fit: cover;
+   border: 2px solid var(--color-border, #e1e4e8);
+   background: #f3f3f3;
+   flex-shrink: 0;
+   vertical-align: middle;
 }
+
 .appel-avatar-fallback {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #6b1f2e, #a23a4f);
-    color: #fff;
-    font-weight: 700;
-    font-size: 0.85rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+   width: 36px;
+   height: 36px;
+   border-radius: 50%;
+   background: linear-gradient(135deg, #6b1f2e, #a23a4f);
+   color: #fff;
+   font-weight: 700;
+   font-size: 0.85rem;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+   text-transform: uppercase;
+   letter-spacing: 0.5px;
 }
 
 /* ------------------------------------------------------------
    ALERTES / MESSAGES
    ------------------------------------------------------------ */
 .alert {
-    padding: 12px 16px;
-    border-radius: var(--card-radius);
-    font-size: var(--font-size-sm);
-    margin-bottom: 16px;
-    border: 1px solid transparent;
+   padding: 12px 16px;
+   border-radius: var(--card-radius);
+   font-size: var(--font-size-sm);
+   margin-bottom: 16px;
+   border: 1px solid transparent;
 }
-.alert-success { background: var(--badge-present-bg); color: var(--badge-present-color); border-color: #c3e6cb; }
-.alert-danger   { background: var(--badge-absent-bg);  color: var(--badge-absent-color);  border-color: #f5c6cb; }
-.alert-warning  { background: var(--badge-pending-bg); color: var(--badge-pending-color); border-color: #ffeeba; }
-.alert-info     { background: var(--badge-abj-bg);     color: var(--badge-abj-color);     border-color: #bee5eb; }
+
+.alert-success {
+   background: var(--badge-present-bg);
+   color: var(--badge-present-color);
+   border-color: #c3e6cb;
+}
+
+.alert-danger {
+   background: var(--badge-absent-bg);
+   color: var(--badge-absent-color);
+   border-color: #f5c6cb;
+}
+
+.alert-warning {
+   background: var(--badge-pending-bg);
+   color: var(--badge-pending-color);
+   border-color: #ffeeba;
+}
+
+.alert-info {
+   background: var(--badge-abj-bg);
+   color: var(--badge-abj-color);
+   border-color: #bee5eb;
+}
 
 /* ------------------------------------------------------------
    PAGES D'ERREUR
    ------------------------------------------------------------ */
 .error-page {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 40px;
+   min-height: 100vh;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   text-align: center;
+   padding: 40px;
 }
-.error-page h1 { font-size: 4rem; color: var(--color-primary); font-weight: 700; }
-.error-page p  { color: var(--color-muted); font-size: 1.1rem; }
+
+.error-page h1 {
+   font-size: 4rem;
+   color: var(--color-primary);
+   font-weight: 700;
+}
+
+.error-page p {
+   color: var(--color-muted);
+   font-size: 1.1rem;
+}
 
 /* ------------------------------------------------------------
    JUSTIFICATIFS
    ------------------------------------------------------------ */
-.justif-section { margin-bottom: var(--gap-section); }
+.justif-section {
+   margin-bottom: var(--gap-section);
+}
+
 .justif-demande-form {
-    background: var(--bg-sidebar);
-    border: var(--card-border);
-    border-radius: var(--card-radius);
-    padding: var(--padding-card-sm);
-    max-width: 560px;
+   background: var(--bg-sidebar);
+   border: var(--card-border);
+   border-radius: var(--card-radius);
+   padding: var(--padding-card-sm);
+   max-width: 560px;
 }
 
 /* ------------------------------------------------------------
    PROFIL UTILISATEUR
    ------------------------------------------------------------ */
 .profile-header {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: var(--gap-section);
+   display: flex;
+   align-items: center;
+   gap: 20px;
+   margin-bottom: var(--gap-section);
 }
+
 .profile-avatar {
-    width: 80px; height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--color-primary);
-    flex-shrink: 0;
+   width: 80px;
+   height: 80px;
+   border-radius: 50%;
+   object-fit: cover;
+   border: 3px solid var(--color-primary);
+   flex-shrink: 0;
 }
+
 .profile-avatar-placeholder {
-    width: 80px; height: 80px;
-    border-radius: 50%;
-    background: var(--color-primary-light);
-    border: 3px solid var(--color-primary);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2rem;
-    color: var(--color-primary);
-    font-weight: 700;
-    flex-shrink: 0;
+   width: 80px;
+   height: 80px;
+   border-radius: 50%;
+   background: var(--color-primary-light);
+   border: 3px solid var(--color-primary);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 2rem;
+   color: var(--color-primary);
+   font-weight: 700;
+   flex-shrink: 0;
 }
 
 /* ------------------------------------------------------------
    UTILITAIRES
    ------------------------------------------------------------ */
-.text-primary   { color: var(--color-primary) !important; }
-.text-success   { color: var(--color-success) !important; }
-.text-danger    { color: var(--color-danger) !important; }
-.text-warning   { color: var(--color-warning) !important; }
-.text-muted     { color: var(--color-muted) !important; }
+.text-primary {
+   color: var(--color-primary) !important;
+}
 
-.text-center  { text-align: center; }
-.text-right   { text-align: right; }
-.text-sm      { font-size: var(--font-size-sm); }
-.text-bold    { font-weight: var(--font-weight-bold); }
-.text-upper   { text-transform: uppercase; }
+.text-success {
+   color: var(--color-success) !important;
+}
 
-.d-flex       { display: flex; }
-.align-center { align-items: center; }
-.gap-8        { gap: 8px; }
-.gap-12       { gap: 12px; }
-.gap-16       { gap: 16px; }
-.flex-1       { flex: 1; }
-.ml-auto      { margin-left: auto; }
-.mb-0         { margin-bottom: 0; }
-.mb-8         { margin-bottom: 8px; }
-.mb-16        { margin-bottom: 16px; }
-.mb-24        { margin-bottom: 24px; }
-.mt-8         { margin-top: 8px; }
-.mt-16        { margin-top: 16px; }
-.w-full       { width: 100%; }
-.w-auto       { width: auto; }
+.text-danger {
+   color: var(--color-danger) !important;
+}
 
-.hidden { display: none; }
-.italic { font-style: italic; }
+.text-warning {
+   color: var(--color-warning) !important;
+}
+
+.text-muted {
+   color: var(--color-muted) !important;
+}
+
+.text-center {
+   text-align: center;
+}
+
+.text-right {
+   text-align: right;
+}
+
+.text-sm {
+   font-size: var(--font-size-sm);
+}
+
+.text-bold {
+   font-weight: var(--font-weight-bold);
+}
+
+.text-upper {
+   text-transform: uppercase;
+}
+
+.d-flex {
+   display: flex;
+}
+
+.align-center {
+   align-items: center;
+}
+
+.gap-8 {
+   gap: 8px;
+}
+
+.gap-12 {
+   gap: 12px;
+}
+
+.gap-16 {
+   gap: 16px;
+}
+
+.flex-1 {
+   flex: 1;
+}
+
+.ml-auto {
+   margin-left: auto;
+}
+
+.mb-0 {
+   margin-bottom: 0;
+}
+
+.mb-8 {
+   margin-bottom: 8px;
+}
+
+.mb-16 {
+   margin-bottom: 16px;
+}
+
+.mb-24 {
+   margin-bottom: 24px;
+}
+
+.mt-8 {
+   margin-top: 8px;
+}
+
+.mt-16 {
+   margin-top: 16px;
+}
+
+.w-full {
+   width: 100%;
+}
+
+.w-auto {
+   width: auto;
+}
+
+.hidden {
+   display: none;
+}
+
+.italic {
+   font-style: italic;
+}
 
 /* Separator */
-.divider { border: none; border-top: 1px solid #eee; margin: 20px 0; }
+.divider {
+   border: none;
+   border-top: 1px solid #eee;
+   margin: 20px 0;
+}
 
 /* Empty state */
-.empty-state { text-align: center; padding: 32px 16px; color: var(--color-muted); font-style: italic; }
+.empty-state {
+   text-align: center;
+   padding: 32px 16px;
+   color: var(--color-muted);
+   font-style: italic;
+}
 
 /* Inline actions group */
-.actions { display: flex; align-items: center; gap: 6px; }
+.actions {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+}
 
 /* Filter tabs */
-.filter-tabs { display: flex; gap: 0; margin-bottom: 18px; border: 1px solid #ddd; border-radius: var(--card-radius); overflow: hidden; width: fit-content; }
-.filter-tab {
-    padding: 7px 16px;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-muted);
-    border-right: 1px solid #ddd;
-    text-decoration: none;
-    background: #fff;
-    transition: var(--btn-transition);
+.filter-tabs {
+   display: flex;
+   gap: 0;
+   margin-bottom: 18px;
+   border: 1px solid #ddd;
+   border-radius: var(--card-radius);
+   overflow: hidden;
+   width: fit-content;
 }
-.filter-tab:last-child { border-right: none; }
-.filter-tab:hover { background: var(--color-primary-light); color: var(--color-primary); text-decoration: none; }
-.filter-tab.active { background: var(--color-primary); color: #fff; }
+
+.filter-tab {
+   padding: 7px 16px;
+   font-size: var(--font-size-sm);
+   font-weight: var(--font-weight-bold);
+   color: var(--color-muted);
+   border-right: 1px solid #ddd;
+   text-decoration: none;
+   background: #fff;
+   transition: var(--btn-transition);
+}
+
+.filter-tab:last-child {
+   border-right: none;
+}
+
+.filter-tab:hover {
+   background: var(--color-primary-light);
+   color: var(--color-primary);
+   text-decoration: none;
+}
+
+.filter-tab.active {
+   background: var(--color-primary);
+   color: #fff;
+}
 
 /* Inline refusal form */
-.refus-inline { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
-.refus-inline input { flex: 1; }
+.refus-inline {
+   display: flex;
+   gap: 6px;
+   align-items: center;
+   margin-top: 6px;
+}
+
+.refus-inline input {
+   flex: 1;
+}
 
 /* Declaration edit form */
-.edit-dates-form { background: #f0f4ff; padding: 8px 10px; border-radius: 4px; margin-bottom: 6px; }
-.edit-dates-form label { font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 4px; }
-.edit-dates-form input { font-size: 0.78rem; padding: 3px 6px; width: 100%; margin-bottom: 4px; }
+.edit-dates-form {
+   background: #f0f4ff;
+   padding: 8px 10px;
+   border-radius: 4px;
+   margin-bottom: 6px;
+}
+
+.edit-dates-form label {
+   font-size: 0.78rem;
+   font-weight: 700;
+   display: block;
+   margin-bottom: 4px;
+}
+
+.edit-dates-form input {
+   font-size: 0.78rem;
+   padding: 3px 6px;
+   width: 100%;
+   margin-bottom: 4px;
+}
 
 /* ── Responsive mobile ─────────────────────────────────────── */
 @media (max-width: 768px) {
 
-    /* Layout général */
-    body { padding-top: calc(var(--navbar-height) + 8px); }
-    .miage-nav { display: none; }
-    .page-wrapper     { padding: 14px 10px 28px; }
-    .page-wrapper-cal { padding: 14px 8px 28px; padding-top: calc(var(--navbar-height) + 14px); }
+   /* Layout général */
+   body {
+      padding-top: calc(var(--navbar-height) + 8px);
+   }
 
-    /* Formulaires */
-    .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
-    .form-inline { flex-direction: column; align-items: stretch; }
-    .form-inline .form-group { margin-bottom: 8px; }
-    .form-inline .btn { width: 100%; justify-content: center; }
+   .miage-nav {
+      display: none;
+   }
 
-    /* Auth */
-    .auth-card { padding: 24px 16px; }
-    .auth-card-wide { max-width: 100%; }
+   .page-wrapper {
+      padding: 14px 10px 28px;
+   }
 
-    /* Stats / raccourcis */
-    .stat-grid      { grid-template-columns: 1fr 1fr; }
-    .shortcut-grid  { grid-template-columns: 1fr; }
+   .page-wrapper-cal {
+      padding: 14px 8px 28px;
+      padding-top: calc(var(--navbar-height) + 14px);
+   }
 
-    /* Tableaux : toujours scroll horizontal sur mobile */
-    .table-responsive { overflow-x: auto; }
-    .miage-table { font-size: var(--font-size-sm); }
-    .miage-table thead th { padding: 6px 8px; font-size: 0.72rem; }
-    .miage-table tbody td { padding: 6px 8px; }
-    /* Colonne actions : colle à droite sans déborder */
-    .miage-table td.actions { white-space: nowrap; }
+   /* Formulaires */
+   .form-row-2,
+   .form-row-3 {
+      grid-template-columns: 1fr;
+   }
 
-    /* Boutons dans les tableaux : icône seule sous 480px */
-    .btn-sm .btn-label { display: none; }
+   .form-inline {
+      flex-direction: column;
+      align-items: stretch;
+   }
 
-    /* Calendrier */
-    .cal-layout { flex-direction: column; }
-    .cal-side-panel.open { width: 100%; min-width: 0; }
-    .cal-day-header { font-size: 0.68rem; padding: 4px 2px; }
-    .cal-seance-name { font-size: 0.68rem; }
-    .cal-seance-time { display: none; }
+   .form-inline .form-group {
+      margin-bottom: 8px;
+   }
 
-    /* Cards */
-    .card-section { padding: 14px 12px; }
-    .page-header  { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .page-title   { font-size: 1.1rem; }
+   .form-inline .btn {
+      width: 100%;
+      justify-content: center;
+   }
 
-    /* Navbar user */
-    .miage-nav-user span strong { display: none; }
+   /* Auth */
+   .auth-card {
+      padding: 24px 16px;
+   }
 
-    /* Panneau appel */
-    .appel-meta { flex-direction: column; gap: 4px; }
+   .auth-card-wide {
+      max-width: 100%;
+   }
+
+   /* Stats / raccourcis */
+   .stat-grid {
+      grid-template-columns: 1fr 1fr;
+   }
+
+   .shortcut-grid {
+      grid-template-columns: 1fr;
+   }
+
+   /* Tableaux : toujours scroll horizontal sur mobile */
+   .table-responsive {
+      overflow-x: auto;
+   }
+
+   .miage-table {
+      font-size: var(--font-size-sm);
+   }
+
+   .miage-table thead th {
+      padding: 6px 8px;
+      font-size: 0.72rem;
+   }
+
+   .miage-table tbody td {
+      padding: 6px 8px;
+   }
+
+   /* Colonne actions : colle à droite sans déborder */
+   .miage-table td.actions {
+      white-space: nowrap;
+   }
+
+   /* Boutons dans les tableaux : icône seule sous 480px */
+   .btn-sm .btn-label {
+      display: none;
+   }
+
+   /* Calendrier */
+   .cal-layout {
+      flex-direction: column;
+   }
+
+   .cal-side-panel.open {
+      width: 100%;
+      min-width: 0;
+   }
+
+   .cal-day-header {
+      font-size: 0.68rem;
+      padding: 4px 2px;
+   }
+
+   .cal-seance-name {
+      font-size: 0.68rem;
+   }
+
+   .cal-seance-time {
+      display: none;
+   }
+
+   /* Cards */
+   .card-section {
+      padding: 14px 12px;
+   }
+
+   .page-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+   }
+
+   .page-title {
+      font-size: 1.1rem;
+   }
+
+   /* Navbar user */
+   .miage-nav-user span strong {
+      display: none;
+   }
+
+   /* Panneau appel */
+   .appel-meta {
+      flex-direction: column;
+      gap: 4px;
+   }
 }
 
 /* ── Éléments réservés à l'impression ───────────────────── */
 .print-statut,
-.print-annot { display: none; }
+.print-annot {
+   display: none;
+}
 
 /* ── Impression — fiche d'appel ─────────────────────────── */
 @media print {
 
-    /* Masquer tout ce qui n'est pas utile sur papier */
-    .miage-navbar,
-    .back-link,
-    .appel-section-abj,
-    .appel-ponctuel-section,
-    .no-print,
-    .radio-group,
-    input[type="text"],
-    input[type="radio"] { display: none !important; }
+   /* Masquer tout ce qui n'est pas utile sur papier */
+   .miage-navbar,
+   .back-link,
+   .appel-section-abj,
+   .appel-ponctuel-section,
+   .no-print,
+   .radio-group,
+   input[type="text"],
+   input[type="radio"] {
+      display: none !important;
+   }
 
-    /* Mise en page générale */
-    body { background: #fff !important; padding-top: 0 !important; font-size: 11pt; color: #000; }
-    .page-wrapper { padding: 0; max-width: 100%; }
+   /* Mise en page générale */
+   body {
+      background: #fff !important;
+      padding-top: 0 !important;
+      font-size: 11pt;
+      color: #000;
+   }
 
-    /* En-tête de la fiche */
-    .page-header  { border-bottom: 2px solid #000; margin-bottom: 12px; padding-bottom: 8px; }
-    .page-title   { font-size: 16pt !important; color: #000 !important; }
-    .appel-meta   { color: #333; font-size: 10pt; }
-    .appel-meta .fas { display: none; }
+   .page-wrapper {
+      padding: 0;
+      max-width: 100%;
+   }
 
-    /* Cards : sans ombre, avec bordure fine */
-    .card-section { box-shadow: none !important; border: 1px solid #ccc; margin-bottom: 12px; break-inside: avoid; }
-    .section-title { border-left: none !important; color: #000 !important; font-size: 12pt; padding-left: 0 !important; }
+   /* En-tête de la fiche */
+   .page-header {
+      border-bottom: 2px solid #000;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+   }
 
-    /* Tables */
-    .table-responsive { overflow: visible !important; }
-    .miage-table { width: 100%; border-collapse: collapse; font-size: 10pt; min-width: 0 !important; }
-    .miage-table th,
-    .miage-table td { border: 1px solid #888 !important; padding: 4px 8px !important; }
-    .miage-table thead th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; white-space: normal !important; }
+   .page-title {
+      font-size: 16pt !important;
+      color: #000 !important;
+   }
 
-    /* Colonnes réservées à l'impression */
-    .print-statut,
-    .print-annot { display: inline !important; font-size: 10pt; }
+   .appel-meta {
+      color: #333;
+      font-size: 10pt;
+   }
 
-    /* Badges lisibles en noir & blanc */
-    .badge { border: 1px solid #444 !important; color: #000 !important; background: transparent !important; }
+   .appel-meta .fas {
+      display: none;
+   }
+
+   /* Cards : sans ombre, avec bordure fine */
+   .card-section {
+      box-shadow: none !important;
+      border: 1px solid #ccc;
+      margin-bottom: 12px;
+      break-inside: avoid;
+   }
+
+   .section-title {
+      border-left: none !important;
+      color: #000 !important;
+      font-size: 12pt;
+      padding-left: 0 !important;
+   }
+
+   /* Tables */
+   .table-responsive {
+      overflow: visible !important;
+   }
+
+   .miage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+      min-width: 0 !important;
+   }
+
+   .miage-table th,
+   .miage-table td {
+      border: 1px solid #888 !important;
+      padding: 4px 8px !important;
+   }
+
+   .miage-table thead th {
+      background: #eee !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      white-space: normal !important;
+   }
+
+   /* Colonnes réservées à l'impression */
+   .print-statut,
+   .print-annot {
+      display: inline !important;
+      font-size: 10pt;
+   }
+
+   /* Badges lisibles en noir & blanc */
+   .badge {
+      border: 1px solid #444 !important;
+      color: #000 !important;
+      background: transparent !important;
+   }
 }
 /* ============================================================
    BARRE DE FILTRAGE MULTI-CRITÈRES (Texte, Date, Énumérations)
