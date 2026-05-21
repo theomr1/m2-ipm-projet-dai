@@ -23,10 +23,12 @@ import miage.dao.SeanceDao;
 import miage.metier.Classe;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
+import miage.metier.PresenceHistory;
 import miage.metier.Role;
 import miage.metier.Seance;
 import miage.metier.StatutValidation;
 import miage.metier.User;
+import miage.utils.PresenceHistoryBuilder;
 
 @WebServlet(name = "AppelPrint", urlPatterns = "/appel/print")
 public class AppelPrintController extends HttpServlet {
@@ -75,6 +77,9 @@ public class AppelPrintController extends HttpServlet {
             presenceMap.put(p.getEtudiant().getId(), p);
         }
 
+        Map<Integer, PresenceHistory> historyMap = PresenceHistoryBuilder.buildHistoryMap(
+            presenceDao.listByCoursBeforeSeance(seance));
+
         // Étudiants ponctuels (ajoutés manuellement)
         Set<Integer> enrolledIds = new HashSet<>();
         for (User u : etudiants) enrolledIds.add(u.getId());
@@ -92,8 +97,8 @@ public class AppelPrintController extends HttpServlet {
         request.setAttribute("etudiants",      etudiants);
         request.setAttribute("presenceMap",    presenceMap);
         request.setAttribute("ponctuels",      ponctuels);
+        request.setAttribute("historyMap", historyMap);
         request.setAttribute("declarationMap", declarationMap);
-        
         request.getRequestDispatcher("/WEB-INF/jsp/appel-print.jsp").forward(request, response);
     }
 
