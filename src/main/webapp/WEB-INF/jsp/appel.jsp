@@ -224,10 +224,12 @@
                                             <c:set var="ep" value="${pres.etudiant}" />
                                             <input type="hidden" name="idEtudiant" value="${ep.id}" />
                                             <tr class="ponctuel-row ${pres.statut=='ABSENT' ? 'row-absent' : (pres.statut=='EN_RETARD' ? 'row-retard' : '')}">
-                                                <td>
+												<td>
+													<img src="${pageContext.request.contextPath}/userPhoto?idUser=${ep.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+													<span class="appel-avatar-fallback" style="display:none;">${fn:substring(ep.prenom,0,1)}${fn:substring(ep.nom,0,1)}</span>
+												</td>
+												<td>
                                                     <div class="appel-student">
-                                                        <img src="${pageContext.request.contextPath}/userPhoto?idUser=${ep.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
-                                                        <span class="appel-avatar-fallback" style="display:none;">${fn:substring(ep.prenom,0,1)}${fn:substring(ep.nom,0,1)}</span>
                                                         <div class="appel-student-text">
                                                             <span class="appel-student-name">${ep.prenom} ${ep.nom}</span>
                                                             <c:set var="history" value="${historyMap[ep.id]}" />
@@ -244,6 +246,17 @@
                                                         </div>
                                                         <span class="ponctuel-badge">Ponctuel</span>
                                                     </div>
+                                                </td>
+												<td>
+                                                    <c:choose>
+                                                        <c:when test="${ep.role.name == 'ELEVEFI'}">
+                                                            <span class="badge badge-fi">FI</span>
+                                                        </c:when>
+                                                        <c:when test="${ep.role.name == 'ELEVEFA'}">
+                                                            <span class="badge badge-fa">FA</span>
+                                                        </c:when>
+                                                        <c:otherwise>—</c:otherwise>
+                                                    </c:choose>
                                                 </td>
                                                 <td>
                                                     <div class="btn-group-toggle-appel no-print">
@@ -269,8 +282,16 @@
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <input type="text" name="annotation_${ep.id}" value="${not empty pres.annotation ? pres.annotation : 'changement de groupe'}" class="form-control" style="width:220px;" />
-                                                    <span class="print-annot">${not empty pres.annotation ? pres.annotation : 'changement de groupe'}</span>
+													<c:set var="resolvedAnnotation" value="${not empty pres.annotation ? pres.annotation : 'changement de groupe'}" />
+
+													<input type="text" 
+													           name="annotation_${ep.id}" 
+													           value="${resolvedAnnotation}" 
+													           class="form-control" 
+													           style="width:220px;" 
+													           ${resolvedAnnotation == 'changement de groupe' ? 'readonly' : ''} />
+													           
+													<span class="print-annot">${resolvedAnnotation}</span>
                                                 </td>
                                                 <td class="no-print"><button type="submit" formaction="${pageContext.request.contextPath}/appel/etudiant-ponctuel?idSeance=${seance.idSeance}&amp;idEtudiant=${ep.id}&amp;actionPonctuelle=retirerPonctuel" formmethod="post" class="btn btn-outline-danger btn-sm" onclick="return confirm('Retirer ?');"><i class="fas fa-times"></i></button>
                                                 </td>
