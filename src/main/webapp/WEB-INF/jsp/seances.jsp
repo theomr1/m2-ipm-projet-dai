@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -119,8 +120,20 @@
                     <c:forEach var="s" items="${seances}">
                         <tr class="seance-row" data-cours="${not empty s.cours ? s.cours.nomCours : ''}" data-enseignant="${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : ''}" data-date="${s.heureDebut}" data-status="${s.appelFait ? 'FAIT' : 'AFAIRE'}">
                             <td class="text-bold row-cours">${not empty s.cours ? s.cours.nomCours : '—'}</td>
-                            <td class="text-sm row-debut">${s.heureDebut}</td>
-                            <td class="text-sm row-fin">${s.heureFin}</td>
+							
+							<c:set var="dtDebut" value="${s.heureDebut}" />
+                            <fmt:parseDate value="${dtDebut}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedDebut" />
+							
+                            <td class="text-sm row-debut">
+								<fmt:formatDate value="${parsedDebut}" pattern="dd/MM/yyyy HH:mm" />
+							</td>
+							
+							<c:set var="dtFin" value="${s.heureFin}" />
+                            <fmt:parseDate value="${dtFin}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedFin" />
+
+                            <td class="text-sm row-fin">
+								<fmt:formatDate value="${parsedFin}" pattern="dd/MM/yyyy HH:mm" />
+							</td>
                             <td class="text-sm row-enseignant">${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : '—'}</td>
                             <td class="text-sm">
                                 <c:forEach var="cl" items="${s.classes}" varStatus="st">${cl.nomClasse}<c:if test="${!st.last}">, </c:if></c:forEach>
