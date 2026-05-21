@@ -14,23 +14,65 @@
         <h1 class="page-title"><i class="fas fa-file-pdf"></i> Listing mensuel FCV2A</h1>
     </div>
 
-    <div class="card-section" style="max-width:520px;">
+    <div class="card-section" style="max-width:700px;">
         <div class="section-title"><i class="fas fa-filter"></i> Paramètres du listing</div>
         <form method="get" action="${pageContext.request.contextPath}/scolarite/listing-pdf">
+
+            <%-- Période --%>
             <div class="form-row form-row-2">
                 <div class="form-group">
-                    <label class="form-label">Année</label>
-                    <input type="number" name="year"  class="form-control" value="<%=java.time.LocalDateTime.now().getYear()%>"  min="2020" max="2099" required/>
+                    <label class="form-label">Date début *</label>
+                    <input type="date" name="dateDebut" class="form-control" required/>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Mois</label>
-                    <input type="number" name="month" class="form-control" value="<%=java.time.LocalDateTime.now().getMonthValue()%>" min="1" max="12" required/>
+                    <label class="form-label">Date fin *</label>
+                    <input type="date" name="dateFin" class="form-control" required/>
                 </div>
             </div>
+
+            <%-- Filtres optionnels --%>
+            <div class="form-row form-row-2">
+                <div class="form-group">
+                    <label class="form-label">Étudiant <small class="text-muted">(nom ou prénom)</small></label>
+                    <input type="text" name="nomEtudiant" class="form-control" placeholder="Ex: Dupont…" autocomplete="off"/>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Classe</label>
+                    <select name="idClasse" class="form-control">
+                        <option value="">— Toutes les classes —</option>
+                        <c:forEach var="cl" items="${classes}">
+                            <option value="${cl.nomClasse}">${cl.nomClasse}</option>
+                        </c:forEach>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row form-row-2">
+                <div class="form-group">
+                    <label class="form-label">Groupe</label>
+                    <select name="idGroupe" class="form-control">
+                        <option value="">— Tous les groupes —</option>
+                        <c:forEach var="g" items="${groupes}">
+                            <option value="${g.idGroupe}">${g.nomGroupe} <c:if test="${not empty g.classe}">(${g.classe.nomClasse})</c:if></option>
+                        </c:forEach>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Cours</label>
+                    <select name="nomCours" class="form-control">
+                        <option value="">— Tous les cours —</option>
+                        <c:forEach var="c" items="${cours}">
+                            <option value="${c}">${c}</option>
+                        </c:forEach>
+                    </select>
+                </div>
+            </div>
+
             <p class="text-muted text-sm mb-4">
                 <i class="fas fa-info-circle"></i>
-                Ce listing génère la liste de présence des alternants (ELEVEFA) pour le mois sélectionné, au format PDF.
+                Génère la liste de présence des alternants (ELEVEFA) pour la période sélectionnée. Les filtres sont optionnels et insensibles à la casse.
             </p>
+
             <div class="d-flex gap-8">
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-download"></i> Générer le PDF
