@@ -149,6 +149,7 @@
                             <thead>
                                 <tr>
                                     <th>Étudiant</th>
+                                    <th>FI/FA</th>
                                     <th>Statut</th>
                                     <th>Annotation</th>
                                 </tr>
@@ -180,6 +181,17 @@
                                                     </div>
                                                     <c:if test="${isPonctuel}"><span class="ponctuel-badge">Ponctuel</span></c:if>
                                                 </div>
+                                            </td>
+                                            <td>
+                                                <c:choose>
+                                                    <c:when test="${e.role.name == 'ELEVEFI'}">
+                                                        <span class="badge badge-fi">FI</span>
+                                                    </c:when>
+                                                    <c:when test="${e.role.name == 'ELEVEFA'}">
+                                                        <span class="badge badge-fa">FA</span>
+                                                    </c:when>
+                                                    <c:otherwise>—</c:otherwise>
+                                                </c:choose>
                                             </td>
                                             <td>
                                                 <c:choose>
