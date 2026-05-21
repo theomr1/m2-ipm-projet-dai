@@ -1,6 +1,7 @@
 <%@ page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8" %>
 <%@ page import="miage.metier.User, java.text.SimpleDateFormat" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -72,8 +73,12 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">Date de naissance</label>
+					
+					<jsp:useBean id="now" class="java.util.Date" />
+					<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" var="todayString" />
+					
                     <input type="date" id="dateNaissance" name="dateNaissance" value="<%= dateVal %>"
-                           class="form-control" disabled/>
+                           class="form-control" max="${todayString}" disabled/>
                 </div>
             </div>
             <div class="form-group">

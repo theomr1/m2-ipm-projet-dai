@@ -7,6 +7,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Date;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 import javax.imageio.ImageIO;
 import javax.servlet.RequestDispatcher;
@@ -55,7 +57,7 @@ public class UserRegistrationController extends HttpServlet {
 		String prenom = request.getParameter("prenom");
 		String nom = request.getParameter("nom");
 		String email = request.getParameter("email");
-		String dateN = request.getParameter("birthdate");
+		String dateStr = request.getParameter("birthdate");
 		String pwd = request.getParameter("pwd");
 		
 		// Récupérer et compresser image
@@ -69,11 +71,28 @@ public class UserRegistrationController extends HttpServlet {
 			picture = compressImage(originalPicture);
 		}
 		
-		// Convert String to Date
-		Date realDateN = Date.valueOf(dateN);
+	
+		/* Check the dateNaissance field */
+
+		if (dateStr == null || dateStr.trim().isEmpty()) {
+			wrongMessage = "La date est invalide.";
+	    }
+		Date realDateN = null;
+		try {
+			// Convert String to Date
+			LocalDate birthDate = LocalDate.parse(dateStr);
+	        LocalDate today = LocalDate.now();
+
+	        if (birthDate.isAfter(today)) {
+	        	wrongMessage = "La date est invalide.";
+	        } else {
+	        	realDateN = Date.valueOf(dateStr);
+	        }
+	    } catch (DateTimeParseException e) {
+	    	wrongMessage = "La date est invalide.";
+	    }
 		
-		// Create User
-		User user = new User(prenom, nom, email, picture, pwd, realDateN);
+		
 		User existingUser = userDao.getByEmail(email);
 		
 		if (pwd.length() < 8) {
@@ -95,6 +114,8 @@ public class UserRegistrationController extends HttpServlet {
 			return;
 		}
 		
+		// Create User
+		User user = new User(prenom, nom, email, picture, pwd, realDateN);
 		userDao.create(user);
 		s.setAttribute("user", user);
 		response.sendRedirect(request.getContextPath() + "/home");
