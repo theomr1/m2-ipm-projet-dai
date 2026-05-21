@@ -104,8 +104,15 @@ public class AppelController extends HttpServlet {
         request.setAttribute("presenceMap", presenceMap);
         request.setAttribute("historyMap", historyMap);
         request.setAttribute("declarationMap", declarationMap);
-        request.setAttribute("tousEtudiants", tousEtudiants);
-        request.getRequestDispatcher("/WEB-INF/jsp/appel.jsp").forward(request, response);
+        
+        boolean isAlreadyDone = seance.isAppelFait();
+        boolean readOnly = isAlreadyDone || "true".equals(request.getParameter("readOnly"));
+        request.setAttribute("appelReadOnly", readOnly);
+        if (readOnly) {
+            request.getRequestDispatcher("/WEB-INF/jsp/appel-view.jsp").forward(request, response);
+        } else {
+            request.getRequestDispatcher("/WEB-INF/jsp/appel.jsp").forward(request, response);
+        }
     }
 
     @Override
