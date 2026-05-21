@@ -26,15 +26,38 @@
         <form method="post" action="${pageContext.request.contextPath}/classe" class="form-inline mb-4">
             <input type="hidden" name="action" value="add-eleve"/>
             <input type="hidden" name="idClasse" value="${classe.idClasse}"/>
-            <div class="form-group" style="flex:1;max-width:320px;">
-                <select name="idUser" class="form-control" required>
-                    <option value="">— Choisir un étudiant à ajouter —</option>
-                    <c:forEach var="u" items="${notEnrolled}">
-                        <c:if test="${u.role == 'ELEVEFI' or u.role == 'ELEVEFA'}">
-                            <option value="${u.id}">${u.prenom} ${u.nom} (${u.role.name})</option>
-                        </c:if>
-                    </c:forEach>
-                </select>
+            <div class="form-group" style="flex:1;max-width:360px;">
+                <div class="ms-wrapper" id="ms-classe-eleve"
+                     data-single="true" data-name="idUser"
+                     data-placeholder="— Choisir un étudiant à ajouter —">
+                    <div class="ms-control" onclick="msToggle('ms-classe-eleve')">
+                        <div class="ms-tags" id="ms-classe-eleve-tags">
+                            <span class="ms-placeholder" id="ms-classe-eleve-placeholder">— Choisir un étudiant à ajouter —</span>
+                        </div>
+                        <span class="ms-chevron">&#9660;</span>
+                    </div>
+                    <div class="ms-dropdown">
+                        <div class="ms-search-wrap">
+                            <input type="text" class="ms-search" placeholder="Rechercher…"
+                                   oninput="msFilter('ms-classe-eleve', this.value)"
+                                   onclick="event.stopPropagation()"/>
+                        </div>
+                        <ul class="ms-list" id="ms-classe-eleve-list">
+                            <c:forEach var="u" items="${notEnrolled}">
+                                <c:if test="${u.role == 'ELEVEFI' or u.role == 'ELEVEFA'}">
+                                    <li data-value="${u.id}"
+                                        data-label="${u.prenom} ${u.nom}"
+                                        data-search="${u.prenom} ${u.nom}"
+                                        onclick="msToggleItem('ms-classe-eleve', this)">
+                                        ${u.prenom} ${u.nom}
+                                        <small class="text-muted">(${u.role.name})</small>
+                                    </li>
+                                </c:if>
+                            </c:forEach>
+                        </ul>
+                    </div>
+                </div>
+                <div id="ms-classe-eleve-inputs"></div>
             </div>
             <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> Ajouter</button>
         </form>

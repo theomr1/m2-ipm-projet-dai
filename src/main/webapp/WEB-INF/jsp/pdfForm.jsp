@@ -33,17 +33,65 @@
             <%-- Filtres optionnels --%>
             <div class="form-row form-row-2">
                 <div class="form-group">
-                    <label class="form-label">Étudiant <small class="text-muted">(nom ou prénom)</small></label>
-                    <input type="text" name="nomEtudiant" class="form-control" placeholder="Ex: Dupont…" autocomplete="off"/>
+                    <label class="form-label">Étudiants <small class="text-muted">(optionnel — aucune sélection = tous)</small></label>
+                    <div class="ms-wrapper" id="ms-etudiants" data-single="false" data-name="idEtudiant" data-placeholder="Tous les étudiants">
+                        <div class="ms-control" onclick="msToggle('ms-etudiants')">
+                            <div class="ms-tags" id="ms-etudiants-tags">
+                                <span class="ms-placeholder" id="ms-etudiants-placeholder">Tous les étudiants</span>
+                            </div>
+                            <span class="ms-chevron">&#9660;</span>
+                        </div>
+                        <div class="ms-dropdown">
+                            <div class="ms-search-wrap">
+                                <input type="text" class="ms-search" placeholder="Rechercher…"
+                                       oninput="msFilter('ms-etudiants', this.value)"
+                                       onclick="event.stopPropagation()"/>
+                            </div>
+                            <ul class="ms-list" id="ms-etudiants-list">
+                                <c:forEach var="e" items="${etudiants}">
+                                    <li data-value="${e.id}"
+                                        data-label="${e.nom} ${e.prenom}"
+                                        data-search="${e.nom} ${e.prenom}"
+                                        onclick="msToggleItem('ms-etudiants', this)">
+                                        ${e.nom} ${e.prenom}
+                                        <small class="text-muted">(${e.role == 'ELEVEFI' ? 'FI' : 'FA'})</small>
+                                    </li>
+                                </c:forEach>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="ms-etudiants-inputs"></div>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Classe</label>
-                    <select name="idClasse" class="form-control">
-                        <option value="">— Toutes les classes —</option>
-                        <c:forEach var="cl" items="${classes}">
-                            <option value="${cl.nomClasse}">${cl.nomClasse}</option>
-                        </c:forEach>
-                    </select>
+                    <div class="ms-wrapper" id="ms-classe"
+                         data-single="true" data-name="idClasse"
+                         data-placeholder="Toutes les classes">
+                        <div class="ms-control" onclick="msToggle('ms-classe')">
+                            <div class="ms-tags" id="ms-classe-tags">
+                                <span class="ms-placeholder" id="ms-classe-placeholder">Toutes les classes</span>
+                            </div>
+                            <span class="ms-chevron">&#9660;</span>
+                        </div>
+                        <div class="ms-dropdown">
+                            <div class="ms-search-wrap">
+                                <input type="text" class="ms-search" placeholder="Rechercher…"
+                                       oninput="msFilter('ms-classe', this.value)"
+                                       onclick="event.stopPropagation()"/>
+                            </div>
+                            <ul class="ms-list" id="ms-classe-list">
+                                <c:forEach var="cl" items="${classes}">
+                                    <li data-value="${cl.nomClasse}"
+                                        data-label="${cl.nomClasse}"
+                                        data-search="${cl.nomClasse}"
+                                        onclick="msToggleItem('ms-classe', this)">
+                                        ${cl.nomClasse}
+                                    </li>
+                                </c:forEach>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="ms-classe-inputs"></div>
                 </div>
             </div>
 

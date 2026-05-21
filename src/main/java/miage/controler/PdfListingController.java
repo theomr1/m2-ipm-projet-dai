@@ -3,9 +3,12 @@ package miage.controler;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import javax.servlet.ServletException;
@@ -60,7 +63,10 @@ public class PdfListingController extends HttpServlet {
                 : LocalDateTime.now().withHour(23).withMinute(59).withSecond(59);
 
         // --- Filtres optionnels ---
-        String nomFiltre    = param(request, "nomEtudiant");
+        String[] idsEtudiant = request.getParameterValues("idEtudiant");
+        Set<String> etudiantIds = (idsEtudiant != null && idsEtudiant.length > 0)
+            ? new HashSet<>(Arrays.asList(idsEtudiant))
+            : null;
         String classeFiltre = param(request, "idClasse");
         String groupeFiltre = param(request, "idGroupe");
         String coursFiltre  = param(request, "nomCours");
@@ -73,10 +79,7 @@ public class PdfListingController extends HttpServlet {
             .stream()
             .filter(p -> {
                 User e = p.getEtudiant();
-                if (nomFiltre != null) {
-                    String full = (e.getNom() + " " + e.getPrenom()).toLowerCase();
-                    if (!full.contains(nomFiltre.toLowerCase())) return false;
-                }
+                if (etudiantIds != null && !etudiantIds.contains(String.valueOf(e.getId()))) return false;
                 if (classeFiltre != null) {
                     String classeEtudiant = classeParEtudiant.getOrDefault(e.getId(), "");
                     if (!classeEtudiant.equalsIgnoreCase(classeFiltre)) return false;

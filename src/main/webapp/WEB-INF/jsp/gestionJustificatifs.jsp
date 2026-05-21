@@ -140,12 +140,35 @@
                 <div class="form-row form-row-2">
                     <div class="form-group">
                         <label class="form-label">Sélectionner l'Étudiant *</label>
-                        <select name="idEtudiant" class="form-control" required>
-                            <option value="">— Choisir —</option>
-                            <c:forEach var="e" items="${tousEtudiants}">
-                                <option value="${e.id}">${e.nom} ${e.prenom} (${e.role})</option>
-                            </c:forEach>
-                        </select>
+                        <div class="ms-wrapper" id="ms-justif-etudiant"
+                             data-single="true" data-name="idEtudiant"
+                             data-placeholder="Sélectionner un étudiant…">
+                            <div class="ms-control" onclick="msToggle('ms-justif-etudiant')">
+                                <div class="ms-tags" id="ms-justif-etudiant-tags">
+                                    <span class="ms-placeholder" id="ms-justif-etudiant-placeholder">Sélectionner un étudiant…</span>
+                                </div>
+                                <span class="ms-chevron">&#9660;</span>
+                            </div>
+                            <div class="ms-dropdown">
+                                <div class="ms-search-wrap">
+                                    <input type="text" class="ms-search" placeholder="Rechercher par nom…"
+                                           oninput="msFilter('ms-justif-etudiant', this.value)"
+                                           onclick="event.stopPropagation()"/>
+                                </div>
+                                <ul class="ms-list" id="ms-justif-etudiant-list">
+                                    <c:forEach var="e" items="${tousEtudiants}">
+                                        <li data-value="${e.id}"
+                                            data-label="${e.nom} ${e.prenom}"
+                                            data-search="${e.nom} ${e.prenom}"
+                                            onclick="msToggleItem('ms-justif-etudiant', this)">
+                                            ${e.nom} ${e.prenom}
+                                            <small class="text-muted">(${e.role == 'ELEVEFI' ? 'FI' : 'FA'})</small>
+                                        </li>
+                                    </c:forEach>
+                                </ul>
+                            </div>
+                        </div>
+                        <div id="ms-justif-etudiant-inputs"></div>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Motif de l'absence *</label>
