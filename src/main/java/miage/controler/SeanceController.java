@@ -4,12 +4,18 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+
+import org.hibernate.Session;
+
 import miage.dao.ClasseDao;
 import miage.dao.CoursDao;
 import miage.dao.GroupeDao;
@@ -21,7 +27,6 @@ import miage.metier.Groupe;
 import miage.metier.Role;
 import miage.metier.Seance;
 import miage.metier.User;
-import org.hibernate.Session;
 
 @WebServlet(name = "Seance", urlPatterns = "/seances")
 public class SeanceController extends HttpServlet {
@@ -39,6 +44,7 @@ public class SeanceController extends HttpServlet {
         User user = authenticated(request, response);
         if (user == null) return;
 
+        // L'étudiant n'a pas accès à la liste globale des séances
         if (isEleve(user)) {
             response.sendRedirect(request.getContextPath() + "/home");
             return;
@@ -46,11 +52,35 @@ public class SeanceController extends HttpServlet {
 
         boolean readOnly = user.getRole() == Role.SCOLARITE;
         request.setAttribute("readOnly", readOnly);
-        request.setAttribute("seances", seanceDao.list());
+
+        List<Seance> seancesAffichees;
+        List<Cours> coursAffiches = coursDao.list();
+
+        // Filtrage spécifique pour l'enseignant (ne voit que ses propres séances et cours)
+        if (user.getRole() == Role.ENSEIGNANT) {
+            seancesAffichees = seanceDao.list().stream()
+                .filter(s -> s.getEnseignant() != null && s.getEnseignant().getId() == user.getId())
+                .collect(Collectors.toList());
+            
+            // Isoler les IDs des cours liés à ses séances pour filtrer le menu déroulant des cours
+            Set<Integer> mesCoursIds = seancesAffichees.stream()
+                .filter(s -> s.getCours() != null)
+                .map(s -> s.getCours().getIdCours())
+                .collect(Collectors.toSet());
+                
+            coursAffiches = coursAffiches.stream()
+                .filter(c -> mesCoursIds.contains(c.getIdCours()))
+                .collect(Collectors.toList());
+        } else {
+            seancesAffichees = seanceDao.list();
+        }
+
+        request.setAttribute("seances", seancesAffichees);
         request.setAttribute("classes", classeDao.list());
         request.setAttribute("groupes", groupeDao.list());
         request.setAttribute("utilisateurs", listUsers());
-        request.setAttribute("cours", coursDao.list());
+        request.setAttribute("cours", coursAffiches);
+        
         request.getRequestDispatcher("/WEB-INF/jsp/seances.jsp").forward(request, response);
     }
 

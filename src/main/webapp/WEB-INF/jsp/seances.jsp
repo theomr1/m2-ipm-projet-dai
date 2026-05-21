@@ -1,10 +1,20 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <title>Séances — IPM Scolarité</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
+    <style>
+        .filter-panel {
+            background: #fafafa;
+            border: 1px solid #e3e3e3;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
 <body>
 <jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
@@ -48,12 +58,20 @@
                 </div>
                 <div class="form-group"><label class="form-label">Groupes <small class="text-muted">(filtrés par classe)</small></label>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    
+                    <%-- Déduplication propre utilisant fn:contains de la JSTL standard --%>
+                    <c:set var="idsAffiches" value="," />
                     <c:forEach var="g" items="${groupes}">
-                        <label class="groupe-item" data-classe-id="${g.classe.idClasse}" style="display:flex;align-items:center;gap:4px;font-weight:normal;">
-                            <input type="checkbox" name="idGroupes" value="${g.idGroupe}" data-classe-id="${g.classe.idClasse}" class="groupe-cb" onchange="syncClasses(this)"/>
-                            ${g.nomGroupe} <small class="text-muted">(${g.classe.nomClasse})</small>
-                        </label>
+                        <c:set var="rechercheId" value=",${g.idGroupe}," />
+                        <c:if test="${not fn:contains(idsAffiches, rechercheId)}">
+                            <c:set var="idsAffiches" value="${idsAffiches}${g.idGroupe}," />
+                            <label class="groupe-item" data-classe-id="${g.classe.idClasse}" style="display:flex;align-items:center;gap:4px;font-weight:normal;">
+                                <input type="checkbox" name="idGroupes" value="${g.idGroupe}" data-classe-id="${g.classe.idClasse}" class="groupe-cb" onchange="syncClasses(this)"/>
+                                ${g.nomGroupe} <small class="text-muted">(${g.classe.nomClasse})</small>
+                            </label>
+                        </c:if>
                     </c:forEach>
+                    
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-save"></i> Créer la séance</button>
@@ -65,19 +83,41 @@
         <div class="${readOnly ? 'col-12' : 'col-lg-8'} mb-4">
         <div class="card-section">
             <div class="section-title"><i class="fas fa-list"></i> Séances existantes</div>
+            
+            <div class="filter-panel">
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label class="form-label">Rechercher un cours / enseignant</label>
+                        <input type="text" id="searchBar" class="form-control" placeholder="Ex: Java, Nom..." onkeyup="filterSeances()"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Statut Appel</label>
+                        <select id="statusFilter" class="form-control" onchange="filterSeances()">
+                            <option value="ALL">Tous les statuts</option>
+                            <option value="FAIT">Fait</option>
+                            <option value="AFAIRE">À faire</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Filtrer par Date</label>
+                        <input type="date" id="dateFilter" class="form-control" onchange="filterSeances()"/>
+                    </div>
+                </div>
+            </div>
+
             <c:choose>
                 <c:when test="${empty seances}"><p class="empty-state">Aucune séance créée.</p></c:when>
                 <c:otherwise>
                 <div class="table-responsive">
-                <table class="miage-table">
+                <table class="miage-table" id="seancesTable">
                     <thead><tr><th>Cours</th><th>Début</th><th>Fin</th><th>Enseignant</th><th>Classes</th><th class="text-center">Appel</th><th></th></tr></thead>
                     <tbody>
                     <c:forEach var="s" items="${seances}">
-                        <tr>
-                            <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
-                            <td class="text-sm">${s.heureDebut}</td>
-                            <td class="text-sm">${s.heureFin}</td>
-                            <td class="text-sm">${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : '—'}</td>
+                        <tr class="seance-row" data-cours="${not empty s.cours ? s.cours.nomCours : ''}" data-enseignant="${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : ''}" data-date="${s.heureDebut}" data-status="${s.appelFait ? 'FAIT' : 'AFAIRE'}">
+                            <td class="text-bold row-cours">${not empty s.cours ? s.cours.nomCours : '—'}</td>
+                            <td class="text-sm row-debut">${s.heureDebut}</td>
+                            <td class="text-sm row-fin">${s.heureFin}</td>
+                            <td class="text-sm row-enseignant">${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : '—'}</td>
                             <td class="text-sm">
                                 <c:forEach var="cl" items="${s.classes}" varStatus="st">${cl.nomClasse}<c:if test="${!st.last}">, </c:if></c:forEach>
                             </td>
@@ -115,6 +155,34 @@
 function getSelectedClasseIds(){return Array.from(document.querySelectorAll('.classe-cb:checked')).map(cb=>cb.dataset.classeId);}
 function syncGroupes(){const s=getSelectedClasseIds();document.querySelectorAll('.groupe-item').forEach(item=>{item.style.opacity=(s.length===0||s.includes(item.dataset.classeId))?'1':'0.3';});}
 function syncClasses(cb){if(cb.checked){const c=document.querySelector('.classe-cb[data-classe-id="'+cb.dataset.classeId+'"]');if(c)c.checked=true;syncGroupes();}}
+
+function filterSeances() {
+    const textValue = document.getElementById('searchBar').value.toLowerCase();
+    const statusValue = document.getElementById('statusFilter').value;
+    const dateValue = document.getElementById('dateFilter').value;
+
+    const rows = document.querySelectorAll('.seance-row');
+    rows.forEach(row => {
+        const cours = row.getAttribute('data-cours').toLowerCase();
+        const enseignant = row.getAttribute('data-enseignant').toLowerCase();
+        const fullDateStr = row.getAttribute('data-date');
+        const status = row.getAttribute('data-status');
+
+        const matchesText = cours.includes(textValue) || enseignant.includes(textValue);
+        const matchesStatus = (statusValue === 'ALL') || (status === statusValue);
+        
+        let matchesDate = true;
+        if (dateValue) {
+            matchesDate = fullDateStr.startsWith(dateValue);
+        }
+
+        if (matchesText && matchesStatus && matchesDate) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
 </script>
 </body>
 </html>

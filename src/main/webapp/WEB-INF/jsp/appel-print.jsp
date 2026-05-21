@@ -87,6 +87,7 @@
         .mark-a  { color: #cc0000; font-weight: bold; }
         .mark-r  { color: #b06000; font-weight: bold; font-size: 10pt; }
 
+        .row-abj      { background: #e8f4fd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .row-ponctuel { background: #fff8e0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .row-absent   { background: rgba(220, 53, 69,  0.30) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .row-retard   { background: rgba(255, 140, 0,  0.30) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -186,7 +187,53 @@
     </div>
 </div>
 
-<%-- Tableau d'émargement --%>
+
+<%-- Tableau : Absences Justifiées (ABJ) --%>
+<c:if test="${not empty declarationMap}">
+<div style="margin-bottom: 5mm;">
+    <h3 style="font-size: 11pt; color: #6b1f2e; margin-bottom: 2mm;">Absences Justifiées (ABJ)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th class="td-num">N°</th>
+                <th class="td-photo">Photo</th>
+                <th class="th-left td-nom">NOM</th>
+                <th class="th-left td-prenom">Prénom</th>
+                <th class="td-type">Type</th>
+                <th class="td-check">Statut</th>
+                <th class="th-left td-sign">Observation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <c:set var="abjCount" value="0"/>
+            <c:forEach var="e" items="${etudiants}">
+                <c:set var="decl" value="${declarationMap[e.id]}"/>
+                <c:if test="${not empty decl}">
+                    <c:set var="abjCount" value="${abjCount + 1}"/>
+                    <tr class="row-abj">
+                        <td class="td-num">${abjCount}</td>
+                        <td class="td-photo"><img class="print-avatar" src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt=""/></td>
+                        <td class="td-nom">${fn:toUpperCase(e.nom)}</td>
+                        <td class="td-prenom">${e.prenom}</td>
+                        <td class="td-type">
+                            <c:choose>
+                                <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
+                                <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
+                                <c:otherwise>—</c:otherwise>
+                            </c:choose>
+                        </td>
+                        <td class="td-check"><span style="color:#0056b3;font-weight:bold;">ABJ</span></td>
+                        <td class="td-sign" style="font-size:8pt;">${not empty decl.commentaire ? decl.commentaire : 'Absence justifiée'}</td>
+                    </tr>
+                </c:if>
+            </c:forEach>
+        </tbody>
+    </table>
+</div>
+</c:if>
+
+<%-- Tableau principal : Appel --%>
+<h3 style="font-size: 11pt; color: #6b1f2e; margin-bottom: 2mm;">Appel Général</h3>
 <table>
     <thead>
         <tr>
@@ -202,40 +249,47 @@
         </tr>
     </thead>
     <tbody>
-        <c:set var="rowCount" value="0"/>
-        <c:forEach var="e" items="${etudiants}" varStatus="st">
-            <c:set var="p" value="${presenceMap[e.id]}"/>
-            <c:set var="rowCount" value="${st.count}"/>
-            <tr class="${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
-                <td class="td-num">${st.count}</td>
-                <td class="td-photo"><img class="print-avatar" src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt=""/></td>
-                <td class="td-nom">${fn:toUpperCase(e.nom)}</td>
-                <td class="td-prenom">${e.prenom}</td>
-                <td class="td-type">
-                    <c:choose>
-                        <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
-                        <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
-                        <c:otherwise>—</c:otherwise>
-                    </c:choose>
-                </td>
-                <td class="td-check">
-                    <c:if test="${p == null or p.statut == 'PRESENT'}"><span class="mark-p">&#10003;</span></c:if>
-                </td>
-                <td class="td-check">
-                    <c:if test="${p != null and p.statut == 'ABSENT'}"><span class="mark-a">&#10007;</span></c:if>
-                </td>
-                <td class="td-check">
-                    <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span class="mark-r">R</span></c:if>
-                </td>
-                <td class="td-sign" style="font-size:8pt;">
-                    <c:if test="${p != null and not empty p.annotation}">${p.annotation}</c:if>
-                </td>
-            </tr>
+        <c:set var="mainCount" value="0"/>
+        
+        <%-- Élèves de la classe sans ABJ --%>
+        <c:forEach var="e" items="${etudiants}">
+            <c:set var="decl" value="${declarationMap[e.id]}"/>
+            <c:if test="${empty decl}">
+                <c:set var="mainCount" value="${mainCount + 1}"/>
+                <c:set var="p" value="${presenceMap[e.id]}"/>
+                <tr class="${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                    <td class="td-num">${mainCount}</td>
+                    <td class="td-photo"><img class="print-avatar" src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt=""/></td>
+                    <td class="td-nom">${fn:toUpperCase(e.nom)}</td>
+                    <td class="td-prenom">${e.prenom}</td>
+                    <td class="td-type">
+                        <c:choose>
+                            <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
+                            <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
+                            <c:otherwise>—</c:otherwise>
+                        </c:choose>
+                    </td>
+                    <td class="td-check">
+                        <c:if test="${p == null or p.statut == 'PRESENT'}"><span class="mark-p">&#10003;</span></c:if>
+                    </td>
+                    <td class="td-check">
+                        <c:if test="${p != null and p.statut == 'ABSENT'}"><span class="mark-a">&#10007;</span></c:if>
+                    </td>
+                    <td class="td-check">
+                        <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span class="mark-r">R</span></c:if>
+                    </td>
+                    <td class="td-sign" style="font-size:8pt;">
+                        <c:if test="${p != null and not empty p.annotation}">${p.annotation}</c:if>
+                    </td>
+                </tr>
+            </c:if>
         </c:forEach>
+        
+        <%-- Élèves ponctuels --%>
         <c:forEach var="e" items="${ponctuels}" varStatus="st">
             <c:set var="p" value="${presenceMap[e.id]}"/>
             <tr class="row-ponctuel ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
-                <td class="td-num">${rowCount + st.count}</td>
+                <td class="td-num">${mainCount + st.count}</td>
                 <td class="td-photo"><img class="print-avatar" src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt=""/></td>
                 <td class="td-nom">${fn:toUpperCase(e.nom)} <span class="ponctuel-tag">PONCTUEL</span></td>
                 <td class="td-prenom">${e.prenom}</td>
@@ -268,7 +322,8 @@
     <span class="legend-item"><strong style="color:#1a7a1a;">&#10003;</strong> Présent</span>
     <span class="legend-item"><strong style="color:#cc0000;">&#10007;</strong> Absent</span>
     <span class="legend-item"><strong style="color:#b06000;">R</strong> En retard</span>
-    <span class="legend-item" style="background:#fff8e0;padding:0 3px;border:1px solid #c8a000;">Fond jaune = étudiant ponctuel</span>
+    <span class="legend-item" style="background:#e8f4fd;padding:0 3px;border:1px solid #0056b3;">Fond bleu = Absence justifiée (ABJ)</span>
+    <span class="legend-item" style="background:#fff8e0;padding:0 3px;border:1px solid #c8a000;">Fond jaune = Étudiant ponctuel</span>
 </div>
 
 <%-- Pied de page --%>
@@ -283,13 +338,12 @@
 </div>
 
 <script>
-    // Hide broken photo icons (students without a profile picture)
+    // Cacher les images cassées et attendre leur chargement pour lancer l'impression
     document.querySelectorAll('img.print-avatar').forEach(function(img) {
         img.addEventListener('error', function() {
             this.style.visibility = 'hidden';
         });
     });
-    // Wait for all images to settle before printing
     window.addEventListener('load', function() {
         var imgs = Array.prototype.slice.call(document.images);
         var pending = imgs.filter(function(i){ return !i.complete; });
