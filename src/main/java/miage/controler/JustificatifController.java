@@ -105,6 +105,7 @@ public class JustificatifController extends HttpServlet {
 
         Map<String, List<Presence>> presencesParMois = new LinkedHashMap<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("LLLL yyyy", Locale.FRANCE);
+        List<Presence> presenceAbsents = new ArrayList<>();
         for (Presence p : presences) {
             String moisannee = "Inconnu";
             if (p.getSeance() != null && p.getSeance().getHeureDebut() != null) {
@@ -112,7 +113,13 @@ public class JustificatifController extends HttpServlet {
                 moisannee = moisannee.substring(0, 1).toUpperCase() + moisannee.substring(1);
             }
             presencesParMois.computeIfAbsent(moisannee, k -> new ArrayList<>()).add(p);
+            
+            if (p.getStatut() == StatutPresence.ABSENT) {
+            	presenceAbsents.add(p);
+            }
         }
+        
+        
 
         List<Justificatif> declarations = justificatifDao.listDeclarationsByEtudiant(user);
 
@@ -127,7 +134,7 @@ public class JustificatifController extends HttpServlet {
         request.setAttribute("filterYear", targetYear);
 
         request.setAttribute("presencesParMois", presencesParMois);
-        request.setAttribute("presences", presences); // Keep for backwards compatibility or easy checks
+        request.setAttribute("presences", presenceAbsents); // Keep for backwards compatibility or easy checks
         request.setAttribute("declarations", declarations);
         request.setAttribute("seancesAVenir", seancesAVenir);
         request.getRequestDispatcher("/WEB-INF/jsp/justificatif.jsp").forward(request, response);
