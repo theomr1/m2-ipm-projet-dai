@@ -1,5 +1,10 @@
 package miage.dao;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import miage.metier.Classe;
@@ -108,4 +113,17 @@ public class GroupeDao {
             t.commit();
         }
     }
+
+    public List<Groupe> readByClasse(int idClasse) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            Transaction t = session.beginTransaction();
+            List<Groupe> groupes = session
+                    .createQuery("FROM Groupe g WHERE g.classe.idClasse = :idClasse", Groupe.class)
+                    .setParameter("idClasse", idClasse)
+                    .getResultList();
+            t.commit();
+            return groupes;
+        }
+    }
+    
 }

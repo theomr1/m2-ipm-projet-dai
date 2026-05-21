@@ -37,26 +37,45 @@
                     <td>${e.prenom}</td><td>${e.nom}</td><td class="text-sm text-muted">${e.mail}</td>
                     <td class="text-center">
                         <c:choose>
-                            <c:when test="${dansGroupe}"><span class="badge badge-valide">Dans le groupe</span></c:when>
-                            <c:otherwise><span class="badge badge-pending">Non assigné</span></c:otherwise>
+                            <c:when test="${dansGroupe}">
+                                <span class="badge badge-valide">Dans le groupe</span>
+                            </c:when>
+                            <c:when test="${dejaAssignesIds.contains(e.id)}">
+                                <span class="badge badge-danger">Autre groupe</span>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="badge badge-pending">Non assigné</span>
+                            </c:otherwise>
                         </c:choose>
                     </td>
                     <td class="text-center">
                         <c:choose>
+                            <%-- Élève dans CE groupe --%>
                             <c:when test="${dansGroupe}">
                                 <form method="post" action="${pageContext.request.contextPath}/groupe-eleves">
                                     <input type="hidden" name="action" value="remove"/>
                                     <input type="hidden" name="idGroupe" value="${groupe.idGroupe}"/>
                                     <input type="hidden" name="idUser" value="${e.id}"/>
-                                    <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fas fa-times"></i> Retirer</button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-times"></i> Retirer
+                                    </button>
                                 </form>
                             </c:when>
+                            <%-- Élève déjà dans un AUTRE groupe --%>
+                            <c:when test="${dejaAssignesIds.contains(e.id)}">
+                                <button class="btn btn-secondary btn-sm" disabled title="Déjà dans un autre groupe">
+                                    <i class="fas fa-ban"></i> Indisponible
+                                </button>
+                            </c:when>
+                            <%-- Élève libre --%>
                             <c:otherwise>
                                 <form method="post" action="${pageContext.request.contextPath}/groupe-eleves">
                                     <input type="hidden" name="action" value="add"/>
                                     <input type="hidden" name="idGroupe" value="${groupe.idGroupe}"/>
                                     <input type="hidden" name="idUser" value="${e.id}"/>
-                                    <button type="submit" class="btn btn-success btn-sm"><i class="fas fa-plus"></i> Ajouter</button>
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        <i class="fas fa-plus"></i> Ajouter
+                                    </button>
                                 </form>
                             </c:otherwise>
                         </c:choose>
