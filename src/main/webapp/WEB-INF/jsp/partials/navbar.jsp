@@ -22,10 +22,12 @@
                         <a href="${pageContext.request.contextPath}/groupes"             class="miage-nav-item"><i class="fas fa-users"></i> Groupes</a>
                         <a href="${pageContext.request.contextPath}/utilisateurs"        class="miage-nav-item"><i class="fas fa-user-cog"></i> Utilisateurs</a>
                         <a href="${pageContext.request.contextPath}/gestion-justificatifs" class="miage-nav-item"><i class="fas fa-file-medical"></i> Justificatifs</a>
+                        <a href="${pageContext.request.contextPath}/cours"             class="miage-nav-item"><i class="fas fa-chalkboard"></i> Cours</a>
                     </c:when>
                     <c:when test="${sessionScope.user.role.name == 'SCOLARITE'}">
                         <a href="${pageContext.request.contextPath}/gestion-justificatifs" class="miage-nav-item"><i class="fas fa-file-medical"></i> Justificatifs</a>
                         <a href="${pageContext.request.contextPath}/scolarite/listing"   class="miage-nav-item"><i class="fas fa-file-pdf"></i> Listing FCV2A</a>
+                    	<a href="${pageContext.request.contextPath}/cours"             class="miage-nav-item"><i class="fas fa-chalkboard"></i> Cours</a>
                     </c:when>
                     <c:when test="${sessionScope.user.role.name == 'ENSEIGNANT'}">
                         <a href="${pageContext.request.contextPath}/seances" class="miage-nav-item"><i class="fas fa-clock"></i> Mes séances</a>
