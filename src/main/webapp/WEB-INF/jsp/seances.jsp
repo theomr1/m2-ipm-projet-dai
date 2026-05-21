@@ -43,7 +43,11 @@
                 <div class="form-group"><label class="form-label">Enseignant</label>
                     <select name="idEnseignant" class="form-control">
                         <option value="">— Aucun —</option>
-                        <c:forEach var="u" items="${utilisateurs}"><option value="${u.id}">${u.prenom} ${u.nom}</option></c:forEach>
+                        <c:forEach var="u" items="${utilisateurs}">
+                            <c:if test="${u.role == 'ENSEIGNANT'}">
+                                <option value="${u.id}">${u.prenom} ${u.nom}</option>
+                            </c:if>
+                        </c:forEach>
                     </select>
                 </div>
                 <div class="form-group"><label class="form-label">Classes</label>
