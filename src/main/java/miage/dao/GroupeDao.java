@@ -1,6 +1,8 @@
 package miage.dao;
 
 import java.util.List;
+
+import miage.metier.Classe;
 import miage.metier.Groupe;
 import miage.metier.User;
 import org.hibernate.Session;
@@ -48,10 +50,17 @@ public class GroupeDao {
     public List<Groupe> list() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
+
             List<Groupe> result = session.createQuery(
-                "SELECT g FROM Groupe g LEFT JOIN FETCH g.classe LEFT JOIN FETCH g.eleves",
+                "FROM Groupe g ORDER BY g.classe.idClasse, g.nomGroupe",
                 Groupe.class
             ).list();
+
+            if (!result.isEmpty()) {
+                session.createQuery("FROM Classe c", Classe.class).list();
+                session.createQuery("FROM User e", User.class).list();
+            }
+
             session.getTransaction().commit();
             return result;
         }
@@ -60,16 +69,23 @@ public class GroupeDao {
     public List<Groupe> listByClasse(int idClasse) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
+
             List<Groupe> result = session.createQuery(
-                "SELECT g FROM Groupe g LEFT JOIN FETCH g.classe LEFT JOIN FETCH g.eleves WHERE g.classe.idClasse = :idClasse",
+                "FROM Groupe g WHERE g.classe.idClasse = :idClasse ORDER BY g.classe.idClasse, g.nomGroupe",
                 Groupe.class
             ).setParameter("idClasse", idClasse).list();
+
+            if (!result.isEmpty()) {
+                session.createQuery(
+                    "FROM User e WHERE e IN (SELECT ge FROM Groupe g JOIN g.eleves ge WHERE g.classe.idClasse = :idClasse)",
+                    User.class
+                ).setParameter("idClasse", idClasse).list();
+            }
+
             session.getTransaction().commit();
             return result;
         }
-    }
-
-    public void addEleve(int idGroupe, int idUser) {
+    }    public void addEleve(int idGroupe, int idUser) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
             Groupe groupe = session.get(Groupe.class, idGroupe);

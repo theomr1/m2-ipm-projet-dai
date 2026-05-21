@@ -30,8 +30,8 @@
             <tbody>
             <c:forEach var="e" items="${classeEleves}">
                 <c:set var="dansGroupe" value="false"/>
-                <c:forEach var="ge" items="${groupe.eleves}">
-                    <c:if test="${ge.id == e.id}"><c:set var="dansGroupe" value="true"/></c:if>
+                <c:forEach var="gp_e" items="${groupe.eleves}">
+                    <c:if test="${gp_e.id == e.id}"><c:set var="dansGroupe" value="true"/></c:if>
                 </c:forEach>
                 <tr>
                     <td>${e.prenom}</td><td>${e.nom}</td><td class="text-sm text-muted">${e.mail}</td>
