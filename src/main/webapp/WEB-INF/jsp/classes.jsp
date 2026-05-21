@@ -37,12 +37,14 @@
                         <td class="text-bold">${cl.nomClasse}</td>
                         <td class="text-center"><span class="badge badge-abj">${cl.eleves.size()}</span></td>
                         <td><a href="${pageContext.request.contextPath}/classe?idClasse=${cl.idClasse}" class="btn btn-outline-primary btn-sm"><i class="fas fa-users"></i> Gérer</a></td>
-                        <c:if test="${not readOnly}">
-                        <td><form method="post" action="${pageContext.request.contextPath}/classes">
+						<!--
+						<c:if test="${not readOnly}">
+							<td><form method="post" action="${pageContext.request.contextPath}/classes">
                             <input type="hidden" name="action" value="delete"/><input type="hidden" name="id" value="${cl.idClasse}"/>
                             <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></button>
                         </form></td>
                         </c:if>
+						-->
                     </tr>
                 </c:forEach>
                 </tbody>
