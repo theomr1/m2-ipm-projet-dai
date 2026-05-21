@@ -314,24 +314,36 @@
                     <form method="post" action="${pageContext.request.contextPath}/appel/etudiant-ponctuel" class="form-inline">
                         <input type="hidden" name="actionPonctuelle" value="ajouterPonctuel" />
                         <input type="hidden" name="idSeance" value="${seance.idSeance}" />
-                        <div class="form-group" style="flex:1;max-width:360px;">
-                            <select name="idEtudiant" class="form-control" required>
-                                <option value="">— Sélectionner un étudiant —</option>
-                                <c:forEach var="u" items="${userDaoAppel.list()}">
-                                    <c:if test="${u.role.name() eq 'ELEVEFI' or u.role.name() eq 'ELEVEFA'}">
-                                        <c:set var="dejaInscrit" value="false" />
-                                        <c:forEach var="officiel" items="${etudiants}">
-                                            <c:if test="${officiel.id == u.id}">
-                                                <c:set var="dejaInscrit" value="true" />
-                                            </c:if>
+                        <div class="form-group" style="flex:1;max-width:400px;">
+                            <div class="ms-wrapper" id="ms-ponctuel"
+                                 data-single="true" data-name="idEtudiant"
+                                 data-placeholder="Sélectionner un étudiant…">
+                                <div class="ms-control" onclick="msToggle('ms-ponctuel')">
+                                    <div class="ms-tags" id="ms-ponctuel-tags">
+                                        <span class="ms-placeholder" id="ms-ponctuel-placeholder">Sélectionner un étudiant…</span>
+                                    </div>
+                                    <span class="ms-chevron">&#9660;</span>
+                                </div>
+                                <div class="ms-dropdown">
+                                    <div class="ms-search-wrap">
+                                        <input type="text" class="ms-search" placeholder="Rechercher…"
+                                               oninput="msFilter('ms-ponctuel', this.value)"
+                                               onclick="event.stopPropagation()"/>
+                                    </div>
+                                    <ul class="ms-list" id="ms-ponctuel-list">
+                                        <c:forEach var="u" items="${tousEtudiants}">
+                                            <li data-value="${u.id}"
+                                                data-label="${u.nom} ${u.prenom}"
+                                                data-search="${u.nom} ${u.prenom}"
+                                                onclick="msToggleItem('ms-ponctuel', this)">
+                                                ${fn:toUpperCase(u.nom)} ${u.prenom}
+                                                <small class="text-muted">(${u.role.name() eq 'ELEVEFI' ? 'FI' : 'FA'})</small>
+                                            </li>
                                         </c:forEach>
-                                        <c:set var="dejaPresence" value="${presenceDaoAppel.findBySeanceAndEtudiant(seance.idSeance, u.id)}" />
-                                        <c:if test="${not dejaInscrit and empty dejaPresence}">
-                                            <option value="${u.id}">${fn:toUpperCase(u.nom)} ${u.prenom} (${u.role.name() eq 'ELEVEFI' ? 'FI' : 'FA'})</option>
-                                        </c:if>
-                                    </c:if>
-                                </c:forEach>
-                            </select>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div id="ms-ponctuel-inputs"></div>
                         </div>
                         <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter</button>
                     </form>

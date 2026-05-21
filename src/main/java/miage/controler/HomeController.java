@@ -88,12 +88,11 @@ public class HomeController extends HttpServlet {
         long justifPending = pw.stream()
             .filter(p -> p.getJustificatif().getValidation() == StatutValidation.EN_COURS_DE_VALIDATION)
             .count();
-        req.setAttribute("nbJustifEnAttente", justifPending);
-
         List<Justificatif> decls = justificatifDao.listAllDeclarations();
         long declPending = decls.stream()
             .filter(d -> d.getValidation() == StatutValidation.EN_COURS_DE_VALIDATION)
             .count();
+        req.setAttribute("nbJustifEnAttente", justifPending + declPending);
         req.setAttribute("nbDeclEnAttente", declPending);
     }
 
@@ -104,12 +103,11 @@ public class HomeController extends HttpServlet {
         long justifPending = pw.stream()
             .filter(p -> p.getJustificatif().getValidation() == StatutValidation.EN_COURS_DE_VALIDATION)
             .count();
-        req.setAttribute("nbJustifEnAttente", justifPending);
-
         List<Justificatif> decls = justificatifDao.listAllDeclarations();
         long declPending = decls.stream()
             .filter(d -> d.getValidation() == StatutValidation.EN_COURS_DE_VALIDATION)
             .count();
+        req.setAttribute("nbJustifEnAttente", justifPending + declPending);
         req.setAttribute("nbDeclEnAttente", declPending);
     }
 

@@ -129,6 +129,29 @@ public class PresenceDao {
         }
     }
 
+    public List<Presence> listByRoleAndPeriod(miage.metier.Role role, LocalDateTime debut, LocalDateTime fin) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<Presence> result = session.createQuery(
+                "SELECT DISTINCT p FROM Presence p " +
+                "LEFT JOIN FETCH p.etudiant " +
+                "LEFT JOIN FETCH p.seance s " +
+                "LEFT JOIN FETCH s.cours " +
+                "LEFT JOIN FETCH p.justificatif " +
+                "WHERE p.etudiant.role = :role " +
+                "AND s.heureDebut >= :debut AND s.heureDebut <= :fin " +
+                "ORDER BY p.etudiant.nom, p.etudiant.prenom, s.heureDebut",
+                Presence.class
+            )
+            .setParameter("role", role)
+            .setParameter("debut", debut)
+            .setParameter("fin", fin)
+            .list();
+            session.getTransaction().commit();
+            return result;
+        }
+    }
+
     public List<Presence> listWithJustificatif() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();

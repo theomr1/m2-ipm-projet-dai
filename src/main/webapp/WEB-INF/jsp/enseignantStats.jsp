@@ -26,13 +26,38 @@
                         <div class="stats-filter-grid">
                             <div class="form-group">
                                 <label for="etudiantId" class="form-label">Étudiant</label>
-                                <select name="etudiantId" id="etudiantId" class="form-control">
-                                    <option value="">-- Sélectionner un étudiant --</option>
-                                    <c:forEach var="etudiant" items="${etudiants}">
-                                        <option value="${etudiant.id}" ${etudiant.id==selectedEtudiantId ? 'selected'
-                                            : '' }>${etudiant.nom} ${etudiant.prenom}</option>
-                                    </c:forEach>
-                                </select>
+                                <div class="ms-wrapper" id="ms-stats-etudiant"
+                                     data-single="true" data-name="etudiantId"
+                                     data-placeholder="-- Sélectionner un étudiant --">
+                                    <div class="ms-control" onclick="msToggle('ms-stats-etudiant')">
+                                        <div class="ms-tags" id="ms-stats-etudiant-tags">
+                                            <span class="ms-placeholder" id="ms-stats-etudiant-placeholder">-- Sélectionner un étudiant --</span>
+                                        </div>
+                                        <span class="ms-chevron">&#9660;</span>
+                                    </div>
+                                    <div class="ms-dropdown">
+                                        <div class="ms-search-wrap">
+                                            <input type="text" class="ms-search" placeholder="Rechercher…"
+                                                   oninput="msFilter('ms-stats-etudiant', this.value)"
+                                                   onclick="event.stopPropagation()"/>
+                                        </div>
+                                        <ul class="ms-list" id="ms-stats-etudiant-list">
+                                            <c:forEach var="etudiant" items="${etudiants}">
+                                                <li data-value="${etudiant.id}"
+                                                    data-label="${etudiant.nom} ${etudiant.prenom}"
+                                                    data-search="${etudiant.nom} ${etudiant.prenom}"
+                                                    onclick="msToggleItem('ms-stats-etudiant', this)">
+                                                    ${etudiant.nom} ${etudiant.prenom}
+                                                </li>
+                                            </c:forEach>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div id="ms-stats-etudiant-inputs">
+                                    <c:if test="${not empty selectedEtudiantId}">
+                                        <input type="hidden" name="etudiantId" data-ms-val="${selectedEtudiantId}" value="${selectedEtudiantId}"/>
+                                    </c:if>
+                                </div>
                             </div>
 
                             <div class="form-group">
@@ -225,6 +250,12 @@
                         </script>
                     </c:if>
                 </div>
+                <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
+                <c:if test="${not empty selectedEtudiantId}">
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() { msRefreshTags('ms-stats-etudiant'); });
+                </script>
+                </c:if>
             </body>
 
             </html>

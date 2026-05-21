@@ -182,13 +182,12 @@ public class JustificatifController extends HttpServlet {
         LocalDateTime dateDebut = LocalDateTime.parse(dateDebutStr);
         LocalDateTime dateFin   = LocalDateTime.parse(dateFinStr);
 
-        byte[] bytes = null; String nomFichier = null;
         Part filePart = request.getPart("fichierPdf");
-        if (filePart != null && filePart.getSize() > 0) {
-            bytes = readBytes(filePart.getInputStream());
-            nomFichier = filePart.getSubmittedFileName();
-            if (nomFichier == null || nomFichier.isEmpty()) nomFichier = "justificatif.pdf";
-        }
+        if (filePart == null || filePart.getSize() == 0) return; // fichier obligatoire
+        byte[] bytes = readBytes(filePart.getInputStream());
+        String nomFichier = filePart.getSubmittedFileName();
+        if (nomFichier == null || nomFichier.isEmpty()) nomFichier = "justificatif.pdf";
+
         Justificatif j = new Justificatif(user, dateDebut, dateFin,
             (motif != null && !motif.trim().isEmpty()) ? motif.trim() : null, bytes, nomFichier);
         justificatifDao.create(j);
@@ -204,13 +203,11 @@ public class JustificatifController extends HttpServlet {
         Seance seance = seanceDao.read(Integer.parseInt(idSeanceStr));
         if (seance == null || seance.getHeureDebut() == null) return;
 
-        byte[] bytes = null; String nomFichier = null;
         Part filePart = request.getPart("fichierPdf");
-        if (filePart != null && filePart.getSize() > 0) {
-            bytes = readBytes(filePart.getInputStream());
-            nomFichier = filePart.getSubmittedFileName();
-            if (nomFichier == null || nomFichier.isEmpty()) nomFichier = "justificatif.pdf";
-        }
+        if (filePart == null || filePart.getSize() == 0) return; // fichier obligatoire
+        byte[] bytes = readBytes(filePart.getInputStream());
+        String nomFichier = filePart.getSubmittedFileName();
+        if (nomFichier == null || nomFichier.isEmpty()) nomFichier = "justificatif.pdf";
 
         LocalDateTime fin = seance.getHeureFin() != null
                 ? seance.getHeureFin() : seance.getHeureDebut().plusHours(2);
