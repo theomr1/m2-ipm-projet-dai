@@ -112,9 +112,10 @@ public class EmailService {
 		+ "<p>Cordialement,</p>"
 		+ "<p>Le Service de Scolarite</p>"
 		+ "</body></html>";
-		return sendEmail(this.senderEmail, fromName, toEmail, subject, body);
+
 		//TODO: uncomment when the email exists
-		// return sendEmail(fromEmail, fromName, toEmail, subject, body);
+		// return sendEmail(fromEmail, "noreply", toEmail, subject, body);
+		return sendEmail(this.senderEmail, "noreply", toEmail, subject, body);
 	}
     
     public boolean sendNotificationScolariteJustificatif(String fromEmail, String toEmail) {
@@ -124,9 +125,10 @@ public class EmailService {
 		+ "<p>Vous avez un nouveau justificatif d'absence à vérifier."
 		+ "<p>Veuillez vous connecter à votre espace.</p>"
 		+ "</body></html>";
-		return sendEmail(this.senderEmail, "noreply", this.senderEmail, subject, body);
+		
 		//TODO: uncomment when the email exists
 		// return sendEmail(fromEmail, "noreply", toEmail, subject, body);
+		return sendEmail(this.senderEmail, "noreply", toEmail, subject, body);
 	}
     
     private Session buildSession() {
