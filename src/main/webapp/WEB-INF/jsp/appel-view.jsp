@@ -110,14 +110,18 @@
                 <c:set var="nbAbsent" value="0" />
                 <c:set var="nbRetard" value="0" />
                 <c:forEach var="e" items="${etudiants}">
-                    <c:set var="decl" value="${declarationMap[e.id]}" />
-                    <c:if test="${empty decl}">
-                        <c:set var="p" value="${presenceMap[e.id]}" />
-                        <c:choose>
-                            <c:when test="${p != null and p.statut == 'ABSENT'}"><c:set var="nbAbsent" value="${nbAbsent + 1}" /></c:when>
-                            <c:when test="${p != null and p.statut == 'EN_RETARD'}"><c:set var="nbRetard" value="${nbRetard + 1}" /></c:when>
-                            <c:otherwise><c:set var="nbPresent" value="${nbPresent + 1}" /></c:otherwise>
-                        </c:choose>
+                    <%-- Ignore students added after the roll call was finished --%>
+                    <c:if test="${not (seance.appelFait and empty presenceMap[e.id] and empty declarationMap[e.id])}">
+                        <c:set var="decl" value="${declarationMap[e.id]}" />
+                        <c:if test="${empty decl}">
+                            <c:set var="p" value="${presenceMap[e.id]}" />
+                            <c:choose>
+                                <c:when test="${p != null and p.statut == 'ABSENT'}"><c:set var="nbAbsent" value="${nbAbsent + 1}" /></c:when>
+                                <c:when test="${p != null and p.statut == 'EN_RETARD'}"><c:set var="nbRetard" value="${nbRetard + 1}" /></c:when>
+                                <c:when test="${p != null and p.statut == 'PRESENT'}"><c:set var="nbPresent" value="${nbPresent + 1}" /></c:when>
+                                <c:when test="${not seance.appelFait}"><c:set var="nbPresent" value="${nbPresent + 1}" /></c:when>
+                            </c:choose>
+                        </c:if>
                     </c:if>
                 </c:forEach>
 
@@ -155,60 +159,69 @@
                             </thead>
                             <tbody>
                                 <c:forEach var="e" items="${etudiants}">
-                                    <c:set var="decl" value="${declarationMap[e.id]}" />
-                                    <c:if test="${empty decl}">
-                                        <c:set var="p" value="${presenceMap[e.id]}" />
-                                        <c:set var="isPonctuel" value="${p != null and p.annotation == 'changement de groupe'}" />
-                                        <tr class="${isPonctuel ? 'ponctuel-row' : ''} ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
-                                            <td>
-                                                <div class="appel-student">
-                                                    <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
-                                                    <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
-                                                    <div class="appel-student-text">
-                                                        <span class="appel-student-name">${e.prenom} ${e.nom}</span>
-                                                        <c:set var="history" value="${historyMap[e.id]}" />
-                                                        <c:if test="${not empty history and history.total > 0}">
-                                                            <span class="appel-history ${history.levelCss}">
-                                                                <span class="appel-history-gauge" aria-hidden="true">
-                                                                    <i class="${history.level >= 1 ? 'filled' : ''}"></i>
-                                                                    <i class="${history.level >= 2 ? 'filled' : ''}"></i>
-                                                                    <i class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                    <%-- Ignore students added after the roll call was finished --%>
+                                    <c:if test="${not (seance.appelFait and empty presenceMap[e.id] and empty declarationMap[e.id])}">
+                                        <c:set var="decl" value="${declarationMap[e.id]}" />
+                                        <c:if test="${empty decl}">
+                                            <c:set var="p" value="${presenceMap[e.id]}" />
+                                            <c:set var="isPonctuel" value="${p != null and p.annotation == 'changement de groupe'}" />
+                                            <tr class="${isPonctuel ? 'ponctuel-row' : ''} ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                                                <td>
+                                                    <div class="appel-student">
+                                                        <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+                                                        <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
+                                                        <div class="appel-student-text">
+                                                            <span class="appel-student-name">${e.prenom} ${e.nom}</span>
+                                                            <c:set var="history" value="${historyMap[e.id]}" />
+                                                            <c:if test="${not empty history and history.total > 0}">
+                                                                <span class="appel-history ${history.levelCss}">
+                                                                    <span class="appel-history-gauge" aria-hidden="true">
+                                                                        <i class="${history.level >= 1 ? 'filled' : ''}"></i>
+                                                                        <i class="${history.level >= 2 ? 'filled' : ''}"></i>
+                                                                        <i class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                                    </span>
+                                                                    <span class="appel-history-label">${history.absences} abs. / ${history.retards} ret. - ${history.label}</span>
                                                                 </span>
-                                                                <span class="appel-history-label">${history.absences} abs. / ${history.retards} ret. - ${history.label}</span>
-                                                            </span>
-                                                        </c:if>
+                                                            </c:if>
+                                                        </div>
+                                                        <c:if test="${isPonctuel}"><span class="ponctuel-badge">Ponctuel</span></c:if>
                                                     </div>
-                                                    <c:if test="${isPonctuel}"><span class="ponctuel-badge">Ponctuel</span></c:if>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <c:choose>
-                                                    <c:when test="${e.role.name == 'ELEVEFI'}">
-                                                        <span class="badge badge-fi">FI</span>
-                                                    </c:when>
-                                                    <c:when test="${e.role.name == 'ELEVEFA'}">
-                                                        <span class="badge badge-fa">FA</span>
-                                                    </c:when>
-                                                    <c:otherwise>—</c:otherwise>
-                                                </c:choose>
-                                            </td>
-                                            <td>
-                                                <c:choose>
-                                                    <c:when test="${p != null and p.statut == 'EN_RETARD'}">
-                                                        <span class="badge badge-pending"><i class="fas fa-clock"></i> En retard</span>
-                                                    </c:when>
-                                                    <c:when test="${p != null and p.statut == 'ABSENT'}">
-                                                        <span class="badge badge-danger"><i class="fas fa-times-circle"></i> Absent</span>
-                                                    </c:when>
-                                                    <c:otherwise>
-                                                        <span class="badge badge-valide"><i class="fas fa-check-circle"></i> Présent</span>
-                                                    </c:otherwise>
-                                                </c:choose>
-                                            </td>
-                                            <td class="text-sm text-muted">
-                                                ${not empty p and not empty p.annotation ? p.annotation : '—'}
-                                            </td>
-                                        </tr>
+                                                </td>
+                                                <td>
+                                                    <c:choose>
+                                                        <c:when test="${e.role.name == 'ELEVEFI'}">
+                                                            <span class="badge badge-fi">FI</span>
+                                                        </c:when>
+                                                        <c:when test="${e.role.name == 'ELEVEFA'}">
+                                                            <span class="badge badge-fa">FA</span>
+                                                        </c:when>
+                                                        <c:otherwise>—</c:otherwise>
+                                                    </c:choose>
+                                                </td>
+                                                <td>
+                                                    <c:choose>
+                                                        <c:when test="${p != null and p.statut == 'EN_RETARD'}">
+                                                            <span class="badge badge-pending"><i class="fas fa-clock"></i> En retard</span>
+                                                        </c:when>
+                                                        <c:when test="${p != null and p.statut == 'ABSENT'}">
+                                                            <span class="badge badge-danger"><i class="fas fa-times-circle"></i> Absent</span>
+                                                        </c:when>
+                                                        <c:when test="${p != null and p.statut == 'PRESENT'}">
+                                                            <span class="badge badge-valide"><i class="fas fa-check-circle"></i> Présent</span>
+                                                        </c:when>
+                                                        <c:when test="${not seance.appelFait}">
+                                                            <span class="badge badge-valide"><i class="fas fa-check-circle"></i> Présent</span>
+                                                        </c:when>
+                                                        <c:otherwise>
+                                                            <span class="badge badge-secondary" style="background:#eee;color:#555;border:1px solid #ccc;"><i class="fas fa-minus-circle"></i> Non inscrit</span>
+                                                        </c:otherwise>
+                                                    </c:choose>
+                                                </td>
+                                                <td class="text-sm text-muted">
+                                                    ${not empty p and not empty p.annotation ? p.annotation : '—'}
+                                                </td>
+                                            </tr>
+                                        </c:if>
                                     </c:if>
                                 </c:forEach>
                             </tbody>
