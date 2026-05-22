@@ -81,11 +81,15 @@ public class ForgotPasswordController extends HttpServlet {
         // Execute the email sending process
         boolean isEmailSent = emailService.sendResetEmail(userEmail, resetLink);
 
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/informations.jsp");
         if (isEmailSent) {
-            response.getWriter().write("Un lien de réinitialisation vous a été envoyé à l'email : " + userEmail);
+             request.setAttribute("title", "Réinitialisation Mot de Passe");
+             request.setAttribute("titleInfo", "Un lien de réinitialisation vous a été envoyé à l'email : " + userEmail);
         } else {
-            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write("Erreur durant l'envoi du lien de réinitialisation par mail.");
+             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+	         request.setAttribute("title", "Réinitialisation Mot de Passe");
+	         request.setAttribute("titleInfo", "Erreur durant l'envoi du lien de réinitialisation par mail à " + userEmail);
         }
+        dispatcher.forward(request, response);
     }
 }
