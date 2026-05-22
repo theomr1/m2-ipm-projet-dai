@@ -313,7 +313,7 @@
                         <input type="hidden" name="actionPonctuelle" value="ajouterPonctuel" />
                         <input type="hidden" name="idSeance" value="${seance.idSeance}" />
                         <div class="form-group" style="flex:1;max-width:400px;">
-                            <div class="ms-wrapper" id="ms-ponctuel"
+                            <div class="ms-wrapper ms-dropup" id="ms-ponctuel"
                                  data-single="true" data-name="idEtudiant"
                                  data-placeholder="Sélectionner un étudiant…">
                                 <div class="ms-control" onclick="msToggle('ms-ponctuel')">
