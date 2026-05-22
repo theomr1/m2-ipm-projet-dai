@@ -26,7 +26,7 @@
             <div class="stats-filter-grid">
                 <div class="form-group">
                     <label for="etudiantId" class="form-label">Étudiant</label>
-                    <div class="ms-wrapper" id="ms-stats-etudiant"
+                    <div class="ms-wrapper ms-dropup" id="ms-stats-etudiant"
                          data-single="true" data-name="etudiantId"
                          data-placeholder="-- Sélectionner un étudiant --">
                         <div class="ms-control" onclick="msToggle('ms-stats-etudiant')">

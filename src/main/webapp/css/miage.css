@@ -2392,29 +2392,19 @@ select.form-control {
 
 .ms-dropdown {
     display: none;
-    position: absolute;
-	top: calc(100% + 4px);
-	left: 0 !important;
-	right: 0;
+    position: fixed;
     background: #fff;
     border: 1px solid #ced4da;
     border-radius: 4px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    z-index: 1000;
+    z-index: 9999;
     max-height: 260px;
     flex-direction: column;
     min-width: 200px;
 }
 
-.ms-wrapper.open {
-    z-index: 1000; 
-}
 
-.ms-wrapper.ms-dropup .ms-dropdown {
-    top: auto !important;
-    bottom: calc(100% + 4px) !important;
-    box-shadow: 0 -4px 12px rgba(0,0,0,0.12);
-}
+
 
 .ms-wrapper.open .ms-dropdown { display: flex; }
 
