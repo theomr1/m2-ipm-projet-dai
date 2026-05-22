@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Classes — IPM Scolarité</title>
+    <title>Classes — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>

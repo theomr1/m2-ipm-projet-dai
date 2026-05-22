@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Inscription — IPM Scolarité</title>
+    <title>Inscription — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">
@@ -12,7 +12,7 @@
         <div class="text-center mb-4">
             <i class="fas fa-user-plus fa-2x text-primary"></i>
             <h1 class="auth-title mt-2">Créer un compte</h1>
-            <p class="auth-subtitle">Rejoignez la plateforme IPM Scolarité</p>
+            <p class="auth-subtitle">Rejoignez la plateforme UT Capitole</p>
         </div>
 
         <c:if test="${not empty sessionScope.error_msg}">
