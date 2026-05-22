@@ -1,6 +1,6 @@
 # Project Dump — `m2-ipm-projet-dai`
 
-Total files: **80**
+Total files: **86**
 
 ---
 
@@ -9,7 +9,6 @@ Total files: **80**
 - [`pom.xml`](#pomxml)
 - [`src/main/java/miage/controler/AppelController.java`](#srcmainjavamiagecontrolerappelcontrollerjava)
 - [`src/main/java/miage/controler/AppelPrintController.java`](#srcmainjavamiagecontrolerappelprintcontrollerjava)
-- [`src/main/java/miage/controler/CalendrierController.java`](#srcmainjavamiagecontrolercalendriercontrollerjava)
 - [`src/main/java/miage/controler/ClasseController.java`](#srcmainjavamiagecontrolerclassecontrollerjava)
 - [`src/main/java/miage/controler/ClasseDetailController.java`](#srcmainjavamiagecontrolerclassedetailcontrollerjava)
 - [`src/main/java/miage/controler/ClasseElevesController.java`](#srcmainjavamiagecontrolerclasseelevescontrollerjava)
@@ -43,6 +42,8 @@ Total files: **80**
 - [`src/main/java/miage/dao/TokenDao.java`](#srcmainjavamiagedaotokendaojava)
 - [`src/main/java/miage/dao/UserDao.java`](#srcmainjavamiagedaouserdaojava)
 - [`src/main/java/miage/DataSeeder.java`](#srcmainjavamiagedataseederjava)
+- [`src/main/java/miage/filter/EncodingFilter.java`](#srcmainjavamiagefilterencodingfilterjava)
+- [`src/main/java/miage/filter/SecurityFilter.java`](#srcmainjavamiagefiltersecurityfilterjava)
 - [`src/main/java/miage/Main.java`](#srcmainjavamiagemainjava)
 - [`src/main/java/miage/metier/Classe.java`](#srcmainjavamiagemetierclassejava)
 - [`src/main/java/miage/metier/Cours.java`](#srcmainjavamiagemetiercoursjava)
@@ -50,17 +51,20 @@ Total files: **80**
 - [`src/main/java/miage/metier/Justificatif.java`](#srcmainjavamiagemetierjustificatifjava)
 - [`src/main/java/miage/metier/PasswordResetToken.java`](#srcmainjavamiagemetierpasswordresettokenjava)
 - [`src/main/java/miage/metier/Presence.java`](#srcmainjavamiagemetierpresencejava)
+- [`src/main/java/miage/metier/PresenceHistory.java`](#srcmainjavamiagemetierpresencehistoryjava)
 - [`src/main/java/miage/metier/Role.java`](#srcmainjavamiagemetierrolejava)
 - [`src/main/java/miage/metier/Seance.java`](#srcmainjavamiagemetierseancejava)
 - [`src/main/java/miage/metier/StatutPresence.java`](#srcmainjavamiagemetierstatutpresencejava)
 - [`src/main/java/miage/metier/StatutValidation.java`](#srcmainjavamiagemetierstatutvalidationjava)
 - [`src/main/java/miage/metier/User.java`](#srcmainjavamiagemetieruserjava)
 - [`src/main/java/miage/service/EmailService.java`](#srcmainjavamiageserviceemailservicejava)
+- [`src/main/java/miage/utils/DateFormatUtil.java`](#srcmainjavamiageutilsdateformatutiljava)
 - [`src/main/java/miage/utils/Hash.java`](#srcmainjavamiageutilshashjava)
+- [`src/main/java/miage/utils/PresenceHistoryBuilder.java`](#srcmainjavamiageutilspresencehistorybuilderjava)
 - [`src/main/resources/hibernate.cfg.xml`](#srcmainresourceshibernatecfgxml)
 - [`src/main/webapp/WEB-INF/jsp/appel-print.jsp`](#srcmainwebappweb-infjspappel-printjsp)
+- [`src/main/webapp/WEB-INF/jsp/appel-view.jsp`](#srcmainwebappweb-infjspappel-viewjsp)
 - [`src/main/webapp/WEB-INF/jsp/appel.jsp`](#srcmainwebappweb-infjspappeljsp)
-- [`src/main/webapp/WEB-INF/jsp/calendrier.jsp`](#srcmainwebappweb-infjspcalendrierjsp)
 - [`src/main/webapp/WEB-INF/jsp/classeDetail.jsp`](#srcmainwebappweb-infjspclassedetailjsp)
 - [`src/main/webapp/WEB-INF/jsp/classeEleves.jsp`](#srcmainwebappweb-infjspclasseelevesjsp)
 - [`src/main/webapp/WEB-INF/jsp/classes.jsp`](#srcmainwebappweb-infjspclassesjsp)
@@ -74,11 +78,13 @@ Total files: **80**
 - [`src/main/webapp/WEB-INF/jsp/groupeEleves.jsp`](#srcmainwebappweb-infjspgroupeelevesjsp)
 - [`src/main/webapp/WEB-INF/jsp/groupes.jsp`](#srcmainwebappweb-infjspgroupesjsp)
 - [`src/main/webapp/WEB-INF/jsp/index.jsp`](#srcmainwebappweb-infjspindexjsp)
+- [`src/main/webapp/WEB-INF/jsp/informations.jsp`](#srcmainwebappweb-infjspinformationsjsp)
 - [`src/main/webapp/WEB-INF/jsp/justificatif.jsp`](#srcmainwebappweb-infjspjustificatifjsp)
 - [`src/main/webapp/WEB-INF/jsp/new-password.jsp`](#srcmainwebappweb-infjspnew-passwordjsp)
 - [`src/main/webapp/WEB-INF/jsp/partials/head.jsp`](#srcmainwebappweb-infjsppartialsheadjsp)
 - [`src/main/webapp/WEB-INF/jsp/partials/navbar.jsp`](#srcmainwebappweb-infjsppartialsnavbarjsp)
 - [`src/main/webapp/WEB-INF/jsp/partials/scripts.jsp`](#srcmainwebappweb-infjsppartialsscriptsjsp)
+- [`src/main/webapp/WEB-INF/jsp/password-updated.jsp`](#srcmainwebappweb-infjsppassword-updatedjsp)
 - [`src/main/webapp/WEB-INF/jsp/pdfForm.jsp`](#srcmainwebappweb-infjsppdfformjsp)
 - [`src/main/webapp/WEB-INF/jsp/seances.jsp`](#srcmainwebappweb-infjspseancesjsp)
 - [`src/main/webapp/WEB-INF/jsp/test.jsp`](#srcmainwebappweb-infjsptestjsp)
@@ -238,18 +244,27 @@ Total files: **80**
 package miage.controler;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+
 import miage.dao.JustificatifDao;
 import miage.dao.PresenceDao;
 import miage.dao.SeanceDao;
@@ -257,10 +272,14 @@ import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
+import miage.metier.Role;
+import miage.metier.PresenceHistory;
 import miage.metier.Seance;
 import miage.metier.StatutPresence;
 import miage.metier.StatutValidation;
 import miage.metier.User;
+import miage.service.EmailService;
+import miage.utils.PresenceHistoryBuilder;
 
 @WebServlet(name = "Appel", urlPatterns = "/appel")
 public class AppelController extends HttpServlet {
@@ -269,23 +288,12 @@ public class AppelController extends HttpServlet {
     private final PresenceDao presenceDao = new PresenceDao();
     private final UserDao userDao = new UserDao();
     private final JustificatifDao justificatifDao = new JustificatifDao();
+    private final EmailService emailService = new EmailService();
+
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession httpSession = request.getSession(false);
-        if (httpSession == null || httpSession.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-
-        User caller = (User) httpSession.getAttribute("user");
-        if (caller != null && (caller.getRole() == miage.metier.Role.ELEVEFI
-                || caller.getRole() == miage.metier.Role.ELEVEFA)) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
         String idParam = request.getParameter("idSeance");
         if (idParam == null) {
             response.sendRedirect(request.getContextPath() + "/seances");
@@ -298,9 +306,15 @@ public class AppelController extends HttpServlet {
             return;
         }
 
-        Set<User> etudiants = new LinkedHashSet<>();
+        Set<User> etudiants = new TreeSet<>(
+        	    Comparator.comparing(User::getNom, String.CASE_INSENSITIVE_ORDER)
+        	              .thenComparing(User::getPrenom, String.CASE_INSENSITIVE_ORDER)
+        	);
+        
+        Set<String> nomClasses = new HashSet<>();
         for (Classe c : seance.getClasses()) {
             etudiants.addAll(c.getEleves());
+            nomClasses.add(c.getNomClasse());
         }
 
         List<Presence> existantes = presenceDao.listBySeance(seance);
@@ -309,25 +323,41 @@ public class AppelController extends HttpServlet {
             presenceMap.put(p.getEtudiant().getId(), p);
         }
 
+        Map<Integer, PresenceHistory> historyMap = PresenceHistoryBuilder.buildHistoryMap(
+                presenceDao.listByCoursBeforeSeance(seance));
+
         // Build a map of validated declarations covering this seance for each student
         Map<Integer, Justificatif> declarationMap = buildDeclarationMap(etudiants, seance);
 
+        // Étudiants disponibles pour ajout ponctuel (hors classes de la séance, sans présence existante)
+        List<User> tousEtudiants = userDao.list().stream()
+            .filter(u -> u.getRole() == miage.metier.Role.ELEVEFI || u.getRole() == miage.metier.Role.ELEVEFA)
+            .filter(u -> etudiants.stream().noneMatch(e -> e.getId() == u.getId()))
+            .filter(u -> !presenceMap.containsKey(u.getId()))
+            .sorted(Comparator.comparing(User::getNom).thenComparing(User::getPrenom))
+            .collect(Collectors.toList());
+
+        request.setAttribute("nomClasses", nomClasses);
         request.setAttribute("seance", seance);
         request.setAttribute("etudiants", etudiants);
+        request.setAttribute("tousEtudiants", tousEtudiants);
         request.setAttribute("presenceMap", presenceMap);
+        request.setAttribute("historyMap", historyMap);
         request.setAttribute("declarationMap", declarationMap);
-        request.getRequestDispatcher("/WEB-INF/jsp/appel.jsp").forward(request, response);
+        
+        boolean isAlreadyDone = seance.isAppelFait();
+        boolean readOnly = isAlreadyDone || "true".equals(request.getParameter("readOnly"));
+        request.setAttribute("appelReadOnly", readOnly);
+        if (readOnly) {
+            request.getRequestDispatcher("/WEB-INF/jsp/appel-view.jsp").forward(request, response);
+        } else {
+            request.getRequestDispatcher("/WEB-INF/jsp/appel.jsp").forward(request, response);
+        }
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession httpSession = request.getSession(false);
-        if (httpSession == null || httpSession.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-
         int idSeance = Integer.parseInt(request.getParameter("idSeance"));
         Seance seance = seanceDao.read(idSeance);
         if (seance == null) {
@@ -363,6 +393,7 @@ public class AppelController extends HttpServlet {
                     Presence p = presenceMap.get(idEtudiant);
                     p.setStatut(statut);
                     p.setAnnotation(annotationVal);
+                    System.out.println("Before if");
                     // Auto-link declaration if student is absent and no justificatif yet
                     if (statut == StatutPresence.ABSENT && p.getJustificatif() == null && declaration != null) {
                         p.setJustificatif(declaration);
@@ -371,6 +402,29 @@ public class AppelController extends HttpServlet {
                 } else {
                     Justificatif justif = (statut == StatutPresence.ABSENT && declaration != null) ? declaration : null;
                     presenceDao.create(new Presence(etudiant, seance, statut, annotationVal, justif));
+                }
+               
+                if (statut == StatutPresence.ABSENT) {	                
+	                /* Send email to missing students */
+	                String toEmail = etudiant.getMail();
+	                String nomCours = seance.getCours().getNomCours();
+	                LocalTime heureDeb = seance.getHeureDebut().toLocalTime();
+	                LocalTime heureFin = seance.getHeureFin().toLocalTime();
+	                LocalDate date = seance.getHeureDebut().toLocalDate();
+	                
+	                DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	                String dateFormatted = date.format(dateFormatter);
+	                
+	                DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
+	                String heureDebFormatted = heureDeb.format(timeFormatter);
+	                String heureFinFormatted = heureFin.format(timeFormatter);
+	                
+	                int idRole = Role.SCOLARITE.getId();
+	                User scolarite = userDao.getByRole(idRole);
+	                String fromEmail = scolarite.getMail();
+	                emailService.sendDemandeStudentJustificatif(fromEmail, "Scolarite UT Capitole", toEmail, nomCours, 
+	                		dateFormatted, heureDebFormatted, heureFinFormatted);
+	           
                 }
             }
         }
@@ -446,10 +500,12 @@ import miage.dao.SeanceDao;
 import miage.metier.Classe;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
+import miage.metier.PresenceHistory;
 import miage.metier.Role;
 import miage.metier.Seance;
 import miage.metier.StatutValidation;
 import miage.metier.User;
+import miage.utils.PresenceHistoryBuilder;
 
 @WebServlet(name = "AppelPrint", urlPatterns = "/appel/print")
 public class AppelPrintController extends HttpServlet {
@@ -461,18 +517,6 @@ public class AppelPrintController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User caller = (User) session.getAttribute("user");
-        if (caller.getRole() == Role.ELEVEFI || caller.getRole() == Role.ELEVEFA) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
         String idParam = request.getParameter("idSeance");
         if (idParam == null) {
             response.sendRedirect(request.getContextPath() + "/seances");
@@ -498,6 +542,9 @@ public class AppelPrintController extends HttpServlet {
             presenceMap.put(p.getEtudiant().getId(), p);
         }
 
+        Map<Integer, PresenceHistory> historyMap = PresenceHistoryBuilder.buildHistoryMap(
+            presenceDao.listByCoursBeforeSeance(seance));
+
         // Étudiants ponctuels (ajoutés manuellement)
         Set<Integer> enrolledIds = new HashSet<>();
         for (User u : etudiants) enrolledIds.add(u.getId());
@@ -515,8 +562,8 @@ public class AppelPrintController extends HttpServlet {
         request.setAttribute("etudiants",      etudiants);
         request.setAttribute("presenceMap",    presenceMap);
         request.setAttribute("ponctuels",      ponctuels);
+        request.setAttribute("historyMap", historyMap);
         request.setAttribute("declarationMap", declarationMap);
-        
         request.getRequestDispatcher("/WEB-INF/jsp/appel-print.jsp").forward(request, response);
     }
 
@@ -542,99 +589,6 @@ public class AppelPrintController extends HttpServlet {
         if (seance.getHeureDebut() == null) return false;
         LocalDateTime seanceFin = seance.getHeureFin() != null ? seance.getHeureFin() : seance.getHeureDebut();
         return !j.getDateDebut().isAfter(seanceFin) && !j.getDateFin().isBefore(seance.getHeureDebut());
-    }
-}
-```
-
----
-
-## `src/main/java/miage/controler/CalendrierController.java`
-<a id="srcmainjavamiagecontrolercalendriercontrollerjava"></a>
-
-```java
-package miage.controler;
-
-import java.io.IOException;
-import java.time.DayOfWeek;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-
-import miage.dao.SeanceDao;
-import miage.metier.Role;
-import miage.metier.Seance;
-import miage.metier.User;
-
-@WebServlet(name = "Calendrier", urlPatterns = "/calendrier")
-public class CalendrierController extends HttpServlet {
-
-    private final SeanceDao seanceDao = new SeanceDao();
-
-    @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-
-        User user = (User) session.getAttribute("user");
-
-        // Monday of the requested (or current) week
-        String param = request.getParameter("semaine");
-        LocalDate lundi = (param != null && !param.isEmpty())
-                ? LocalDate.parse(param)
-                : LocalDate.now().with(DayOfWeek.MONDAY);
-        LocalDate vendredi = lundi.plusDays(4);
-
-        // Five empty day lists (index 0 = Monday … 4 = Friday)
-        List<List<Seance>> days = new ArrayList<>();
-        for (int i = 0; i < 5; i++) days.add(new ArrayList<>());
-
-        // Filtrage des séances en fonction de l'utilisateur connecté
-        List<Seance> targetSeances;
-        if (user.getRole() == Role.ELEVEFI || user.getRole() == Role.ELEVEFA) {
-            targetSeances = seanceDao.listForEtudiant(user); // Uniquement les siennes
-        } else if (user.getRole() == Role.ENSEIGNANT) {
-            targetSeances = seanceDao.list().stream()
-                    .filter(s -> s.getEnseignant() != null && s.getEnseignant().getId() == user.getId())
-                    .collect(Collectors.toList()); // Uniquement celles qu'il enseigne
-        } else {
-            targetSeances = seanceDao.list(); // ADMIN ou SCOLARITE voit tout
-        }
-
-        for (Seance seance : targetSeances) {
-            if (seance.getHeureDebut() == null) continue;
-            LocalDate date = seance.getHeureDebut().toLocalDate();
-            if (date.isBefore(lundi) || date.isAfter(vendredi)) continue;
-            int dow = seance.getHeureDebut().getDayOfWeek().getValue(); // 1=Mon…5=Fri
-            if (dow >= 1 && dow <= 5) {
-                List<Seance> bucket = days.get(dow - 1);
-                bucket.add(seance);
-                bucket.sort((a, b) -> a.getHeureDebut().compareTo(b.getHeureDebut()));
-            }
-        }
-
-        // Pass each day's seances and date separately
-        for (int i = 0; i < 5; i++) {
-            request.setAttribute("day" + (i + 1), days.get(i));
-            request.setAttribute("jour" + (i + 1), lundi.plusDays(i));
-        }
-        request.setAttribute("lundi",       lundi);
-        request.setAttribute("vendredi",    vendredi);
-        request.setAttribute("semainePrev", lundi.minusWeeks(1).toString());
-        request.setAttribute("semaineNext", lundi.plusWeeks(1).toString());
-
-        request.getRequestDispatcher("/WEB-INF/jsp/calendrier.jsp").forward(request, response);
     }
 }
 ```
@@ -667,15 +621,11 @@ public class ClasseController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
-
-        if (isEleve(user)) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
-        request.setAttribute("readOnly", user.getRole() != Role.ADMIN);
+    	User user = (User) request.getSession().getAttribute("user");
+        
+        boolean isReadOnly = (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE);
+        
+        request.setAttribute("readOnly", isReadOnly);
         request.setAttribute("classes", dao.list());
         request.getRequestDispatcher("/WEB-INF/jsp/classes.jsp").forward(request, response);
     }
@@ -683,10 +633,10 @@ public class ClasseController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
+    	
+    	User user = (User) request.getSession().getAttribute("user");
 
-        if (user.getRole() != Role.ADMIN) {
+        if (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE) {
             response.sendRedirect(request.getContextPath() + "/classes");
             return;
         }
@@ -706,19 +656,6 @@ public class ClasseController extends HttpServlet {
         }
 
         response.sendRedirect(request.getContextPath() + "/classes");
-    }
-
-    private User authenticated(HttpServletRequest req, HttpServletResponse res) throws IOException {
-        HttpSession s = req.getSession(false);
-        if (s == null || s.getAttribute("user") == null) {
-            res.sendRedirect(req.getContextPath() + "/connection");
-            return null;
-        }
-        return (User) s.getAttribute("user");
-    }
-
-    private boolean isEleve(User u) {
-        return u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA;
     }
 }
 ```
@@ -744,6 +681,7 @@ import javax.servlet.http.HttpServletResponse;
 import miage.dao.ClasseDao;
 import miage.dao.GroupeDao;
 import miage.dao.HibernateUtil;
+import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.Groupe;
 import miage.metier.User;
@@ -755,6 +693,7 @@ public class ClasseDetailController extends HttpServlet {
 
     private final ClasseDao classeDao = new ClasseDao();
     private final GroupeDao groupeDao = new GroupeDao();
+    private final UserDao userDao = new UserDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -765,7 +704,7 @@ public class ClasseDetailController extends HttpServlet {
         Set<Integer> eleveIds = new HashSet<>();
         for (User u : classe.getEleves()) eleveIds.add(u.getId());
 
-        List<User> allUsers = listAllUsers();
+        List<User> allUsers = userDao.list();
         List<User> notEnrolled = new ArrayList<>();
         for (User u : allUsers) {
             if (!eleveIds.contains(u.getId())) notEnrolled.add(u);
@@ -822,15 +761,6 @@ public class ClasseDetailController extends HttpServlet {
 
         response.sendRedirect(request.getContextPath() + "/classe?idClasse=" + idClasse);
     }
-
-    private List<User> listAllUsers() {
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            session.beginTransaction();
-            List<User> result = session.createQuery("FROM User", User.class).list();
-            session.getTransaction().commit();
-            return result;
-        }
-    }
 }
 ```
 
@@ -853,6 +783,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import miage.dao.ClasseDao;
 import miage.dao.HibernateUtil;
+import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.User;
 import javax.servlet.annotation.WebServlet;
@@ -862,13 +793,14 @@ import org.hibernate.Session;
 public class ClasseElevesController extends HttpServlet {
 
     private final ClasseDao classeDao = new ClasseDao();
+    private final UserDao userDao = new UserDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         int idClasse = Integer.parseInt(request.getParameter("idClasse"));
         Classe classe = classeDao.read(idClasse);
-        List<User> allUsers = listAllUsers();
+        List<User> allUsers = userDao.list();
 
         Set<Integer> eleveIds = new HashSet<>();
         for (User u : classe.getEleves()) {
@@ -895,15 +827,6 @@ public class ClasseElevesController extends HttpServlet {
         }
 
         response.sendRedirect(request.getContextPath() + "/classe-eleves?idClasse=" + idClasse);
-    }
-
-    private List<User> listAllUsers() {
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            session.beginTransaction();
-            List<User> result = session.createQuery("FROM User", User.class).list();
-            session.getTransaction().commit();
-            return result;
-        }
     }
 }
 ```
@@ -955,14 +878,6 @@ public class CoursController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-    	HttpSession s = request.getSession(true);
-    	User u = (User) s.getAttribute("user");
-    	
-    	if (u == null || (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE)) {
-    		response.sendRedirect(request.getContextPath() + "/home");
-    		return;
-    	}
-    	
         request.setAttribute("seances", seanceDao.list());
         request.setAttribute("classes", classeDao.list());
         request.setAttribute("groupes", groupeDao.list());
@@ -975,17 +890,10 @@ public class CoursController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-    	HttpSession s = request.getSession(true);
-    	User u = (User) s.getAttribute("user");
-    	
-    	if (u == null || (u.getRole() != Role.ADMIN && u.getRole() != Role.SCOLARITE)) {
-    		response.sendRedirect(request.getContextPath() + "/home");
-    		return;
-    	}
-    	
         String action = request.getParameter("action");
         String nomCours = request.getParameter("nomCours");
         String idCours = request.getParameter("idCours");
+        
         int id = 0;
         
         if ("create".equals(action)) {
@@ -1033,9 +941,12 @@ public class CoursController extends HttpServlet {
 package miage.controler;
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import javax.servlet.ServletException;
@@ -1067,17 +978,13 @@ public class EnseignantStatsController extends HttpServlet {
             throws ServletException, IOException {
         
         User user = (User) request.getSession().getAttribute("user");
-        if (user == null || user.getRole() != Role.ENSEIGNANT) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Accès réservé aux enseignants.");
-            return;
-        }
 
-        // 1. Récupérer uniquement les séances de cet enseignant
+        // Récupérer uniquement les séances de cet enseignant
         List<Seance> mySeances = seanceDao.list().stream()
                 .filter(s -> s.getEnseignant() != null && s.getEnseignant().getId() == user.getId())
                 .collect(Collectors.toList());
 
-        // 2. Extraire uniquement les noms de cours liés à ces séances
+        // Extraire uniquement les noms de cours liés à ces séances
         List<String> cours = mySeances.stream()
                 .map(s -> s.getCours() != null ? s.getCours().getNomCours() : null)
                 .filter(name -> name != null && !name.trim().isEmpty())
@@ -1085,7 +992,7 @@ public class EnseignantStatsController extends HttpServlet {
                 .sorted()
                 .collect(Collectors.toList());
 
-        // 3. Extraire uniquement les étudiants qui participent à ces séances
+        // Extraire uniquement les étudiants qui participent à ces séances
         Set<User> myStudentsSet = new HashSet<>();
         for (Seance s : mySeances) {
             if (s.getGroupes() != null && !s.getGroupes().isEmpty()) {
@@ -1114,7 +1021,7 @@ public class EnseignantStatsController extends HttpServlet {
             Integer etudiantId = Integer.parseInt(etudiantIdParam);
             User selectedEtudiant = userDao.read(etudiantId);
             
-            // 4. L'enseignant NE DOIT VOIR que les absences de ses propres séances pour cet étudiant
+            // L'enseignant NE DOIT VOIR que les absences de ses propres séances pour cet étudiant
             List<Presence> allPresences = presenceDao.listByEtudiant(selectedEtudiant).stream()
                     .filter(p -> p.getSeance() != null && p.getSeance().getEnseignant() != null && p.getSeance().getEnseignant().getId() == user.getId())
                     .collect(Collectors.toList());
@@ -1158,6 +1065,58 @@ public class EnseignantStatsController extends HttpServlet {
             request.setAttribute("totalAbsencesEtRetards", totalAbsencesEtRetards);
             
             request.setAttribute("selectedEtudiant", selectedEtudiant);
+        } else if (nomCoursParam != null && !nomCoursParam.trim().isEmpty()) {
+            List<Presence> allPresencesCours = presenceDao.list().stream()
+                    .filter(p -> p.getSeance() != null && p.getSeance().getCours() != null && nomCoursParam.equals(p.getSeance().getCours().getNomCours()))
+                    .collect(Collectors.toList());
+
+            // 1. Nombre d'absences en moyenne
+            List<Presence> absences = allPresencesCours.stream()
+                    .filter(p -> p.getStatut() == StatutPresence.ABSENT)
+                    .collect(Collectors.toList());
+            
+            long totalStudentsInCourse = allPresencesCours.stream()
+                    .map(p -> p.getEtudiant().getId())
+                    .distinct()
+                    .count();
+            
+            double averageAbsences = 0.0;
+            if (totalStudentsInCourse > 0) {
+                averageAbsences = (double) absences.size() / totalStudentsInCourse;
+            }
+
+            // 2. Le taux d'absence dans le temps (graphique)
+            Map<miage.metier.Seance, List<Presence>> presencesBySeance = allPresencesCours.stream()
+                    .collect(Collectors.groupingBy(Presence::getSeance));
+
+            Map<String, Double> tauxAbsenceParDate = new TreeMap<>();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+            for (Map.Entry<miage.metier.Seance, List<Presence>> entry : presencesBySeance.entrySet()) {
+                miage.metier.Seance s = entry.getKey();
+                List<Presence> pForSeance = entry.getValue();
+                long absForSeance = pForSeance.stream().filter(p -> p.getStatut() == StatutPresence.ABSENT).count();
+                double taux = 0.0;
+                if (!pForSeance.isEmpty()) {
+                    taux = ((double) absForSeance / pForSeance.size()) * 100.0;
+                }
+                String dateStr = s.getHeureDebut() != null ? s.getHeureDebut().format(formatter) : "Inconnue";
+                tauxAbsenceParDate.put(dateStr, taux);
+            }
+
+            // 3. La liste des étudiants qui ont plus de trois absences injustifiées au cours
+            Map<User, Long> absencesInjustifieesParEtudiant = absences.stream()
+                    .filter(p -> p.getJustificatif() == null || p.getJustificatif().getValidation() != miage.metier.StatutValidation.VALIDE)
+                    .collect(Collectors.groupingBy(Presence::getEtudiant, Collectors.counting()));
+            
+            Map<User, Long> etudiantsAProblem = absencesInjustifieesParEtudiant.entrySet().stream()
+                    .filter(entry -> entry.getValue() > 3)
+                    .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+
+            request.setAttribute("selectedCours", nomCoursParam);
+            request.setAttribute("averageAbsencesCours", averageAbsences);
+            request.setAttribute("tauxAbsenceParDate", tauxAbsenceParDate);
+            request.setAttribute("etudiantsAProblem", etudiantsAProblem);
+            request.setAttribute("bilanCours", true);
         }
 
         this.getServletContext().getRequestDispatcher("/WEB-INF/jsp/enseignantStats.jsp").forward(request, response);
@@ -1254,12 +1213,16 @@ public class ForgotPasswordController extends HttpServlet {
         // Execute the email sending process
         boolean isEmailSent = emailService.sendResetEmail(userEmail, resetLink);
 
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/informations.jsp");
         if (isEmailSent) {
-            response.getWriter().write("Un lien de réinitialisation vous a été envoyé à l'email : " + userEmail);
+             request.setAttribute("title", "Réinitialisation Mot de Passe");
+             request.setAttribute("titleInfo", "Un lien de réinitialisation vous a été envoyé à l'email : " + userEmail);
         } else {
-            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write("Erreur durant l'envoie du lien de réinitialisation par mail.");
+             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+	         request.setAttribute("title", "Réinitialisation Mot de Passe");
+	         request.setAttribute("titleInfo", "Erreur durant l'envoi du lien de réinitialisation par mail à " + userEmail);
         }
+        dispatcher.forward(request, response);
     }
 }
 ```
@@ -1371,17 +1334,6 @@ public class GestionJustificatifsController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User user = (User) session.getAttribute("user");
-        if (user.getRole() != Role.SCOLARITE && user.getRole() != Role.ADMIN) {
-            request.getRequestDispatcher("/WEB-INF/jsp/unauthorized.jsp").forward(request, response);
-            return;
-        }
-
         String filtre = request.getParameter("filtre");
         List<Presence> presences;
         if ("valide".equals(filtre)) {
@@ -1397,10 +1349,15 @@ public class GestionJustificatifsController extends HttpServlet {
 
         List<Justificatif> declarations = justificatifDao.listAllDeclarations();
         List<User> utilisateurs = userDao.list();
+        List<User> tousEtudiants = utilisateurs.stream()
+            .filter(u -> u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA)
+            .sorted(java.util.Comparator.comparing(User::getNom).thenComparing(User::getPrenom))
+            .collect(java.util.stream.Collectors.toList());
 
         request.setAttribute("presences", presences);
         request.setAttribute("declarations", declarations);
         request.setAttribute("utilisateurs", utilisateurs);
+        request.setAttribute("tousEtudiants", tousEtudiants);
         request.setAttribute("filtre", filtre);
         request.getRequestDispatcher("/WEB-INF/jsp/gestionJustificatifs.jsp").forward(request, response);
     }
@@ -1408,17 +1365,6 @@ public class GestionJustificatifsController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User user = (User) session.getAttribute("user");
-        if (user.getRole() != Role.SCOLARITE && user.getRole() != Role.ADMIN) {
-            request.getRequestDispatcher("/WEB-INF/jsp/unauthorized.jsp").forward(request, response);
-            return;
-        }
-
         String action = request.getParameter("action");
 
         if ("valider".equals(action) || "refuser".equals(action)) {
@@ -1430,7 +1376,6 @@ public class GestionJustificatifsController extends HttpServlet {
                     boolean valide = "valider".equals(action);
                     if (valide) {
                         j.setValidation(StatutValidation.VALIDE);
-                        j.setCommentaire(null);
                         justificatifDao.update(j);
                         // Story 12 : lier automatiquement toutes les absences couvertes par la plage
                         if (j.isDeclaration()) {
@@ -1563,15 +1508,9 @@ public class GroupeController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
-
-        if (isEleve(user)) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
-        request.setAttribute("readOnly", user.getRole() != Role.ADMIN);
+    	User user = (User) request.getSession().getAttribute("user");
+    	
+        request.setAttribute("readOnly", user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE); // Only if it ENSEIGNANT
         request.setAttribute("groupes", groupeDao.list());
         request.setAttribute("classes", classeDao.list());
         request.getRequestDispatcher("/WEB-INF/jsp/groupes.jsp").forward(request, response);
@@ -1580,10 +1519,10 @@ public class GroupeController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
-
-        if (user.getRole() != Role.ADMIN) {
+        User user = (User) request.getSession().getAttribute("user");
+        
+        // Only if it ENSEIGNANT
+        if (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE) {
             response.sendRedirect(request.getContextPath() + "/groupes");
             return;
         }
@@ -1632,6 +1571,7 @@ package miage.controler;
 
 import java.io.IOException;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -1658,12 +1598,22 @@ public class GroupeElevesController extends HttpServlet {
         Groupe groupe = groupeDao.read(idGroupe);
         Classe classeWithEleves = classeDao.read(groupe.getClasse().getIdClasse());
 
+        // IDs des élèves déjà dans CE groupe
         Set<Integer> groupeEleveIds = new HashSet<>();
         for (User u : groupe.getEleves()) groupeEleveIds.add(u.getId());
+
+        // IDs des élèves déjà dans N'IMPORTE QUEL autre groupe de la même classe
+        Set<Integer> dejaAssignesIds = new HashSet<>();
+        List<Groupe> tousGroupes = groupeDao.readByClasse(groupe.getClasse().getIdClasse());
+        for (Groupe g : tousGroupes) {
+            if (g.getIdGroupe() == idGroupe) continue; // ignorer le groupe courant
+            for (User u : g.getEleves()) dejaAssignesIds.add(u.getId());
+        }
 
         request.setAttribute("groupe", groupe);
         request.setAttribute("classeEleves", classeWithEleves.getEleves());
         request.setAttribute("groupeEleveIds", groupeEleveIds);
+        request.setAttribute("dejaAssignesIds", dejaAssignesIds); // 👈 nouveau
         request.getRequestDispatcher("/WEB-INF/jsp/groupeEleves.jsp").forward(request, response);
     }
 
@@ -1674,7 +1624,20 @@ public class GroupeElevesController extends HttpServlet {
         String action = request.getParameter("action");
 
         if ("add".equals(action)) {
-            groupeDao.addEleve(idGroupe, Integer.parseInt(request.getParameter("idUser")));
+            int idUser = Integer.parseInt(request.getParameter("idUser"));
+
+            // Vérification côté serveur : l'élève est-il déjà dans un autre groupe ?
+            Groupe groupe = groupeDao.read(idGroupe);
+            List<Groupe> tousGroupes = groupeDao.readByClasse(groupe.getClasse().getIdClasse());
+            boolean dejaAssigne = tousGroupes.stream()
+                    .filter(g -> g.getIdGroupe() != idGroupe)
+                    .flatMap(g -> g.getEleves().stream())
+                    .anyMatch(u -> u.getId() == idUser);
+
+            if (!dejaAssigne) {
+                groupeDao.addEleve(idGroupe, idUser);
+            }
+
         } else if ("remove".equals(action)) {
             groupeDao.removeEleve(idGroupe, Integer.parseInt(request.getParameter("idUser")));
         } else if ("rename".equals(action)) {
@@ -1733,18 +1696,29 @@ public class HomeController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        HttpSession session = request.getSession(false);
+    	HttpSession session = request.getSession(false);
+        User user = (User) request.getSession().getAttribute("user");
+       
         if (session == null || session.getAttribute("user") == null) {
-            request.getRequestDispatcher("/WEB-INF/jsp/index.jsp").forward(request, response);
-            return;
+        	request.getRequestDispatcher("/WEB-INF/jsp/index.jsp").forward(request, response);
+        	return;
         }
-
-        User user = (User) session.getAttribute("user");
+        
         Role role = user.getRole();
         request.setAttribute("roleName", role != null ? role.getName() : "");
-
-        // Enseignant connecté pendant une séance en cours → rediriger directement vers l'appel
+        
+        if (role == null) {
+        	User admin = userDao.getByRole(Role.ADMIN.getId());
+        	
+        	if (admin != null) {
+	        	String mailAdmin = admin.getMail();
+	        	
+	        	request.setAttribute("adminEmail", mailAdmin);
+        	} 
+        }
+        
+        
+        // Enseignant connecté pendant une séance en cours donc rediriger directement vers l'appel
         if (role == Role.ENSEIGNANT && !"true".equals(request.getParameter("noredirect"))) {
             try {
                 LocalDateTime now = LocalDateTime.now();
@@ -1786,12 +1760,11 @@ public class HomeController extends HttpServlet {
         long justifPending = pw.stream()
             .filter(p -> p.getJustificatif().getValidation() == StatutValidation.EN_COURS_DE_VALIDATION)
             .count();
-        req.setAttribute("nbJustifEnAttente", justifPending);
-
         List<Justificatif> decls = justificatifDao.listAllDeclarations();
         long declPending = decls.stream()
             .filter(d -> d.getValidation() == StatutValidation.EN_COURS_DE_VALIDATION)
             .count();
+        req.setAttribute("nbJustifEnAttente", justifPending + declPending);
         req.setAttribute("nbDeclEnAttente", declPending);
     }
 
@@ -1802,12 +1775,11 @@ public class HomeController extends HttpServlet {
         long justifPending = pw.stream()
             .filter(p -> p.getJustificatif().getValidation() == StatutValidation.EN_COURS_DE_VALIDATION)
             .count();
-        req.setAttribute("nbJustifEnAttente", justifPending);
-
         List<Justificatif> decls = justificatifDao.listAllDeclarations();
         long declPending = decls.stream()
             .filter(d -> d.getValidation() == StatutValidation.EN_COURS_DE_VALIDATION)
             .count();
+        req.setAttribute("nbJustifEnAttente", justifPending + declPending);
         req.setAttribute("nbDeclEnAttente", declPending);
     }
 
@@ -1865,7 +1837,9 @@ package miage.controler;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -1887,8 +1861,10 @@ import javax.servlet.http.Part;
 import miage.dao.JustificatifDao;
 import miage.dao.PresenceDao;
 import miage.dao.SeanceDao;
+import miage.dao.UserDao;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
+import miage.metier.Role;
 import miage.metier.Seance;
 import miage.metier.StatutPresence;
 import miage.metier.StatutValidation;
@@ -1902,16 +1878,14 @@ public class JustificatifController extends HttpServlet {
     private final PresenceDao     presenceDao     = new PresenceDao();
     private final JustificatifDao justificatifDao = new JustificatifDao();
     private final SeanceDao       seanceDao       = new SeanceDao();
+    private final EmailService emailService = new EmailService();
+    private final UserDao userDao = new UserDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User user = (User) session.getAttribute("user");
+        
+        User user = (User) request.getSession().getAttribute("user");
 
         List<Presence> allPresencesUnfiltered = presenceDao.listByEtudiant(user).stream()
             .filter(p -> p.getStatut() == StatutPresence.ABSENT || p.getStatut() == StatutPresence.EN_RETARD)
@@ -1965,6 +1939,7 @@ public class JustificatifController extends HttpServlet {
 
         Map<String, List<Presence>> presencesParMois = new LinkedHashMap<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("LLLL yyyy", Locale.FRANCE);
+        List<Presence> presenceAbsents = new ArrayList<>();
         for (Presence p : presences) {
             String moisannee = "Inconnu";
             if (p.getSeance() != null && p.getSeance().getHeureDebut() != null) {
@@ -1972,7 +1947,13 @@ public class JustificatifController extends HttpServlet {
                 moisannee = moisannee.substring(0, 1).toUpperCase() + moisannee.substring(1);
             }
             presencesParMois.computeIfAbsent(moisannee, k -> new ArrayList<>()).add(p);
+            
+            if (p.getStatut() == StatutPresence.ABSENT) {
+            	presenceAbsents.add(p);
+            }
         }
+        
+        
 
         List<Justificatif> declarations = justificatifDao.listDeclarationsByEtudiant(user);
 
@@ -1987,7 +1968,7 @@ public class JustificatifController extends HttpServlet {
         request.setAttribute("filterYear", targetYear);
 
         request.setAttribute("presencesParMois", presencesParMois);
-        request.setAttribute("presences", presences); // Keep for backwards compatibility or easy checks
+        request.setAttribute("presences", presenceAbsents); // Keep for backwards compatibility or easy checks
         request.setAttribute("declarations", declarations);
         request.setAttribute("seancesAVenir", seancesAVenir);
         request.getRequestDispatcher("/WEB-INF/jsp/justificatif.jsp").forward(request, response);
@@ -1996,12 +1977,8 @@ public class JustificatifController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession httpSession = request.getSession(false);
-        if (httpSession == null || httpSession.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User user = (User) httpSession.getAttribute("user");
+
+        User user = (User) request.getSession().getAttribute("user");
         String action = request.getParameter("action");
 
         if ("demande".equals(action)) {
@@ -2016,6 +1993,13 @@ public class JustificatifController extends HttpServlet {
             // Upload justificatif for an existing absence
             handleUploadJustificatif(request, user);
         }
+        
+        /* Send email to scolarite */       
+        int idRole = Role.SCOLARITE.getId();
+        User scolarite = userDao.getByRole(idRole);
+        String toEmail = scolarite.getMail();
+        // TODO : change the sender email to the noreply email
+        emailService.sendNotificationScolariteJustificatif("emailToChange@ut-capitole.fr", toEmail);
 
         response.sendRedirect(request.getContextPath() + "/justificatif");
     }
@@ -2031,13 +2015,12 @@ public class JustificatifController extends HttpServlet {
         LocalDateTime dateDebut = LocalDateTime.parse(dateDebutStr);
         LocalDateTime dateFin   = LocalDateTime.parse(dateFinStr);
 
-        byte[] bytes = null; String nomFichier = null;
         Part filePart = request.getPart("fichierPdf");
-        if (filePart != null && filePart.getSize() > 0) {
-            bytes = readBytes(filePart.getInputStream());
-            nomFichier = filePart.getSubmittedFileName();
-            if (nomFichier == null || nomFichier.isEmpty()) nomFichier = "justificatif.pdf";
-        }
+        if (filePart == null || filePart.getSize() == 0) return; // fichier obligatoire
+        byte[] bytes = readBytes(filePart.getInputStream());
+        String nomFichier = filePart.getSubmittedFileName();
+        if (nomFichier == null || nomFichier.isEmpty()) nomFichier = "justificatif.pdf";
+
         Justificatif j = new Justificatif(user, dateDebut, dateFin,
             (motif != null && !motif.trim().isEmpty()) ? motif.trim() : null, bytes, nomFichier);
         justificatifDao.create(j);
@@ -2053,13 +2036,11 @@ public class JustificatifController extends HttpServlet {
         Seance seance = seanceDao.read(Integer.parseInt(idSeanceStr));
         if (seance == null || seance.getHeureDebut() == null) return;
 
-        byte[] bytes = null; String nomFichier = null;
         Part filePart = request.getPart("fichierPdf");
-        if (filePart != null && filePart.getSize() > 0) {
-            bytes = readBytes(filePart.getInputStream());
-            nomFichier = filePart.getSubmittedFileName();
-            if (nomFichier == null || nomFichier.isEmpty()) nomFichier = "justificatif.pdf";
-        }
+        if (filePart == null || filePart.getSize() == 0) return; // fichier obligatoire
+        byte[] bytes = readBytes(filePart.getInputStream());
+        String nomFichier = filePart.getSubmittedFileName();
+        if (nomFichier == null || nomFichier.isEmpty()) nomFichier = "justificatif.pdf";
 
         LocalDateTime fin = seance.getHeureFin() != null
                 ? seance.getHeureFin() : seance.getHeureDebut().plusHours(2);
@@ -2153,12 +2134,7 @@ public class JustificatifPdfServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("user") == null) {
-            response.sendRedirect(request.getContextPath() + "/connection");
-            return;
-        }
-        User user = (User) session.getAttribute("user");
+        User user = (User) request.getSession().getAttribute("user");
 
         String idParam = request.getParameter("id");
         if (idParam == null) {
@@ -2211,10 +2187,11 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import miage.dao.ClasseDao;
+import miage.dao.GroupeDao;
 import miage.dao.SeanceDao;
 import miage.dao.UserDao;
 import miage.metier.Role;
-import miage.metier.Seance;
 import miage.metier.User;
 
 @WebServlet(name = "ListingFormController", urlPatterns = "/scolarite/listing")
@@ -2222,27 +2199,20 @@ public class ListingFormController extends HttpServlet {
 
     private final UserDao userDao = new UserDao();
     private final SeanceDao seanceDao = new SeanceDao();
+    private final ClasseDao classeDao = new ClasseDao();
+    private final GroupeDao groupeDao = new GroupeDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
-        User user = (User) request.getSession().getAttribute("user");
-        if (user == null || user.getRole() != Role.SCOLARITE) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Accès réservé à la scolarité.");
-            return;
-        }
-
         List<User> students = userDao.list().stream()
                 .filter(u -> u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA)
+                .sorted(java.util.Comparator.comparing(User::getNom).thenComparing(User::getPrenom))
                 .collect(Collectors.toList());
-        
+
         List<String> cours = seanceDao.list().stream()
-                // 1. Sécurité : On ne garde que les séances qui ont un cours
                 .filter(s -> s.getCours() != null)
-                // 2. Mapping : On applique la fonction en spécifiant le type de retour attendu (String)
                 .<String>map(s -> s.getCours().getNomCours())
-                // 3. Nettoyage : On vire les chaînes nulles ou vides
                 .filter(name -> name != null && !name.trim().isEmpty())
                 .distinct()
                 .sorted()
@@ -2250,6 +2220,8 @@ public class ListingFormController extends HttpServlet {
 
         request.setAttribute("etudiants", students);
         request.setAttribute("cours", cours);
+        request.setAttribute("classes", classeDao.list());
+        request.setAttribute("groupes", groupeDao.list());
 
         this.getServletContext().getRequestDispatcher("/WEB-INF/jsp/pdfForm.jsp").forward(request, response);
     }
@@ -2267,7 +2239,13 @@ package miage.controler;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -2285,7 +2263,9 @@ import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
 
+import miage.dao.ClasseDao;
 import miage.dao.PresenceDao;
+import miage.metier.Classe;
 import miage.metier.Cours;
 import miage.metier.Presence;
 import miage.metier.Role;
@@ -2296,81 +2276,112 @@ import miage.metier.User;
 public class PdfListingController extends HttpServlet {
 
     private final PresenceDao presenceDao = new PresenceDao();
+    private final ClasseDao classeDao = new ClasseDao();
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
-        User user = (User) request.getSession().getAttribute("user");
-        if (user == null || user.getRole() != Role.SCOLARITE) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Accès réservé à la scolarité.");
-            return;
-        }
+        // --- Période ---
+        String debutStr = request.getParameter("dateDebut");
+        String finStr   = request.getParameter("dateFin");
+        LocalDateTime debut = (debutStr != null && !debutStr.isEmpty())
+                ? LocalDateTime.parse(debutStr + "T00:00:00")
+                : LocalDateTime.now().withDayOfMonth(1).withHour(0).withMinute(0).withSecond(0);
+        LocalDateTime fin = (finStr != null && !finStr.isEmpty())
+                ? LocalDateTime.parse(finStr + "T23:59:59")
+                : LocalDateTime.now().withHour(23).withMinute(59).withSecond(59);
 
-        int year;
-        int month;
-        try {
-            year  = Integer.parseInt(request.getParameter("year"));
-            month = Integer.parseInt(request.getParameter("month"));
-        } catch (Exception e) {
-            year  = LocalDateTime.now().getYear();
-            month = LocalDateTime.now().getMonthValue();
-        }
+        // --- Filtres optionnels ---
+        String[] idsEtudiant = request.getParameterValues("idEtudiant");
+        Set<String> etudiantIds = (idsEtudiant != null && idsEtudiant.length > 0)
+            ? new HashSet<>(Arrays.asList(idsEtudiant))
+            : null;
+        String classeFiltre = param(request, "idClasse");
+        String groupeFiltre = param(request, "idGroupe");
+        String coursFiltre  = param(request, "nomCours");
 
+        // --- Calcul classe par étudiant ---
+        Map<Integer, String> classeParEtudiant = buildClasseMap();
+
+        // --- Récupération + filtrage ---
+        List<Presence> presences = presenceDao.listByRoleAndPeriod(Role.ELEVEFA, debut, fin)
+            .stream()
+            .filter(p -> {
+                User e = p.getEtudiant();
+                if (etudiantIds != null && !etudiantIds.contains(String.valueOf(e.getId()))) return false;
+                if (classeFiltre != null) {
+                    String classeEtudiant = classeParEtudiant.getOrDefault(e.getId(), "");
+                    if (!classeEtudiant.equalsIgnoreCase(classeFiltre)) return false;
+                }
+                if (groupeFiltre != null) {
+                    String grpId = String.valueOf(groupeFiltre);
+                    boolean inGroupe = p.getSeance() != null
+                        && p.getSeance().getGroupes() != null
+                        && p.getSeance().getGroupes().stream()
+                            .anyMatch(g -> String.valueOf(g.getIdGroupe()).equals(grpId));
+                    if (!inGroupe) return false;
+                }
+                if (coursFiltre != null && p.getSeance() != null && p.getSeance().getCours() != null) {
+                    if (!p.getSeance().getCours().getNomCours().toLowerCase().contains(coursFiltre.toLowerCase()))
+                        return false;
+                }
+                return true;
+            })
+            .collect(Collectors.toList());
+
+        // --- Nom du fichier ---
+        DateTimeFormatter fileFmt = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         response.setContentType("application/pdf");
         response.setHeader("Content-Disposition",
-            "attachment; filename=\"listing_presence_alternants_" + year + "_" + String.format("%02d", month) + ".pdf\"");
+            "attachment; filename=\"listing_presence_" + debut.format(fileFmt) + "_" + fin.format(fileFmt) + ".pdf\"");
 
         try {
             Document document = new Document();
             PdfWriter.getInstance(document, response.getOutputStream());
             document.open();
 
-            Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16);
+            Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 14);
+            DateTimeFormatter labelFmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             Paragraph title = new Paragraph(
-                "Listing mensuel de présence des alternants (FCV2A) - "
-                + String.format("%02d", month) + "/" + year, titleFont);
+                "Listing de présence des alternants (FCV2A)\nDu " + debut.format(labelFmt) + " au " + fin.format(labelFmt),
+                titleFont);
             title.setAlignment(Element.ALIGN_CENTER);
             title.setSpacingAfter(20);
             document.add(title);
 
-            List<Presence> presences = presenceDao.listByRoleAndMonth(Role.ELEVEFA, year, month);
-
             if (presences.isEmpty()) {
-                document.add(new Paragraph("Aucune présence enregistrée pour les alternants ce mois-ci."));
+                document.add(new Paragraph("Aucune présence enregistrée pour cette période."));
             } else {
-                PdfPTable table = new PdfPTable(6);
+                PdfPTable table = new PdfPTable(8);
                 table.setWidthPercentage(100);
-                table.setWidths(new float[]{2f, 2f, 2f, 2f, 2f, 2f});
+                table.setWidths(new float[]{1.8f, 1.8f, 2.2f, 2.5f, 2.5f, 2f, 1.5f, 2f});
 
-                String[] headers = {"Nom", "Prénom", "Cours", "Date", "Statut", "Annotation"};
-                Font headerFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12);
-                for (String header : headers) {
-                    PdfPCell cell = new PdfPCell(new Phrase(header, headerFont));
+                Font headerFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10);
+                for (String h : new String[]{"Nom", "Prénom", "Email", "Classe", "Cours", "Date", "Statut", "Annotation"}) {
+                    PdfPCell cell = new PdfPCell(new Phrase(h, headerFont));
                     cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                     table.addCell(cell);
                 }
 
                 DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-                Font rowFont = FontFactory.getFont(FontFactory.HELVETICA, 11);
+                Font rowFont = FontFactory.getFont(FontFactory.HELVETICA, 9);
 
                 for (Presence p : presences) {
-                	Seance seance = p.getSeance();
-                	String nomCours = "";
-                	
-                	if (seance != null) {
-                		Cours coursComplet = seance.getCours();
-                		
-                		if (coursComplet != null) {
-                			nomCours = coursComplet.getNomCours();
-                		}
-                	}
-                	
+                    User e = p.getEtudiant();
+                    Seance seance = p.getSeance();
+                    String nomCours = "";
+                    if (seance != null && seance.getCours() != null)
+                        nomCours = seance.getCours().getNomCours();
+                    String dateStr = (seance != null && seance.getHeureDebut() != null)
+                        ? seance.getHeureDebut().format(dtf) : "";
+                    String classeNom = classeParEtudiant.getOrDefault(e.getId(), "—");
 
-                    table.addCell(new Phrase(p.getEtudiant().getNom(), rowFont));
-                    table.addCell(new Phrase(p.getEtudiant().getPrenom(), rowFont));
+                    table.addCell(new Phrase(e.getNom() != null ? e.getNom() : "", rowFont));
+                    table.addCell(new Phrase(e.getPrenom() != null ? e.getPrenom() : "", rowFont));
+                    table.addCell(new Phrase(e.getMail() != null ? e.getMail() : "", rowFont));
+                    table.addCell(new Phrase(classeNom, rowFont));
                     table.addCell(new Phrase(nomCours, rowFont));
-                    table.addCell(new Phrase(p.getSeance().getHeureDebut().format(dtf), rowFont));
+                    table.addCell(new Phrase(dateStr, rowFont));
                     table.addCell(new Phrase(p.getStatut() != null ? p.getStatut().toString() : "", rowFont));
                     table.addCell(new Phrase(p.getAnnotation() != null ? p.getAnnotation() : "", rowFont));
                 }
@@ -2383,6 +2394,21 @@ public class PdfListingController extends HttpServlet {
             e.printStackTrace();
             throw new ServletException("Erreur lors de la génération du PDF", e);
         }
+    }
+
+    private String param(HttpServletRequest req, String name) {
+        String v = req.getParameter(name);
+        return (v != null && !v.trim().isEmpty()) ? v.trim() : null;
+    }
+
+    private Map<Integer, String> buildClasseMap() {
+        Map<Integer, String> map = new HashMap<>();
+        for (Classe c : classeDao.list()) {
+            for (User e : c.getEleves()) {
+                map.put(e.getId(), c.getNomClasse());
+            }
+        }
+        return map;
     }
 }
 ```
@@ -2425,8 +2451,9 @@ public class ResetPasswordController extends HttpServlet {
 
     	if (resetToken == null || resetToken.isUsed() 
     	        || resetToken.getExpiresAt().isBefore(LocalDateTime.now())) {
-    	    request.setAttribute("error", "Lien invalide ou expiré.");
-    	    request.getRequestDispatcher("/WEB-INF/jsp/error.jsp").forward(request, response);
+    	    RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/informations.jsp");
+            request.setAttribute("title", "Modification du Mot de Passe");
+            request.setAttribute("titleInfo", "Erreur lors de la modification du mot de passe. Votre lien n'est plus valide.");
     	    return;
     	}
 
@@ -2467,7 +2494,10 @@ public class ResetPasswordController extends HttpServlet {
 
         if (resetToken == null || resetToken.isUsed()
                 || resetToken.getExpiresAt().isBefore(LocalDateTime.now())) {
-            response.sendRedirect("/error.jsp");
+        	// New password 
+            RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/informations.jsp");
+            request.setAttribute("title", "Modification du Mot de Passe");
+            request.setAttribute("titleInfo", "Erreur lors de la modification du mot de passe. Votre lien n'est plus valide.");
             return;
         }
 
@@ -2478,10 +2508,11 @@ public class ResetPasswordController extends HttpServlet {
         resetToken.setUsed(true); // token invalid
         tokenDao.update(resetToken);
         
-        response.setContentType("text/html");
-        response.getWriter().write(
-            "<h3>Mot de passe modifié!</h3>"
-        );
+        // New password 
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/informations.jsp");
+        request.setAttribute("title", "Modification du Mot de Passe");
+        request.setAttribute("titleInfo", "Mot de Passe modifié avec succès!");
+        dispatcher.forward(request, response);
     }
 }
 ```
@@ -2515,6 +2546,7 @@ import miage.dao.CoursDao;
 import miage.dao.GroupeDao;
 import miage.dao.HibernateUtil;
 import miage.dao.SeanceDao;
+import miage.dao.UserDao;
 import miage.metier.Classe;
 import miage.metier.Cours;
 import miage.metier.Groupe;
@@ -2531,20 +2563,15 @@ public class SeanceController extends HttpServlet {
     private final ClasseDao classeDao = new ClasseDao();
     private final GroupeDao groupeDao = new GroupeDao();
     private final CoursDao coursDao = new CoursDao();
+    private final UserDao userDao = new UserDao();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
+    	
+        User user = (User) request.getSession().getAttribute("user");
 
-        // L'étudiant n'a pas accès à la liste globale des séances
-        if (isEleve(user)) {
-            response.sendRedirect(request.getContextPath() + "/home");
-            return;
-        }
-
-        boolean readOnly = user.getRole() == Role.SCOLARITE;
+        boolean readOnly = user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE;
         request.setAttribute("readOnly", readOnly);
 
         List<Seance> seancesAffichees;
@@ -2572,7 +2599,7 @@ public class SeanceController extends HttpServlet {
         request.setAttribute("seances", seancesAffichees);
         request.setAttribute("classes", classeDao.list());
         request.setAttribute("groupes", groupeDao.list());
-        request.setAttribute("utilisateurs", listUsers());
+        request.setAttribute("utilisateurs", userDao.list());
         request.setAttribute("cours", coursAffiches);
         
         request.getRequestDispatcher("/WEB-INF/jsp/seances.jsp").forward(request, response);
@@ -2581,10 +2608,10 @@ public class SeanceController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        User user = authenticated(request, response);
-        if (user == null) return;
-
-        if (user.getRole() != Role.ADMIN && user.getRole() != Role.ENSEIGNANT) {
+        User user = (User) request.getSession().getAttribute("user");
+        
+        // Only if ENSEIGNANT
+        if (user.getRole() != Role.ADMIN && user.getRole() != Role.SCOLARITE) {
             response.sendRedirect(request.getContextPath() + "/seances");
             return;
         }
@@ -2598,7 +2625,7 @@ public class SeanceController extends HttpServlet {
 
             String idEnseignant = request.getParameter("idEnseignant");
             if (idEnseignant != null && !idEnseignant.isEmpty())
-                s.setEnseignant(getUser(Integer.parseInt(idEnseignant)));
+                s.setEnseignant(userDao.getUser(Integer.parseInt(idEnseignant)));
 
             String idCours = request.getParameter("idCours");
             if (idCours != null && !idCours.isEmpty()) {
@@ -2645,37 +2672,6 @@ public class SeanceController extends HttpServlet {
     private LocalDateTime parseDateTime(String v) {
         if (v == null || v.isEmpty()) return null;
         return LocalDateTime.parse(v.length() == 16 ? v : v.substring(0, 16), FMT);
-    }
-
-    private List<User> listUsers() {
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            session.beginTransaction();
-            List<User> r = session.createQuery("FROM User", User.class).list();
-            session.getTransaction().commit();
-            return r;
-        }
-    }
-
-    private User getUser(int id) {
-        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
-            session.beginTransaction();
-            User u = session.get(User.class, id);
-            session.getTransaction().commit();
-            return u;
-        }
-    }
-
-    private User authenticated(HttpServletRequest req, HttpServletResponse res) throws IOException {
-        HttpSession s = req.getSession(false);
-        if (s == null || s.getAttribute("user") == null) {
-            res.sendRedirect(req.getContextPath() + "/connection");
-            return null;
-        }
-        return (User) s.getAttribute("user");
-    }
-
-    private boolean isEleve(User u) {
-        return u.getRole() == Role.ELEVEFI || u.getRole() == Role.ELEVEFA;
     }
 }
 ```
@@ -2773,7 +2769,6 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
 
 import miage.dao.UserDao;
 import miage.metier.Role;
@@ -2788,15 +2783,6 @@ public class UserController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-    	
-		 HttpSession s = request.getSession(true);
-		 User u = (User) s.getAttribute("user");
-        
-		 if (u == null || u.getRole() != Role.ADMIN) {
-            request.getRequestDispatcher("/WEB-INF/jsp/unauthorized.jsp").forward(request, response);
-            return;
-        }
-        // Can only access if adm!n
         request.setAttribute("utilisateurs", userDao.list());
         request.setAttribute("roles", Role.values());
         request.getRequestDispatcher("/WEB-INF/jsp/utilisateurs.jsp").forward(request, response);
@@ -2969,6 +2955,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Date;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 import javax.imageio.ImageIO;
 import javax.servlet.RequestDispatcher;
@@ -3000,11 +2988,6 @@ public class UserProfileController extends HttpServlet {
 		
 		HttpSession session = request.getSession();
 		User user = (User) session.getAttribute("user");
-		
-		if (user == null) {
-			response.sendRedirect(request.getContextPath() + "/connection");
-			return;
-		}
 		
 		request.setAttribute("user", user);
 		
@@ -3042,7 +3025,23 @@ public class UserProfileController extends HttpServlet {
 			}
 
 			String errorMessage = null;
+			
+			/* Check the dateNaissance field */
+			if (dateStr == null || dateStr.trim().isEmpty()) {
+				errorMessage = "La date est invalide.";
+		    }
+			try {
+		        LocalDate birthDate = LocalDate.parse(dateStr);
+		        LocalDate today = LocalDate.now();
 
+		        if (birthDate.isAfter(today)) {
+		        	errorMessage = "La date est invalide.";
+		        }
+		    } catch (DateTimeParseException e) {
+		        errorMessage = "La date est invalide.";
+		    }
+			
+			/* Check the email */
 			if (mail == null || mail.isEmpty() || !EmailService.isAValidEmail(mail)) {
 				errorMessage = "L'email est invalide !";
 			} else {
@@ -3051,12 +3050,13 @@ public class UserProfileController extends HttpServlet {
 					errorMessage = "L'utilisateur existe déjà !";
 				}
 			}
-
-if (errorMessage == null && newPassword != null && !newPassword.isEmpty()) {
-			if (newPassword.length() < 8) {
-				errorMessage = "Le mot de passe doit faire 8 caractères !";
-			} else if (confirmPassword == null || !newPassword.equals(confirmPassword)) {
-				errorMessage = "Les deux mots de passe ne correspondent pas !";
+			
+			/* Check the password */
+			if (errorMessage == null && newPassword != null && !newPassword.isEmpty()) {
+				if (newPassword.length() < 8) {
+					errorMessage = "Le mot de passe doit faire 8 caractères !";
+				} else if (confirmPassword == null || !newPassword.equals(confirmPassword)) {
+					errorMessage = "Les deux mots de passe ne correspondent pas !";
 				}
 			}
 
@@ -3072,9 +3072,7 @@ if (errorMessage == null && newPassword != null && !newPassword.isEmpty()) {
 			persistedUser.setNom(nom);
 			persistedUser.setMail(mail);
 
-			if (dateStr != null && !dateStr.isEmpty()) {
-				persistedUser.setDateNaissance(Date.valueOf(dateStr));
-			}
+			persistedUser.setDateNaissance(Date.valueOf(dateStr));
 
 			if (newPassword != null && !newPassword.isEmpty()) {
 				persistedUser.setMdp(Hash.hash(newPassword));
@@ -3151,6 +3149,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Date;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 import javax.imageio.ImageIO;
 import javax.servlet.RequestDispatcher;
@@ -3199,7 +3199,7 @@ public class UserRegistrationController extends HttpServlet {
 		String prenom = request.getParameter("prenom");
 		String nom = request.getParameter("nom");
 		String email = request.getParameter("email");
-		String dateN = request.getParameter("birthdate");
+		String dateStr = request.getParameter("birthdate");
 		String pwd = request.getParameter("pwd");
 		
 		// Récupérer et compresser image
@@ -3213,11 +3213,28 @@ public class UserRegistrationController extends HttpServlet {
 			picture = compressImage(originalPicture);
 		}
 		
-		// Convert String to Date
-		Date realDateN = Date.valueOf(dateN);
+	
+		/* Check the dateNaissance field */
+
+		if (dateStr == null || dateStr.trim().isEmpty()) {
+			wrongMessage = "La date est invalide.";
+	    }
+		Date realDateN = null;
+		try {
+			// Convert String to Date
+			LocalDate birthDate = LocalDate.parse(dateStr);
+	        LocalDate today = LocalDate.now();
+
+	        if (birthDate.isAfter(today)) {
+	        	wrongMessage = "La date est invalide.";
+	        } else {
+	        	realDateN = Date.valueOf(dateStr);
+	        }
+	    } catch (DateTimeParseException e) {
+	    	wrongMessage = "La date est invalide.";
+	    }
 		
-		// Create User
-		User user = new User(prenom, nom, email, picture, pwd, realDateN);
+		
 		User existingUser = userDao.getByEmail(email);
 		
 		if (pwd.length() < 8) {
@@ -3239,6 +3256,8 @@ public class UserRegistrationController extends HttpServlet {
 			return;
 		}
 		
+		// Create User
+		User user = new User(prenom, nom, email, picture, pwd, realDateN);
 		userDao.create(user);
 		s.setAttribute("user", user);
 		response.sendRedirect(request.getContextPath() + "/home");
@@ -3540,7 +3559,14 @@ public class CoursDao {
 ```java
 package miage.dao;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
+
+import miage.metier.Classe;
 import miage.metier.Groupe;
 import miage.metier.User;
 import org.hibernate.Session;
@@ -3588,10 +3614,17 @@ public class GroupeDao {
     public List<Groupe> list() {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
+
             List<Groupe> result = session.createQuery(
-                "SELECT g FROM Groupe g LEFT JOIN FETCH g.classe LEFT JOIN FETCH g.eleves",
+                "FROM Groupe g ORDER BY g.classe.idClasse, g.nomGroupe",
                 Groupe.class
             ).list();
+
+            if (!result.isEmpty()) {
+                session.createQuery("FROM Classe c", Classe.class).list();
+                session.createQuery("FROM User e", User.class).list();
+            }
+
             session.getTransaction().commit();
             return result;
         }
@@ -3600,16 +3633,23 @@ public class GroupeDao {
     public List<Groupe> listByClasse(int idClasse) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
+
             List<Groupe> result = session.createQuery(
-                "SELECT g FROM Groupe g LEFT JOIN FETCH g.classe LEFT JOIN FETCH g.eleves WHERE g.classe.idClasse = :idClasse",
+                "FROM Groupe g WHERE g.classe.idClasse = :idClasse ORDER BY g.classe.idClasse, g.nomGroupe",
                 Groupe.class
             ).setParameter("idClasse", idClasse).list();
+
+            if (!result.isEmpty()) {
+                session.createQuery(
+                    "FROM User e WHERE e IN (SELECT ge FROM Groupe g JOIN g.eleves ge WHERE g.classe.idClasse = :idClasse)",
+                    User.class
+                ).setParameter("idClasse", idClasse).list();
+            }
+
             session.getTransaction().commit();
             return result;
         }
-    }
-
-    public void addEleve(int idGroupe, int idUser) {
+    }    public void addEleve(int idGroupe, int idUser) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             Transaction t = session.beginTransaction();
             Groupe groupe = session.get(Groupe.class, idGroupe);
@@ -3632,6 +3672,19 @@ public class GroupeDao {
             t.commit();
         }
     }
+
+    public List<Groupe> readByClasse(int idClasse) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            Transaction t = session.beginTransaction();
+            List<Groupe> groupes = session
+                    .createQuery("FROM Groupe g WHERE g.classe.idClasse = :idClasse", Groupe.class)
+                    .setParameter("idClasse", idClasse)
+                    .getResultList();
+            t.commit();
+            return groupes;
+        }
+    }
+    
 }
 ```
 
@@ -3812,13 +3865,17 @@ public class JustificatifDao {
 ```java
 package miage.dao;
 
+import java.time.LocalDateTime;
 import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+
+import miage.metier.Cours;
 import miage.metier.Presence;
 import miage.metier.Seance;
 import miage.metier.StatutValidation;
 import miage.metier.User;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
 
 public class PresenceDao {
 
@@ -3892,6 +3949,33 @@ public class PresenceDao {
         }
     }
 
+    public List<Presence> listByCoursBeforeSeance(Seance seance) {
+        if (seance == null || seance.getCours() == null || seance.getHeureDebut() == null) {
+            return java.util.Collections.emptyList();
+        }
+
+        Cours cours = seance.getCours();
+        LocalDateTime dateLimite = seance.getHeureDebut();
+
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<Presence> result = session.createQuery(
+                "SELECT DISTINCT p FROM Presence p " +
+                "LEFT JOIN FETCH p.etudiant " +
+                "LEFT JOIN FETCH p.seance " +
+                "LEFT JOIN FETCH p.justificatif " +
+                "WHERE p.seance.cours = :cours AND p.seance.heureDebut < :dateLimite " +
+                "ORDER BY p.etudiant.nom, p.etudiant.prenom, p.seance.heureDebut",
+                Presence.class
+            )
+            .setParameter("cours", cours)
+            .setParameter("dateLimite", dateLimite)
+            .list();
+            session.getTransaction().commit();
+            return result;
+        }
+    }
+
     public List<Presence> listByRoleAndMonth(miage.metier.Role role, int year, int month) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
             session.beginTransaction();
@@ -3904,6 +3988,29 @@ public class PresenceDao {
             .setParameter("role", role)
             .setParameter("year", year)
             .setParameter("month", month)
+            .list();
+            session.getTransaction().commit();
+            return result;
+        }
+    }
+
+    public List<Presence> listByRoleAndPeriod(miage.metier.Role role, LocalDateTime debut, LocalDateTime fin) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<Presence> result = session.createQuery(
+                "SELECT DISTINCT p FROM Presence p " +
+                "LEFT JOIN FETCH p.etudiant " +
+                "LEFT JOIN FETCH p.seance s " +
+                "LEFT JOIN FETCH s.cours " +
+                "LEFT JOIN FETCH p.justificatif " +
+                "WHERE p.etudiant.role = :role " +
+                "AND s.heureDebut >= :debut AND s.heureDebut <= :fin " +
+                "ORDER BY p.etudiant.nom, p.etudiant.prenom, s.heureDebut",
+                Presence.class
+            )
+            .setParameter("role", role)
+            .setParameter("debut", debut)
+            .setParameter("fin", fin)
             .list();
             session.getTransaction().commit();
             return result;
@@ -4204,6 +4311,18 @@ public class UserDao {
             return results.isEmpty() ? null : results.get(0);
         }
     }
+    
+    public User getByRole(int role) {
+        try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
+            session.beginTransaction();
+            List<User> results = session.createQuery("FROM User WHERE role = :role", User.class)
+                                        .setParameter("role", role)
+                                        .setMaxResults(1)
+                                        .list();
+            session.getTransaction().commit();
+            return results.isEmpty() ? null : results.get(0);
+        }
+    }
 
 	public User getUser(int userId) {
         try (Session session = HibernateUtil.getSessionFactory().getCurrentSession()) {
@@ -4381,9 +4500,9 @@ public class DataSeeder implements ServletContextListener {
                 u("Marine",    "Vidal",     "marine.vidal@etu.univ-tlse1.fr",      Role.ELEVEFA, "2000-08-26", "Demi Wilkinson.jpg", sce),
                 u("Clément",   "Guerin",    "clement.guerin@etu.univ-tlse1.fr",    Role.ELEVEFA, "2001-01-15", "Billie Wright.jpg", sce),
                 u("Mathilde",  "Léger",     "mathilde.leger@etu.univ-tlse1.fr",    Role.ELEVEFA, "2000-04-03", "Elena Owens.jpg", sce),
-                u("Adrien",    "Roy",       "adrien.roy@etu.univ-tlse1.fr",        Role.ELEVEFA, "2001-06-28", "Courtney Turner.jpg", sce), // Fallback image
+                u("Adrien",    "Roy",       "adrien.roy@etu.univ-tlse1.fr",        Role.ELEVEFA, "2001-06-28", "Courtney Turner.jpg", sce),
                 u("Elisa",     "Aumont",    "elisa.aumont@etu.univ-tlse1.fr",      Role.ELEVEFA, "2000-03-07", "Elisa Nishikawa.jpg", sce),
-                u("Florian",   "Boucher",   "florian.boucher@etu.univ-tlse1.fr",   Role.ELEVEFA, "2001-09-22", "Erica Wyatt.jpg", sce), // Fallback image
+                u("Florian",   "Boucher",   "florian.boucher@etu.univ-tlse1.fr",   Role.ELEVEFA, "2001-09-22", "Erica Wyatt.jpg", sce),
             };
             for (User usr : iisFI) s.save(usr);
             for (User usr : iisFA) s.save(usr);
@@ -4436,7 +4555,6 @@ public class DataSeeder implements ServletContextListener {
             System.out.println("[DataSeeder] OK — UT Capitole MIAGE : Base de données richement provisionnée avec des superpositions temporelles.");
         } catch (Exception e) {
             System.err.println("[DataSeeder] Erreur : " + e.getMessage());
-            e.printStackTrace();
         }
     }
 
@@ -4445,49 +4563,34 @@ public class DataSeeder implements ServletContextListener {
 
     // ── helpers pour l'emploi du temps ────────────────────────────────────────
 
-    private void genererEmploiDuTemps(Session s, Cours archSI, Cours gpAgile, Cours bddAdv, Cours ia, 
+    private void genererEmploiDuTemps(Session s, Cours archSI, Cours gpAgile, Cours bddAdv, Cours ia,
                                       Cours droitNum, Cours devops, Cours siEnt, Cours condChgt,
                                       User dupre, User barrere, User berger, User morel, User garcia,
                                       Classe classIPM, Classe classIDA, Classe classIIS,
-                                      Groupe ipmTD1, Groupe ipmTD2, Groupe idaTD1, Groupe idaTD2, 
+                                      Groupe ipmTD1, Groupe ipmTD2, Groupe idaTD1, Groupe idaTD2,
                                       Groupe iisTD1, Groupe iisTD2) {
 
-        // Lundi de la Semaine 15 (06 Avril 2026)
         LocalDate startDate = LocalDate.of(2026, 4, 6);
 
-        // On génère 9 semaines complètes de cours
         for (int w = 0; w < 9; w++) {
             LocalDate mon = startDate.plusWeeks(w);
 
-            // -- Jours Fériés à skip en France en 2026 (Lundi de Pâques)
             if (!mon.equals(LocalDate.of(2026, 4, 13))) {
-                // LUNDI
-                // Matin : Tronc commun en Amphi pour tout le monde (Superposition 3 classes)
                 addAmphiIf(s, archSI, dupre, mon, 9, 0, 12, 0, classIPM, classIDA, classIIS);
-                
-                // Après-midi : 3 professeurs différents dans 3 classes différentes en même temps ! (Superposition)
                 addAmphiIf(s, siEnt, berger, mon, 14, 0, 17, 0, classIPM);
                 addAmphiIf(s, bddAdv, barrere, mon, 14, 0, 17, 0, classIDA);
                 addAmphiIf(s, devops, garcia, mon, 14, 0, 17, 0, classIIS);
             }
 
-            // MARDI
             LocalDate tue = mon.plusDays(1);
-            // Matin : Superposition 2 Amphis + 2 TD qui s'enchaînent
             addAmphiIf(s, condChgt, morel, tue, 9, 0, 12, 0, classIPM);
             addAmphiIf(s, ia, barrere, tue, 9, 0, 12, 0, classIDA);
             addTDIf(s, archSI, dupre, tue, 8, 30, 10, 0, iisTD1);
             addTDIf(s, archSI, dupre, tue, 10, 30, 12, 0, iisTD2);
-            
-            // Après-midi : Tronc commun
             addAmphiIf(s, gpAgile, berger, tue, 14, 0, 17, 0, classIPM, classIDA, classIIS);
 
-            // MERCREDI
             LocalDate wed = mon.plusDays(2);
-            // Matin
             addAmphiIf(s, droitNum, morel, wed, 9, 0, 12, 0, classIPM, classIDA, classIIS);
-            
-            // Après-midi : Les professeurs enchaînent les TD A et B (Superposition massive)
             addTDIf(s, gpAgile, berger, wed, 13, 30, 15, 0, ipmTD1);
             addTDIf(s, gpAgile, berger, wed, 15, 30, 17, 0, ipmTD2);
             addTDIf(s, bddAdv, barrere, wed, 13, 30, 15, 0, idaTD1);
@@ -4495,22 +4598,17 @@ public class DataSeeder implements ServletContextListener {
             addTDIf(s, devops, garcia, wed, 13, 30, 15, 0, iisTD1);
             addTDIf(s, devops, garcia, wed, 15, 30, 17, 0, iisTD2);
 
-            // JEUDI
             LocalDate thu = mon.plusDays(3);
-            if (!thu.equals(LocalDate.of(2026, 5, 14))) { // Jeudi de l'Ascension
-                // Matin : TD parallèles
+            if (!thu.equals(LocalDate.of(2026, 5, 14))) {
                 addTDIf(s, siEnt, berger, thu, 9, 0, 10, 30, ipmTD1);
                 addTDIf(s, siEnt, berger, thu, 10, 30, 12, 0, ipmTD2);
                 addTDIf(s, ia, barrere, thu, 9, 0, 10, 30, idaTD1);
                 addTDIf(s, ia, barrere, thu, 10, 30, 12, 0, idaTD2);
-                
-                // Après-midi
                 addAmphiIf(s, devops, garcia, thu, 14, 0, 17, 0, classIIS);
             }
 
-            // VENDREDI
             LocalDate fri = mon.plusDays(4);
-            if (!fri.equals(LocalDate.of(2026, 5, 1)) && !fri.equals(LocalDate.of(2026, 5, 8))) { // Fête du travail & 8 Mai
+            if (!fri.equals(LocalDate.of(2026, 5, 1)) && !fri.equals(LocalDate.of(2026, 5, 8))) {
                 addTDIf(s, archSI, dupre, fri, 8, 30, 10, 0, ipmTD1);
                 addTDIf(s, archSI, dupre, fri, 10, 30, 12, 0, ipmTD2);
                 addTDIf(s, droitNum, morel, fri, 8, 30, 10, 0, idaTD1);
@@ -4526,12 +4624,9 @@ public class DataSeeder implements ServletContextListener {
         boolean isPassed = end.isBefore(NOW_SIMULATED) || end.isEqual(NOW_SIMULATED);
         boolean appelFait = isPassed;
 
-        // Réalisme : On donne un % de chance qu'un prof ait "oublié" de faire l'appel pour une séance passée
         if (isPassed && RAND.nextInt(100) < 5) {
             appelFait = false;
         }
-
-        // Sur-Réalisme : Les séances d'aujourd'hui après-midi (le 20/05/2026) viennent de finir, le prof ne l'a pas encore fait !
         if (date.isEqual(LocalDate.of(2026, 5, 20)) && h1 >= 13) {
             appelFait = false;
         }
@@ -4539,7 +4634,7 @@ public class DataSeeder implements ServletContextListener {
         Seance se = seance(c, prof, start.getYear(), start.getMonthValue(), start.getDayOfMonth(), h1, m1, h2, m2, appelFait);
         for (Classe cl : classes) se.getClasses().add(cl);
         s.save(se);
-        
+
         if (appelFait) genererAppel(s, se);
     }
 
@@ -4563,18 +4658,15 @@ public class DataSeeder implements ServletContextListener {
             se.getClasses().add(g.getClasse());
         }
         s.save(se);
-        
+
         if (appelFait) genererAppel(s, se);
     }
 
-    /**
-     * Lit directement une image en fonction de son nom dans le dossier assets.
-     */
     private static byte[] loadImage(String filename, ServletContextEvent sce) {
         try {
             String assetsPath = sce.getServletContext().getRealPath("/assets");
             File f = assetsPath != null ? new File(assetsPath, filename) : new File("src/main/webapp/assets", filename);
-            
+
             if (f.exists()) {
                 try (FileInputStream fis = new FileInputStream(f);
                      ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
@@ -4589,11 +4681,11 @@ public class DataSeeder implements ServletContextListener {
         } catch (Exception e) {
             System.err.println("[DataSeeder] Erreur chargement image " + filename + " : " + e.getMessage());
         }
-        return null; // Tolérant aux erreurs
+        return null;
     }
 
     private static User u(String prenom, String nom, String mail, Role role, String dob, String imgName, ServletContextEvent sce) {
-        String pwd = mail.substring(0, mail.indexOf('@')); 
+        String pwd = mail.substring(0, mail.indexOf('@'));
         byte[] photo = loadImage(imgName, sce);
         User usr = new User(prenom, nom, mail, photo, pwd, Date.valueOf(dob));
         usr.setRole(role);
@@ -4692,6 +4784,156 @@ public class DataSeeder implements ServletContextListener {
 
 ---
 
+## `src/main/java/miage/filter/EncodingFilter.java`
+<a id="srcmainjavamiagefilterencodingfilterjava"></a>
+
+```java
+package miage.filter;
+
+import javax.servlet.*;
+import javax.servlet.annotation.WebFilter;
+import java.io.IOException;
+
+@WebFilter("/*")
+public class EncodingFilter implements Filter {
+
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
+        request.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding("UTF-8");
+        chain.doFilter(request, response);
+    }
+
+    @Override public void init(FilterConfig filterConfig) {}
+    @Override public void destroy() {}
+}
+```
+
+---
+
+## `src/main/java/miage/filter/SecurityFilter.java`
+<a id="srcmainjavamiagefiltersecurityfilterjava"></a>
+
+```java
+package miage.filter;
+
+import miage.metier.User;
+import miage.metier.Role;
+
+import javax.servlet.Filter;
+import javax.servlet.FilterChain;
+import javax.servlet.FilterConfig;
+import javax.servlet.ServletException;
+import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
+import javax.servlet.annotation.WebFilter;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.io.IOException;
+
+@WebFilter("/*")
+public class SecurityFilter implements Filter {
+
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
+
+        HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse res = (HttpServletResponse) response;
+        HttpSession session = req.getSession(false);
+
+        String path = req.getRequestURI().substring(req.getContextPath().length());
+
+        // Redirect root URL to the home page
+        if (path.equals("/") || path.isEmpty()) {
+            res.sendRedirect(req.getContextPath() + "/home");
+            return;
+        }
+        
+        /* Accept public path */
+        if (isPublicPath(path)) {
+            chain.doFilter(request, response);
+            return;
+        }
+
+        /* Authentication check */
+        if (session == null || session.getAttribute("user") == null) {
+            res.sendRedirect(req.getContextPath() + "/connection");
+            return;
+        }
+
+        User user = (User) session.getAttribute("user");
+
+        /* Role check */
+        if (!isAuthorized(path, user.getRole())) {
+        	// Return the unauthorized page
+        	req.getRequestDispatcher("/WEB-INF/jsp/unauthorized.jsp").forward(req, res);
+            return;
+        }
+        
+        // Accept
+        chain.doFilter(request, response);
+    }
+
+    private boolean isPublicPath(String path) {
+        return path.equals("/home") || 
+        		path.equals("/connection") || 
+        		path.equals("/forgot-password") ||
+        		path.equals("/reset-password") ||
+        	   path.equals("/registration") ||
+               path.startsWith("/css/") || 
+               path.startsWith("/js/") || 
+               path.startsWith("/img/");
+    }
+
+    private boolean isAuthorized(String path, Role userRole) {
+        
+        // ADMIN only routes
+        if (path.equals("/utilisateurs")) {
+            return userRole == Role.ADMIN;
+        }
+        
+        // ADMIN + SCOLARITE only routes
+        if (path.equals("/classes") || path.equals("/classe") || path.equals("/classe-eleves") ||
+        		path.equals("/groupe-eleves") || 
+        		path.equals("/scolarite/listing-pdf") || path.equals("/scolarite/listing") ||
+        		path.equals("/gestion-justificatifs")) {
+            return userRole == Role.ADMIN || userRole == Role.SCOLARITE;
+        }
+        
+        // ADMIN + SCOLARITE + ENSEIGNANT only routes
+        if (path.equals("/groupes")) {
+        	return userRole == Role.ADMIN || userRole == Role.SCOLARITE || userRole == Role.ENSEIGNANT; 
+        }
+        
+        // ENSEIGNANT only routes
+        if (path.equals("/enseignant/statistiques-absences")) {
+        	return userRole == Role.ADMIN || userRole == Role.ENSEIGNANT; 
+        }
+
+        // SCOLARITE + ENSEIGNANT only routes
+        if (path.equals("/seances") || path.equals("/appel") || path.equals("/appel/print") ||
+        		path.equals("/appel/etudiant-ponctuel")) {
+            return userRole == Role.ADMIN || userRole == Role.SCOLARITE || userRole == Role.ENSEIGNANT;
+        }
+        
+        // ADMIN + SCOLARITE only routes
+        if (path.equals("/cours")) {
+        	return userRole == Role.ADMIN || userRole == Role.SCOLARITE;
+        }
+
+        return true; 
+    }
+
+    @Override public void init(FilterConfig filterConfig) {}
+    @Override public void destroy() {}
+}
+```
+
+---
+
 ## `src/main/java/miage/Main.java`
 <a id="srcmainjavamiagemainjava"></a>
 
@@ -4767,6 +5009,7 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
 @Entity
@@ -4786,6 +5029,9 @@ public class Classe {
         inverseJoinColumns = @JoinColumn(name = "idUser")
     )
     private Set<User> eleves = new HashSet<>();
+    
+    @OneToMany(mappedBy = "classe", fetch = FetchType.EAGER)
+    private Set<Groupe> groupes = new HashSet<>();
 
     public Classe() {}
 
@@ -4816,6 +5062,15 @@ public class Classe {
     public String toString() {
         return "Classe{id=" + idClasse + ", nom='" + nomClasse + "'}";
     }
+
+	public Set<Groupe> getGroupes() {
+		return groupes;
+	}
+
+	public void setGroupes(Set<Groupe> groupes) {
+		this.groupes = groupes;
+	}
+    
 }
 ```
 
@@ -5259,6 +5514,68 @@ public class Presence {
 
 ---
 
+## `src/main/java/miage/metier/PresenceHistory.java`
+<a id="srcmainjavamiagemetierpresencehistoryjava"></a>
+
+```java
+package miage.metier;
+
+public class PresenceHistory {
+
+    private final long absences;
+    private final long retards;
+    private final long total;
+    private final int level;
+    private final String label;
+
+    public PresenceHistory(long absences, long retards) {
+        this.absences = absences;
+        this.retards = retards;
+        this.total = absences + retards;
+
+        if (this.total <= 0) {
+            this.level = 0;
+            this.label = "Aucun antécédent";
+        } else if (this.total <= 2) {
+            this.level = 1;
+            this.label = "Vigilance";
+        } else if (this.total <= 4) {
+            this.level = 2;
+            this.label = "Surveillance";
+        } else {
+            this.level = 3;
+            this.label = "Alerte";
+        }
+    }
+
+    public long getAbsences() {
+        return absences;
+    }
+
+    public long getRetards() {
+        return retards;
+    }
+
+    public long getTotal() {
+        return total;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+
+    public String getLevelCss() {
+        return "history-level-" + level;
+    }
+}
+```
+
+---
+
 ## `src/main/java/miage/metier/Role.java`
 <a id="srcmainjavamiagemetierrolejava"></a>
 
@@ -5266,17 +5583,23 @@ public class Presence {
 package miage.metier;
 
 public enum Role {
-	ELEVEFI("ELEVEFI"),
-	ELEVEFA("ELEVEFA"),
-	ENSEIGNANT("ENSEIGNANT"),
-	SCOLARITE("SCOLARITE"),
-	ADMIN("ADMIN");
+	ELEVEFI(0, "ELEVEFI"),
+    ELEVEFA(1, "ELEVEFA"),
+    ENSEIGNANT(2, "ENSEIGNANT"),
+    SCOLARITE(3, "SCOLARITE"),
+    ADMIN(4, "ADMIN");
 	
+	private int id;
 	private String name;
 	
-	Role(String name) {
+	Role(int id, String name) {
+		this.id = id;
         this.name = name;
     }
+	
+	public int getId() {
+		return id;
+	}
 	
 	public String getName() {
         return name;
@@ -5646,6 +5969,37 @@ public class EmailService {
         return sendEmail(toEmail, subject, body);
     }
     
+    public boolean sendDemandeStudentJustificatif(String fromEmail, String fromName, String toEmail, String nomCours, 
+    		String date, String heureDeb, String heureFin) {
+		String subject = "Absence à justifier";
+		String body = "<html><body style=\"font-family:Arial,sans-serif;color:#333\">"
+		+ "<h2>Absence à justifier</h2>"
+		+ "<p>Bonjour</p>" 
+		+ "<p>Vous avez été déclaré absent(e) pour le cours " + nomCours 
+		+ " du " + date + " de " + heureDeb + " à " + heureFin + ".</p>"
+		+ "<p>Veuillez déposer un justificatif dans votre espace étudiant.</p>"
+		+ "<p>Cordialement,</p>"
+		+ "<p>Le Service de Scolarite</p>"
+		+ "</body></html>";
+
+		//TODO: uncomment when the email exists
+		// return sendEmail(fromEmail, "noreply", toEmail, subject, body);
+		return sendEmail(this.senderEmail, "noreply", toEmail, subject, body);
+	}
+    
+    public boolean sendNotificationScolariteJustificatif(String fromEmail, String toEmail) {
+		String subject = "Justificatif d'absence à vérifier";
+		String body = "<html><body style=\"font-family:Arial,sans-serif;color:#333\">"
+		+ "<h2>Justificatif d'absence à vérifier</h2>"
+		+ "<p>Vous avez un nouveau justificatif d'absence à vérifier."
+		+ "<p>Veuillez vous connecter à votre espace.</p>"
+		+ "</body></html>";
+		
+		//TODO: uncomment when the email exists
+		// return sendEmail(fromEmail, "noreply", toEmail, subject, body);
+		return sendEmail(this.senderEmail, "noreply", toEmail, subject, body);
+	}
+    
     private Session buildSession() {
     	// Create an authenticated session using our properties and environment variables
         Session session = Session.getInstance(this.mailProperties, new Authenticator() {
@@ -5655,6 +6009,28 @@ public class EmailService {
             }
         });
 		return session;
+    }
+    
+    private boolean sendEmail(String fromEmail, String fromName, String to,String subject, String htmlBody) {
+        Session session = buildSession();
+
+        try {
+            MimeMessage message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(fromEmail, fromName));
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
+            message.setSubject(subject, "UTF-8");
+            message.setSentDate(new Date());
+            message.setContent(htmlBody, "text/html; charset=UTF-8");
+
+            Transport.send(message);
+            
+            return true;
+
+        } catch (MessagingException | UnsupportedEncodingException e) {
+            //throw new RuntimeException("Email sending error : " + to, e);
+        	e.printStackTrace();
+            return false;
+        }
     }
     
     private boolean sendEmail(String to, String subject, String htmlBody) {
@@ -5708,6 +6084,41 @@ public class EmailService {
 
 ---
 
+## `src/main/java/miage/utils/DateFormatUtil.java`
+<a id="srcmainjavamiageutilsdateformatutiljava"></a>
+
+```java
+package miage.utils;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class DateFormatUtil {
+
+    private static final DateTimeFormatter STANDARD_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    private static final DateTimeFormatter DATE_ONLY_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter TIME_ONLY_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
+
+
+    public static String formatDateTime(LocalDateTime dateTime) {
+        if (dateTime == null) return "";
+        return dateTime.format(STANDARD_FORMAT);
+    }
+
+    public static String formatDateOnly(LocalDateTime dateTime) {
+        if (dateTime == null) return "";
+        return dateTime.format(DATE_ONLY_FORMAT);
+    }
+    
+    public static String formatTimeOnly(LocalDateTime dateTime) {
+        if (dateTime == null) return "";
+        return dateTime.format(TIME_ONLY_FORMAT);
+    }
+}
+```
+
+---
+
 ## `src/main/java/miage/utils/Hash.java`
 <a id="srcmainjavamiageutilshashjava"></a>
 
@@ -5742,6 +6153,53 @@ public class Hash {
     public static String hash(String input) {
         String hash = sha256(input);
 		return hash;
+    }
+}
+```
+
+---
+
+## `src/main/java/miage/utils/PresenceHistoryBuilder.java`
+<a id="srcmainjavamiageutilspresencehistorybuilderjava"></a>
+
+```java
+package miage.utils;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import miage.metier.Presence;
+import miage.metier.PresenceHistory;
+import miage.metier.StatutPresence;
+
+public final class PresenceHistoryBuilder {
+
+    private PresenceHistoryBuilder() {}
+
+    public static Map<Integer, PresenceHistory> buildHistoryMap(List<Presence> presences) {
+        Map<Integer, long[]> countersByStudent = new HashMap<>();
+        for (Presence presence : presences) {
+            if (presence == null || presence.getEtudiant() == null || presence.getStatut() == null) {
+                continue;
+            }
+            if (presence.getStatut() != StatutPresence.ABSENT && presence.getStatut() != StatutPresence.EN_RETARD) {
+                continue;
+            }
+            long[] counters = countersByStudent.computeIfAbsent(presence.getEtudiant().getId(), key -> new long[2]);
+            if (presence.getStatut() == StatutPresence.ABSENT) {
+                counters[0]++;
+            } else {
+                counters[1]++;
+            }
+        }
+
+        Map<Integer, PresenceHistory> historyByStudent = new HashMap<>();
+        for (Map.Entry<Integer, long[]> entry : countersByStudent.entrySet()) {
+            long[] counters = entry.getValue();
+            historyByStudent.put(entry.getKey(), new PresenceHistory(counters[0], counters[1]));
+        }
+        return historyByStudent;
     }
 }
 ```
@@ -5785,193 +6243,428 @@ public class Hash {
 
 ```jsp
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Fiche d'appel — ${not empty seance.cours ? seance.cours.nomCours : 'Séance sans cours'}</title>
-    <style>
-        @page { size: A4 portrait; margin: 16mm 14mm; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #000; background: #fff; }
+    <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+        <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+            <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+                <!DOCTYPE html>
+                <html lang="fr">
 
-        /* ─── En-tête université ─── */
-        .univ-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding-bottom: 4mm;
-            margin-bottom: 4mm;
-            border-bottom: 3px solid #6b1f2e;
-        }
-        .univ-name { font-size: 14pt; font-weight: bold; color: #6b1f2e; }
-        .univ-sub  { font-size: 9pt; color: #444; margin-top: 1mm; }
-        .univ-right { text-align: right; font-size: 8.5pt; color: #555; line-height: 1.5; }
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Fiche d'appel — ${not empty seance.cours ? seance.cours.nomCours : 'Séance sans cours'}
+                    </title>
+                    <style>
+                        @page {
+                            size: A4 portrait;
+                            margin: 16mm 14mm;
+                        }
 
-        /* ─── Titre document ─── */
-        .doc-title {
-            text-align: center;
-            font-size: 14pt;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #6b1f2e;
-            border: 2.5px solid #6b1f2e;
-            padding: 3mm 6mm;
-            margin: 4mm 0;
-        }
+                        * {
+                            box-sizing: border-box;
+                            margin: 0;
+                            padding: 0;
+                        }
 
-        /* ─── Bloc infos ─── */
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2mm 8mm;
-            border: 1px solid #bbb;
-            padding: 4mm;
-            margin-bottom: 5mm;
-            background: #fafafa;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-        .info-row   { display: flex; gap: 4px; font-size: 9.5pt; align-items: baseline; }
-        .info-label { font-weight: bold; white-space: nowrap; min-width: 78px; }
-        .info-value { border-bottom: 1px dotted #999; flex: 1; padding-bottom: 1px; }
+                        body {
+                            font-family: Arial, Helvetica, sans-serif;
+                            font-size: 10pt;
+                            color: #000;
+                            background: #fff;
+                        }
 
-        /* ─── Tableau ─── */
-        table { width: 100%; border-collapse: collapse; font-size: 9pt; }
-        thead tr { background: #6b1f2e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        thead th { color: #fff; padding: 2.5mm 2mm; text-align: center; font-weight: bold; font-size: 8pt; letter-spacing: 0.3px; border: 1px solid #4a0f1e; }
-        thead th.th-left { text-align: left; padding-left: 3mm; }
-        tbody tr { border-bottom: 1px solid #ddd; }
-        tbody tr:nth-child(even) { background: #f7f7f7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        tbody tr { background: #fff; }
-        tbody td { padding: 2mm 2mm; border: 1px solid #ccc; vertical-align: middle; }
+                        /* ─── En-tête université ─── */
+                        .univ-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            padding-bottom: 4mm;
+                            margin-bottom: 4mm;
+                            border-bottom: 3px solid #6b1f2e;
+                        }
 
-        .td-num    { text-align: center; width: 8mm; font-size: 8pt; color: #666; }
-        .td-photo  { text-align: center; width: 14mm; padding: 1mm 1mm; }
-        .td-nom    { width: 34mm; font-weight: bold; font-size: 9.5pt; }
-        .td-prenom { width: 28mm; }
-        .td-type   { text-align: center; width: 12mm; font-size: 8pt; font-weight: bold; }
-        .td-check  { text-align: center; width: 16mm; font-size: 13pt; line-height: 1; }
-        .td-sign   { width: auto; }
-        .print-avatar {
-            width: 11mm;
-            height: 11mm;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1px solid #888;
-            display: block;
-            margin: 0 auto;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
+                        .univ-name {
+                            font-size: 14pt;
+                            font-weight: bold;
+                            color: #6b1f2e;
+                        }
 
-        .mark-p  { color: #1a7a1a; font-weight: bold; }
-        .mark-a  { color: #cc0000; font-weight: bold; }
-        .mark-r  { color: #b06000; font-weight: bold; font-size: 10pt; }
+                        .univ-sub {
+                            font-size: 9pt;
+                            color: #444;
+                            margin-top: 1mm;
+                        }
+
+                        .univ-right {
+                            text-align: right;
+                            font-size: 8.5pt;
+                            color: #555;
+                            line-height: 1.5;
+                        }
+
+                        /* ─── Titre document ─── */
+                        .doc-title {
+                            text-align: center;
+                            font-size: 14pt;
+                            font-weight: bold;
+                            letter-spacing: 1.5px;
+                            text-transform: uppercase;
+                            color: #6b1f2e;
+                            border: 2.5px solid #6b1f2e;
+                            padding: 3mm 6mm;
+                            margin: 4mm 0;
+                        }
+
+                        /* ─── Bloc infos ─── */
+                        .info-grid {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 2mm 8mm;
+                            border: 1px solid #bbb;
+                            padding: 4mm;
+                            margin-bottom: 5mm;
+                            background: #fafafa;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
+
+                        .info-row {
+                            display: flex;
+                            gap: 4px;
+                            font-size: 9.5pt;
+                            align-items: baseline;
+                        }
+
+                        .info-label {
+                            font-weight: bold;
+                            white-space: nowrap;
+                            min-width: 78px;
+                        }
+
+                        .info-value {
+                            border-bottom: 1px dotted #999;
+                            flex: 1;
+                            padding-bottom: 1px;
+                        }
+
+                        /* ─── Tableau ─── */
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            font-size: 9pt;
+                        }
+
+                        thead tr {
+                            background: #6b1f2e;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
+
+                        thead th {
+                            color: #fff;
+                            padding: 2.5mm 2mm;
+                            text-align: center;
+                            font-weight: bold;
+                            font-size: 8pt;
+                            letter-spacing: 0.3px;
+                            border: 1px solid #4a0f1e;
+                        }
+
+                        thead th.th-left {
+                            text-align: left;
+                            padding-left: 3mm;
+                        }
+
+                        tbody tr {
+                            border-bottom: 1px solid #ddd;
+                        }
+
+                        tbody tr:nth-child(even) {
+                            background: #f7f7f7;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
+
+                        tbody tr {
+                            background: #fff;
+                        }
+
+                        tbody td {
+                            padding: 2mm 2mm;
+                            border: 1px solid #ccc;
+                            vertical-align: middle;
+                        }
+
+                        .td-num {
+                            text-align: center;
+                            width: 8mm;
+                            font-size: 8pt;
+                            color: #666;
+                        }
+
+                        .td-photo {
+                            text-align: center;
+                            width: 14mm;
+                            padding: 1mm 1mm;
+                        }
+
+                        .td-nom {
+                            width: 34mm;
+                            font-weight: bold;
+                            font-size: 9.5pt;
+                        }
+
+                        .td-prenom {
+                            width: 28mm;
+                        }
+
+                        .td-type {
+                            text-align: center;
+                            width: 12mm;
+                            font-size: 8pt;
+                            font-weight: bold;
+                        }
+
+                        .td-check {
+                            text-align: center;
+                            width: 16mm;
+                            font-size: 13pt;
+                            line-height: 1;
+                        }
+
+                        .td-sign {
+                            width: auto;
+                        }
+
+                        .td-name-content {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 1mm;
+                        }
+
+                        .print-history {
+                            display: inline-flex;
+                            align-items: center;
+                            flex-wrap: wrap;
+                            gap: 2mm;
+                            font-size: 7.5pt;
+                            line-height: 1.2;
+                        }
+
+                        .print-history-gauge {
+                            display: inline-flex;
+                            gap: 1px;
+                        }
+
+                        .print-history-gauge i {
+                            width: 3mm;
+                            height: 1.8mm;
+                            border-radius: 99px;
+                            background: #d7d7d7;
+                            display: inline-block;
+                        }
+
+                        .print-history-gauge i.filled {
+                            background: #6b1f2e;
+                        }
+
+                        .print-history-label {
+                            font-weight: bold;
+                        }
+
+                        .print-history-count {
+                            color: #555;
+                            font-weight: bold;
+                        }
+
+                        .print-avatar {
+                            width: 11mm;
+                            height: 11mm;
+                            border-radius: 50%;
+                            object-fit: cover;
+                            border: 1px solid #888;
+                            display: block;
+                            margin: 0 auto;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
+
+                        .mark-p {
+                            color: #1a7a1a;
+                            font-weight: bold;
+                        }
+
+                        .mark-a {
+                            color: #cc0000;
+                            font-weight: bold;
+                        }
+
+                        .mark-r {
+                            color: #b06000;
+                            font-weight: bold;
+                            font-size: 10pt;
+                        }
 
         .row-abj      { background: #e8f4fd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .row-ponctuel { background: #fff8e0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .row-absent   { background: rgba(220, 53, 69,  0.30) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .row-retard   { background: rgba(255, 140, 0,  0.30) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .ponctuel-tag { display: inline-block; font-size: 6.5pt; color: #8a6000; font-weight: bold; border: 1px solid #c8a000; padding: 0 2px; margin-left: 2px; vertical-align: middle; }
+        .row-ponctuel {
+                            background: #fff8e0 !important;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
 
-        /* ─── Pied de page ─── */
-        .footer {
-            margin-top: 8mm;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-        }
-        .sign-block { font-size: 8.5pt; }
-        .sign-line  { border-top: 1px solid #000; width: 70mm; margin-top: 10mm; padding-top: 1mm; text-align: center; font-size: 8pt; color: #555; }
-        .legend { font-size: 7.5pt; color: #666; border-top: 1px solid #ddd; padding-top: 3mm; margin-top: 5mm; }
-        .legend-item { display: inline-block; margin-right: 6mm; }
-        .footer-stamp { text-align: right; font-size: 8pt; color: #888; line-height: 1.6; }
-    </style>
-</head>
-<body>
+                        .row-absent {
+                            background: rgba(220, 53, 69, 0.30) !important;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
 
-<%-- Résolution des dates --%>
-<c:if test="${not empty seance.heureDebut}">
-    <c:set var="dtDebut" value="${seance.heureDebut}"/>
-    <fmt:parseDate value="${dtDebut}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedDebut"/>
-</c:if>
-<c:if test="${not empty seance.heureFin}">
-    <c:set var="dtFin" value="${seance.heureFin}"/>
-    <fmt:parseDate value="${dtFin}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedFin"/>
-</c:if>
+                        .row-retard {
+                            background: rgba(255, 140, 0, 0.30) !important;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
 
-<%-- En-tête université --%>
-<div class="univ-header">
-    <div>
-        <div class="univ-name">Université Toulouse Capitole</div>
-        <div class="univ-sub">IAE — Master MIAGE</div>
-        <div class="univ-sub">Service de la Scolarité</div>
-    </div>
-    <div class="univ-right">
-        Année universitaire 2025–2026<br>
-        <strong>Document officiel — à conserver</strong>
-    </div>
-</div>
+                        .ponctuel-tag {
+                            display: inline-block;
+                            font-size: 6.5pt;
+                            color: #8a6000;
+                            font-weight: bold;
+                            border: 1px solid #c8a000;
+                            padding: 0 2px;
+                            margin-left: 2px;
+                            vertical-align: middle;
+                        }
 
-<%-- Titre --%>
-<div class="doc-title">Feuille d'Émargement &mdash; Fiche d'Appel</div>
+                        /* ─── Pied de page ─── */
+                        .footer {
+                            margin-top: 8mm;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-end;
+                        }
 
-<%-- Informations séance --%>
-<div class="info-grid">
-    <div class="info-row">
-        <span class="info-label">Cours :</span>
-        <span class="info-value">${not empty seance.cours ? seance.cours.nomCours : '—'}</span>
-    </div>
-    <div class="info-row">
-        <span class="info-label">Date :</span>
-        <span class="info-value">
-            <c:choose>
-                <c:when test="${not empty parsedDebut}"><fmt:formatDate value="${parsedDebut}" pattern="dd/MM/yyyy"/></c:when>
-                <c:otherwise>—</c:otherwise>
-            </c:choose>
-        </span>
-    </div>
-    <div class="info-row">
-        <span class="info-label">Enseignant :</span>
-        <span class="info-value">
-            <c:choose>
-                <c:when test="${not empty seance.enseignant}">${seance.enseignant.prenom} ${fn:toUpperCase(seance.enseignant.nom)}</c:when>
-                <c:otherwise>—</c:otherwise>
-            </c:choose>
-        </span>
-    </div>
-    <div class="info-row">
-        <span class="info-label">Horaire :</span>
-        <span class="info-value">
-            <c:if test="${not empty parsedDebut}">
-                <fmt:formatDate value="${parsedDebut}" pattern="HH:mm"/>
-                <c:if test="${not empty parsedFin}"> &ndash; <fmt:formatDate value="${parsedFin}" pattern="HH:mm"/></c:if>
-            </c:if>
-        </span>
-    </div>
-    <div class="info-row">
-        <span class="info-label">Classe(s) :</span>
-        <span class="info-value">
-            <c:forEach var="cl" items="${seance.classes}" varStatus="s">
-                ${cl.nomClasse}<c:if test="${!s.last}">, </c:if>
-            </c:forEach>
-        </span>
-    </div>
-    <div class="info-row">
-        <span class="info-label">Statut appel :</span>
-        <span class="info-value">
-            <c:choose>
-                <c:when test="${seance.appelFait}"><strong>Effectué</strong></c:when>
-                <c:otherwise>Non effectué</c:otherwise>
-            </c:choose>
-        </span>
-    </div>
-</div>
+                        .sign-block {
+                            font-size: 8.5pt;
+                        }
+
+                        .sign-line {
+                            border-top: 1px solid #000;
+                            width: 70mm;
+                            margin-top: 10mm;
+                            padding-top: 1mm;
+                            text-align: center;
+                            font-size: 8pt;
+                            color: #555;
+                        }
+
+                        .legend {
+                            font-size: 7.5pt;
+                            color: #666;
+                            border-top: 1px solid #ddd;
+                            padding-top: 3mm;
+                            margin-top: 5mm;
+                        }
+
+                        .legend-item {
+                            display: inline-block;
+                            margin-right: 6mm;
+                        }
+
+                        .footer-stamp {
+                            text-align: right;
+                            font-size: 8pt;
+                            color: #888;
+                            line-height: 1.6;
+                        }
+                    </style>
+                </head>
+
+                <body>
+
+                    <%-- Résolution des dates --%>
+                        <c:if test="${not empty seance.heureDebut}">
+                            <c:set var="dtDebut" value="${seance.heureDebut}" />
+                            <fmt:parseDate value="${dtDebut}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedDebut" />
+                        </c:if>
+                        <c:if test="${not empty seance.heureFin}">
+                            <c:set var="dtFin" value="${seance.heureFin}" />
+                            <fmt:parseDate value="${dtFin}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedFin" />
+                        </c:if>
+
+                        <%-- En-tête université --%>
+                            <div class="univ-header">
+                                <div>
+                                    <div class="univ-name">Université Toulouse Capitole</div>
+                                    <div class="univ-sub">IAE — Master MIAGE</div>
+                                    <div class="univ-sub">Service de la Scolarité</div>
+                                </div>
+                                <div class="univ-right">
+                                    Année universitaire 2025–2026<br>
+                                    <strong>Document officiel — à conserver</strong>
+                                </div>
+                            </div>
+
+                            <%-- Titre --%>
+                                <div class="doc-title">Feuille d'Émargement &mdash; Fiche d'Appel</div>
+
+                                <%-- Informations séance --%>
+                                    <div class="info-grid">
+                                        <div class="info-row">
+                                            <span class="info-label">Cours :</span>
+                                            <span class="info-value">${not empty seance.cours ? seance.cours.nomCours :
+                                                '—'}</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Date :</span>
+                                            <span class="info-value">
+                                                <c:choose>
+                                                    <c:when test="${not empty parsedDebut}">
+                                                        <fmt:formatDate value="${parsedDebut}" pattern="dd/MM/yyyy" />
+                                                    </c:when>
+                                                    <c:otherwise>—</c:otherwise>
+                                                </c:choose>
+                                            </span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Enseignant :</span>
+                                            <span class="info-value">
+                                                <c:choose>
+                                                    <c:when test="${not empty seance.enseignant}">
+                                                        ${seance.enseignant.prenom}
+                                                        ${fn:toUpperCase(seance.enseignant.nom)}</c:when>
+                                                    <c:otherwise>—</c:otherwise>
+                                                </c:choose>
+                                            </span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Horaire :</span>
+                                            <span class="info-value">
+                                                <c:if test="${not empty parsedDebut}">
+                                                    <fmt:formatDate value="${parsedDebut}" pattern="HH:mm" />
+                                                    <c:if test="${not empty parsedFin}"> &ndash;
+                                                        <fmt:formatDate value="${parsedFin}" pattern="HH:mm" />
+                                                    </c:if>
+                                                </c:if>
+                                            </span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Classe(s) :</span>
+                                            <span class="info-value">
+                                                <c:forEach var="cl" items="${seance.classes}" varStatus="s">
+                                                    ${cl.nomClasse}<c:if test="${!s.last}">, </c:if>
+                                                </c:forEach>
+                                            </span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Statut appel :</span>
+                                            <span class="info-value">
+                                                <c:choose>
+                                                    <c:when test="${seance.appelFait}"><strong>Effectué</strong>
+                                                    </c:when>
+                                                    <c:otherwise>Non effectué</c:otherwise>
+                                                </c:choose>
+                                            </span>
+                                        </div>
+                                    </div>
 
 
 <%-- Tableau : Absences Justifiées (ABJ) --%>
@@ -6102,49 +6795,422 @@ public class Hash {
         </c:forEach>
     </tbody>
 </table>
+                                    <%-- Tableau d'émargement --%>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th class="td-num">N°</th>
+                                                    <th class="td-photo">Photo</th>
+                                                    <th class="th-left td-nom">NOM</th>
+                                                    <th class="th-left td-prenom">Prénom</th>
+                                                    <th class="td-type">Type</th>
+                                                    <th class="td-check">Présent</th>
+                                                    <th class="td-check">Absent</th>
+                                                    <th class="td-check">Retard</th>
+                                                    <th class="th-left td-sign">Observation</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <c:set var="rowCount" value="0" />
+                                                <c:forEach var="e" items="${etudiants}" varStatus="st">
+                                                    <c:set var="p" value="${presenceMap[e.id]}" />
+                                                    <c:set var="rowCount" value="${st.count}" />
+                                                    <tr
+                                                        class="${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                                                        <td class="td-num">${st.count}</td>
+                                                        <td class="td-photo"><img class="print-avatar"
+                                                                src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}"
+                                                                alt="" /></td>
+                                                        <td class="td-nom">
+                                                            <div class="td-name-content">
+                                                                <span>${fn:toUpperCase(e.nom)}</span>
+                                                                <c:set var="history" value="${historyMap[e.id]}" />
+                                                                <c:if test="${not empty history and history.total > 0}">
+                                                                    <span class="print-history ${history.levelCss}">
+                                                                        <span class="print-history-gauge"
+                                                                            aria-hidden="true">
+                                                                            <i
+                                                                                class="${history.level >= 1 ? 'filled' : ''}"></i>
+                                                                            <i
+                                                                                class="${history.level >= 2 ? 'filled' : ''}"></i>
+                                                                            <i
+                                                                                class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                                        </span>
+                                                                        <span
+                                                                            class="print-history-label">${history.absences}
+                                                                            abs. / ${history.retards} ret. -
+                                                                            ${history.label}</span>
+                                                                    </span>
+                                                                </c:if>
+                                                            </div>
+                                                        </td>
+                                                        <td class="td-prenom">${e.prenom}</td>
+                                                        <td class="td-type">
+                                                            <c:choose>
+                                                                <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
+                                                                <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
+                                                                <c:otherwise>—</c:otherwise>
+                                                            </c:choose>
+                                                        </td>
+                                                        <td class="td-check">
+                                                            <c:if test="${p == null or p.statut == 'PRESENT'}"><span
+                                                                    class="mark-p">&#10003;</span></c:if>
+                                                        </td>
+                                                        <td class="td-check">
+                                                            <c:if test="${p != null and p.statut == 'ABSENT'}"><span
+                                                                    class="mark-a">&#10007;</span></c:if>
+                                                        </td>
+                                                        <td class="td-check">
+                                                            <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span
+                                                                    class="mark-r">R</span></c:if>
+                                                        </td>
+                                                        <td class="td-sign" style="font-size:8pt;">
+                                                            <c:if test="${p != null and not empty p.annotation}">
+                                                                ${p.annotation}</c:if>
+                                                        </td>
+                                                    </tr>
+                                                </c:forEach>
+                                                <c:forEach var="e" items="${ponctuels}" varStatus="st">
+                                                    <c:set var="p" value="${presenceMap[e.id]}" />
+                                                    <tr
+                                                        class="row-ponctuel ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                                                        <td class="td-num">${rowCount + st.count}</td>
+                                                        <td class="td-photo"><img class="print-avatar"
+                                                                src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}"
+                                                                alt="" /></td>
+                                                        <td class="td-nom">
+                                                            <div class="td-name-content">
+                                                                <span>${fn:toUpperCase(e.nom)} <span
+                                                                        class="ponctuel-tag">PONCTUEL</span></span>
+                                                                <c:set var="history" value="${historyMap[e.id]}" />
+                                                                <c:if test="${not empty history and history.total > 0}">
+                                                                    <span class="print-history ${history.levelCss}">
+                                                                        <span class="print-history-gauge"
+                                                                            aria-hidden="true">
+                                                                            <i
+                                                                                class="${history.level >= 1 ? 'filled' : ''}"></i>
+                                                                            <i
+                                                                                class="${history.level >= 2 ? 'filled' : ''}"></i>
+                                                                            <i
+                                                                                class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                                        </span>
+                                                                        <span
+                                                                            class="print-history-label">${history.absences}
+                                                                            abs. / ${history.retards} ret. -
+                                                                            ${history.label}</span>
+                                                                    </span>
+                                                                </c:if>
+                                                            </div>
+                                                        </td>
+                                                        <td class="td-prenom">${e.prenom}</td>
+                                                        <td class="td-type">
+                                                            <c:choose>
+                                                                <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
+                                                                <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
+                                                                <c:otherwise>—</c:otherwise>
+                                                            </c:choose>
+                                                        </td>
+                                                        <td class="td-check">
+                                                            <c:if test="${p == null or p.statut == 'PRESENT'}"><span
+                                                                    class="mark-p">&#10003;</span></c:if>
+                                                        </td>
+                                                        <td class="td-check">
+                                                            <c:if test="${p != null and p.statut == 'ABSENT'}"><span
+                                                                    class="mark-a">&#10007;</span></c:if>
+                                                        </td>
+                                                        <td class="td-check">
+                                                            <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span
+                                                                    class="mark-r">R</span></c:if>
+                                                        </td>
+                                                        <td class="td-sign" style="font-size:8pt;">
+                                                            <c:if test="${p != null and not empty p.annotation}">
+                                                                ${p.annotation}</c:if>
+                                                        </td>
+                                                    </tr>
+                                                </c:forEach>
+                                            </tbody>
+                                        </table>
 
-<%-- Légende --%>
-<div class="legend">
-    <span class="legend-item"><strong style="color:#1a7a1a;">&#10003;</strong> Présent</span>
-    <span class="legend-item"><strong style="color:#cc0000;">&#10007;</strong> Absent</span>
-    <span class="legend-item"><strong style="color:#b06000;">R</strong> En retard</span>
-    <span class="legend-item" style="background:#e8f4fd;padding:0 3px;border:1px solid #0056b3;">Fond bleu = Absence justifiée (ABJ)</span>
-    <span class="legend-item" style="background:#fff8e0;padding:0 3px;border:1px solid #c8a000;">Fond jaune = Étudiant ponctuel</span>
-</div>
+                                        <%-- Légende --%>
+                                            <div class="legend">
+                                                <span class="legend-item"><strong
+                                                        style="color:#1a7a1a;">&#10003;</strong> Présent</span>
+                                                <span class="legend-item"><strong
+                                                        style="color:#cc0000;">&#10007;</strong> Absent</span>
+                                                <span class="legend-item"><strong style="color:#b06000;">R</strong> En
+                                                    retard</span>
+                                                <span class="legend-item" style="background:#e8f4fd;padding:0 3px;border:1px solid #0056b3;">Fond bleu = Absence justifiée (ABJ)</span>
+    <span class="legend-item"
+                                                    style="background:#fff8e0;padding:0 3px;border:1px solid #c8a000;">Fond
+                                                    jaune = Étudiant ponctuel</span>
+                                            </div>
 
-<%-- Pied de page --%>
-<div class="footer">
-    <div class="sign-block">
-        <div class="sign-line">Signature de l'enseignant</div>
+                                            <%-- Pied de page --%>
+                                                <div class="footer">
+                                                    <div class="sign-block">
+                                                        <div class="sign-line">Signature de l'enseignant</div>
+                                                    </div>
+													<div class="footer-stamp">
+													    Imprimé le <%= new java.text.SimpleDateFormat("dd/MM/yyyy 'à' HH:mm").format(new java.util.Date()) %><br>
+													    UT Capitole &mdash; Université Toulouse Capitole
+													</div>
+                                                </div>
+
+                                                <script>
+                                                    // Cacher les images cassées et attendre leur chargement pour lancer l'impression
+                                                    document.querySelectorAll('img.print-avatar').forEach(function (img) {
+                                                        img.addEventListener('error', function () {
+                                                            this.style.visibility = 'hidden';
+                                                        });
+                                                    });
+                                                                                                    window.addEventListener('load', function () {
+                                                        var imgs = Array.prototype.slice.call(document.images);
+                                                        var pending = imgs.filter(function (i) { return !i.complete; });
+                                                        if (pending.length === 0) {
+                                                            setTimeout(function () { window.print(); }, 100);
+                                                            return;
+                                                        }
+                                                        var remaining = pending.length;
+                                                        pending.forEach(function (i) {
+                                                            var done = function () { if (--remaining <= 0) setTimeout(function () { window.print(); }, 100); };
+                                                            i.addEventListener('load', done);
+                                                            i.addEventListener('error', done);
+                                                        });
+                                                    });
+                                                </script>
+                </body>
+
+                </html>
+```
+
+---
+
+## `src/main/webapp/WEB-INF/jsp/appel-view.jsp`
+<a id="srcmainwebappweb-infjspappel-viewjsp"></a>
+
+```jsp
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <title>Appel (Visualisation) — UT Capitole</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp" />
+</head>
+
+<body>
+    <jsp:include page="/WEB-INF/jsp/partials/navbar.jsp" />
+    <div class="page-wrapper">
+
+        <a href="${pageContext.request.contextPath}/seances" class="back-link"><i class="fas fa-arrow-left"></i> Retour aux séances</a>
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title"><i class="fas fa-clipboard-list"></i> Fiche d'Appel</h1>
+                <div class="appel-meta">
+                    <c:if test="${not empty seance.heureDebut}">
+                        <span><i class="fas fa-calendar-day"></i>
+                            ${DateFormatUtil.formatDateOnly(seance.heureDebut)}
+                        </span>
+                        <span><i class="fas fa-clock"></i>
+                            <c:if test="${not empty seance.heureFin}">
+								${DateFormatUtil.formatTimeOnly(seance.heureDebut)} – ${DateFormatUtil.formatTimeOnly(seance.heureFin)}
+                            </c:if>
+                        </span>
+                    </c:if>
+					<span>
+						<c:forEach var="nomClasse" items="${nomClasses}" varStatus="loopStatus">
+							${nomClasse}<c:if test="${!loopStatus.last}">, </c:if>
+						</c:forEach>
+					</span>
+                    <span><i class="fas fa-chalkboard"></i> <strong>${not empty seance.cours ? seance.cours.nomCours : '—'}</strong></span>
+                    <c:if test="${not empty seance.enseignant}">
+                        <span><i class="fas fa-user-tie"></i> ${seance.enseignant.prenom} ${seance.enseignant.nom}</span>
+                    </c:if>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span class="badge badge-valide" style="font-size:0.9rem;"><i class="fas fa-check-circle"></i> Appel effectué</span>
+                <button type="button" onclick="window.open('${pageContext.request.contextPath}/appel/print?idSeance=${seance.idSeance}', '_blank')" class="btn btn-outline-secondary no-print">
+                    <i class="fas fa-print"></i> Imprimer
+                </button>
+            </div>
+        </div>
+
+        <c:choose>
+            <c:when test="${empty etudiants}">
+                <div class="card-section">
+                    <p class="empty-state">Aucun étudiant inscrit dans les classes de cette séance.</p>
+                </div>
+            </c:when>
+            <c:otherwise>
+
+                <%-- ABJ --%>
+                <c:if test="${not empty declarationMap}">
+                    <div class="appel-section-abj mb-4">
+                        <h3><i class="fas fa-check-circle"></i> Absences justifiées (ABJ)</h3>
+                        <p class="text-sm text-muted mb-3">Ces étudiants avaient une déclaration validée — statut enregistré automatiquement.</p>
+                        <table class="miage-table">
+                            <thead>
+                                <tr>
+                                    <th>Photo</th>
+                                    <th>Étudiant</th>
+                                    <th>FI/FA</th>
+                                    <th>Statut</th>
+                                    <th>Motif</th>
+                                    <th>Période</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <c:forEach var="e" items="${etudiants}">
+                                    <c:set var="decl" value="${declarationMap[e.id]}" />
+                                    <c:if test="${not empty decl}">
+                                        <tr>
+                                            <td>
+                                                <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+                                                <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
+                                            </td>
+                                            <td class="text-bold">${e.prenom} ${e.nom}</td>
+                                            <td>
+                                                <c:choose>
+                                                    <c:when test="${e.role.name == 'ELEVEFI'}">
+                                                        <span class="badge badge-fi">FI</span>
+                                                    </c:when>
+                                                    <c:when test="${e.role.name == 'ELEVEFA'}">
+                                                        <span class="badge badge-fa">FA</span>
+                                                    </c:when>
+                                                    <c:otherwise>—</c:otherwise>
+                                                </c:choose>
+                                            </td>
+                                            <td><span class="badge badge-abj"><i class="fas fa-check"></i> ABJ</span></td>
+                                            <td class="text-sm">${not empty decl.commentaire ? decl.commentaire : '—'}</td>
+                                            <td class="text-sm text-muted">${decl.dateDebut} → ${decl.dateFin}</td>
+                                        </tr>
+                                    </c:if>
+                                </c:forEach>
+                            </tbody>
+                        </table>
+                    </div>
+                </c:if>
+
+                <%-- Résumé des statuts --%>
+                <c:set var="nbPresent" value="0" />
+                <c:set var="nbAbsent" value="0" />
+                <c:set var="nbRetard" value="0" />
+                <c:forEach var="e" items="${etudiants}">
+                    <c:set var="decl" value="${declarationMap[e.id]}" />
+                    <c:if test="${empty decl}">
+                        <c:set var="p" value="${presenceMap[e.id]}" />
+                        <c:choose>
+                            <c:when test="${p != null and p.statut == 'ABSENT'}"><c:set var="nbAbsent" value="${nbAbsent + 1}" /></c:when>
+                            <c:when test="${p != null and p.statut == 'EN_RETARD'}"><c:set var="nbRetard" value="${nbRetard + 1}" /></c:when>
+                            <c:otherwise><c:set var="nbPresent" value="${nbPresent + 1}" /></c:otherwise>
+                        </c:choose>
+                    </c:if>
+                </c:forEach>
+
+                <div class="card-section mb-4" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+                    <span style="display:flex;align-items:center;gap:6px;">
+                        <span class="badge badge-valide" style="font-size:0.85rem;"><i class="fas fa-user-check"></i> Présents : ${nbPresent}</span>
+                    </span>
+                    <span style="display:flex;align-items:center;gap:6px;">
+                        <span class="badge badge-pending" style="font-size:0.85rem;"><i class="fas fa-clock"></i> Retards : ${nbRetard}</span>
+                    </span>
+                    <span style="display:flex;align-items:center;gap:6px;">
+                        <span class="badge badge-danger" style="font-size:0.85rem;"><i class="fas fa-user-times"></i> Absents : ${nbAbsent}</span>
+                    </span>
+                    <c:if test="${not empty declarationMap}">
+                        <span style="display:flex;align-items:center;gap:6px;">
+                            <span class="badge badge-abj" style="font-size:0.85rem;"><i class="fas fa-check"></i> ABJ : ${fn:length(declarationMap)}</span>
+                        </span>
+                    </c:if>
+                </div>
+
+                <%-- Tableau appel en lecture seule --%>
+                <div class="card-section">
+                    <div class="section-title">
+                        <span><i class="fas fa-list-ul"></i> Appel</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="miage-table">
+                            <thead>
+                                <tr>
+                                    <th>Étudiant</th>
+                                    <th>FI/FA</th>
+                                    <th>Statut</th>
+                                    <th>Annotation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <c:forEach var="e" items="${etudiants}">
+                                    <c:set var="decl" value="${declarationMap[e.id]}" />
+                                    <c:if test="${empty decl}">
+                                        <c:set var="p" value="${presenceMap[e.id]}" />
+                                        <c:set var="isPonctuel" value="${p != null and p.annotation == 'changement de groupe'}" />
+                                        <tr class="${isPonctuel ? 'ponctuel-row' : ''} ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                                            <td>
+                                                <div class="appel-student">
+                                                    <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+                                                    <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
+                                                    <div class="appel-student-text">
+                                                        <span class="appel-student-name">${e.prenom} ${e.nom}</span>
+                                                        <c:set var="history" value="${historyMap[e.id]}" />
+                                                        <c:if test="${not empty history and history.total > 0}">
+                                                            <span class="appel-history ${history.levelCss}">
+                                                                <span class="appel-history-gauge" aria-hidden="true">
+                                                                    <i class="${history.level >= 1 ? 'filled' : ''}"></i>
+                                                                    <i class="${history.level >= 2 ? 'filled' : ''}"></i>
+                                                                    <i class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                                </span>
+                                                                <span class="appel-history-label">${history.absences} abs. / ${history.retards} ret. - ${history.label}</span>
+                                                            </span>
+                                                        </c:if>
+                                                    </div>
+                                                    <c:if test="${isPonctuel}"><span class="ponctuel-badge">Ponctuel</span></c:if>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <c:choose>
+                                                    <c:when test="${e.role.name == 'ELEVEFI'}">
+                                                        <span class="badge badge-fi">FI</span>
+                                                    </c:when>
+                                                    <c:when test="${e.role.name == 'ELEVEFA'}">
+                                                        <span class="badge badge-fa">FA</span>
+                                                    </c:when>
+                                                    <c:otherwise>—</c:otherwise>
+                                                </c:choose>
+                                            </td>
+                                            <td>
+                                                <c:choose>
+                                                    <c:when test="${p != null and p.statut == 'EN_RETARD'}">
+                                                        <span class="badge badge-pending"><i class="fas fa-clock"></i> En retard</span>
+                                                    </c:when>
+                                                    <c:when test="${p != null and p.statut == 'ABSENT'}">
+                                                        <span class="badge badge-danger"><i class="fas fa-times-circle"></i> Absent</span>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <span class="badge badge-valide"><i class="fas fa-check-circle"></i> Présent</span>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                            </td>
+                                            <td class="text-sm text-muted">
+                                                ${not empty p and not empty p.annotation ? p.annotation : '—'}
+                                            </td>
+                                        </tr>
+                                    </c:if>
+                                </c:forEach>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </c:otherwise>
+        </c:choose>
     </div>
-    <div class="footer-stamp">
-        Imprimé le <%= new java.text.SimpleDateFormat("dd/MM/yyyy 'à' HH:mm").format(new java.util.Date()) %><br>
-        IPM Scolarité &mdash; Université Toulouse Capitole
-    </div>
-</div>
-
-<script>
-    // Cacher les images cassées et attendre leur chargement pour lancer l'impression
-    document.querySelectorAll('img.print-avatar').forEach(function(img) {
-        img.addEventListener('error', function() {
-            this.style.visibility = 'hidden';
-        });
-    });
-    window.addEventListener('load', function() {
-        var imgs = Array.prototype.slice.call(document.images);
-        var pending = imgs.filter(function(i){ return !i.complete; });
-        if (pending.length === 0) {
-            setTimeout(function() { window.print(); }, 100);
-            return;
-        }
-        var remaining = pending.length;
-        pending.forEach(function(i) {
-            var done = function() { if (--remaining <= 0) setTimeout(function(){ window.print(); }, 100); };
-            i.addEventListener('load',  done);
-            i.addEventListener('error', done);
-        });
-    });
-</script>
+    <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp" />
 </body>
 </html>
 ```
@@ -6156,522 +7222,385 @@ public class Hash {
 
 ```jsp
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
-<jsp:useBean id="userDaoAppel"     class="miage.dao.UserDao"     scope="page" />
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
+<jsp:useBean id="userDaoAppel" class="miage.dao.UserDao" scope="page" />
 <jsp:useBean id="presenceDaoAppel" class="miage.dao.PresenceDao" scope="page" />
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-    <title>Appel — IPM Scolarité</title>
-    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
+    <title>Appel — UT Capitole</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp" />
 </head>
+
 <body>
-<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
-<div class="page-wrapper">
+    <jsp:include page="/WEB-INF/jsp/partials/navbar.jsp" />
+    <div class="page-wrapper">
 
-    <a href="${pageContext.request.contextPath}/seances" class="back-link"><i class="fas fa-arrow-left"></i> Retour aux séances</a>
+        <a href="${pageContext.request.contextPath}/seances" class="back-link"><i class="fas fa-arrow-left"></i> Retour aux séances</a>
 
-    <div class="page-header">
-        <div>
-            <h1 class="page-title"><i class="fas fa-clipboard-list"></i> Fiche d'Appel</h1>
-            <div class="appel-meta">
-                <c:if test="${not empty seance.heureDebut}">
-                    <c:set var="dtDebut" value="${seance.heureDebut}"/>
-                    <fmt:parseDate value="${dtDebut}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedDebut"/>
-                    <span><i class="fas fa-calendar-day"></i> <fmt:formatDate value="${parsedDebut}" pattern="dd/MM/yyyy"/></span>
-                    <span><i class="fas fa-clock"></i> <fmt:formatDate value="${parsedDebut}" pattern="HH:mm"/>
-                    <c:if test="${not empty seance.heureFin}">
-                        <c:set var="dtFin" value="${seance.heureFin}"/>
-                        <fmt:parseDate value="${dtFin}" pattern="yyyy-MM-dd'T'HH:mm" var="parsedFin"/>
-                        – <fmt:formatDate value="${parsedFin}" pattern="HH:mm"/>
+        <div class="page-header">
+            <div>
+                <h1 class="page-title"><i class="fas fa-clipboard-list"></i> Fiche d'Appel</h1>
+                <div class="appel-meta">
+                    <c:if test="${not empty seance.heureDebut}">
+                        <span><i class="fas fa-calendar-day"></i>
+							${DateFormatUtil.formatDateOnly(seance.heureDebut)}
+                        </span>
+                        <span><i class="fas fa-clock"></i>
+							${DateFormatUtil.formatTimeOnly(seance.heureDebut)} – ${DateFormatUtil.formatTimeOnly(seance.heureFin)}
+                        </span>
                     </c:if>
-                    </span>
-                </c:if>
-                <span><i class="fas fa-chalkboard"></i> <strong>${not empty seance.cours ? seance.cours.nomCours : '—'}</strong></span>
-                <c:if test="${not empty seance.enseignant}">
-                    <span><i class="fas fa-user-tie"></i> ${seance.enseignant.prenom} ${seance.enseignant.nom}</span>
-                </c:if>
+					<span>
+						<c:forEach var="nomClasse" items="${nomClasses}" varStatus="loopStatus">
+							${nomClasse}<c:if test="${!loopStatus.last}">, </c:if>
+						</c:forEach>
+					</span>
+                    <span><i class="fas fa-chalkboard"></i> <strong>${not empty seance.cours ? seance.cours.nomCours : '—'}</strong></span>
+                    <c:if test="${not empty seance.enseignant}">
+                        <span><i class="fas fa-user-tie"></i> ${seance.enseignant.prenom} ${seance.enseignant.nom}</span>
+                    </c:if>
+                </div>
             </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-            <c:if test="${seance.appelFait}">
-                <span class="badge badge-valide" style="font-size:0.9rem;"><i class="fas fa-check-circle"></i> Appel effectué</span>
-            </c:if>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <c:if test="${seance.appelFait}">
+                    <span class="badge badge-valide" style="font-size:0.9rem;"><i class="fas fa-check-circle"></i> Appel effectué</span>
+                </c:if>
                 <button type="button" onclick="window.open('${pageContext.request.contextPath}/appel/print?idSeance=${seance.idSeance}', '_blank')" class="btn btn-outline-secondary no-print">
                     <i class="fas fa-print"></i> Imprimer
                 </button>
-        </div>
-    </div>
-
-    <c:choose>
-        <c:when test="${empty etudiants}">
-            <div class="card-section"><p class="empty-state">Aucun étudiant inscrit dans les classes de cette séance.</p></div>
-        </c:when>
-        <c:otherwise>
-
-        <form method="post" action="${pageContext.request.contextPath}/appel">
-            <input type="hidden" name="idSeance" value="${seance.idSeance}"/>
-
-            <%-- ABJ --%>
-            <c:if test="${not empty declarationMap}">
-            <div class="appel-section-abj mb-4">
-                <h3><i class="fas fa-check-circle"></i> Absences justifiées (ABJ)</h3>
-                <p class="text-sm text-muted mb-3">Ces étudiants ont une déclaration validée — statut enregistré automatiquement.</p>
-                <table class="miage-table">
-                    <thead><tr><th>Photo</th><th>Étudiant</th><th>FI/FA</th><th>Statut</th><th>Motif</th><th>Période</th></tr></thead>
-                    <tbody>
-                    <c:forEach var="e" items="${etudiants}">
-                        <c:set var="decl" value="${declarationMap[e.id]}"/>
-                        <c:if test="${not empty decl}">
-                            <input type="hidden" name="idEtudiant"         value="${e.id}"/>
-                            <input type="hidden" name="statut_${e.id}"     value="ABSENT"/>
-                            <input type="hidden" name="annotation_${e.id}" value="ABJ"/>
-                            <tr>
-                                <td>
-                                    <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/>
-                                    <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
-                                </td>
-                                <td class="text-bold">${e.prenom} ${e.nom}</td>
-                                <td>
-                                    <c:choose>
-                                        <c:when test="${e.role.name == 'ELEVEFI'}"><span class="badge badge-fi">FI</span></c:when>
-                                        <c:when test="${e.role.name == 'ELEVEFA'}"><span class="badge badge-fa">FA</span></c:when>
-                                        <c:otherwise>—</c:otherwise>
-                                    </c:choose>
-                                </td>
-                                <td><span class="badge badge-abj"><i class="fas fa-check"></i> ABJ</span></td>
-                                <td class="text-sm">${not empty decl.commentaire ? decl.commentaire : '—'}</td>
-                                <td class="text-sm text-muted">${decl.dateDebut} → ${decl.dateFin}</td>
-                            </tr>
-                        </c:if>
-                    </c:forEach>
-                    </tbody>
-                </table>
             </div>
-            </c:if>
-
-            <%-- Appel normal --%>
-            <div class="card-section">
-                <div class="section-title"><i class="fas fa-list-ul"></i> Appel</div>
-                <div class="table-responsive">
-                <table class="miage-table">
-                    <thead><tr><th>Étudiant</th><th>Statut</th><th>Annotation</th><th class="no-print"></th></tr></thead>
-                    <tbody>
-                    <c:forEach var="e" items="${etudiants}">
-                        <c:set var="decl" value="${declarationMap[e.id]}"/>
-                        <c:if test="${empty decl}">
-                            <c:set var="p" value="${presenceMap[e.id]}"/>
-                            <c:set var="isPonctuel" value="${p != null and p.annotation == 'changement de groupe'}"/>
-                            <input type="hidden" name="idEtudiant" value="${e.id}"/>
-                            <tr class="${isPonctuel ? 'ponctuel-row' : ''} ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
-                                <td>
-                                    <div class="appel-student">
-                                        <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/>
-                                        <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
-                                        <span>${e.prenom} ${e.nom}</span>
-                                        <c:if test="${isPonctuel}"><span class="ponctuel-badge">Ponctuel</span></c:if>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="radio-group">
-                                        <label><input type="radio" name="statut_${e.id}" value="PRESENT"   ${(p==null or p.statut=='PRESENT')  ?'checked':''}/> <span class="text-success">Présent</span></label>
-                                        <label><input type="radio" name="statut_${e.id}" value="EN_RETARD" ${(p!=null and p.statut=='EN_RETARD')?'checked':''}/> <span class="text-warning">Retard</span></label>
-                                        <label><input type="radio" name="statut_${e.id}" value="ABSENT"    ${(p!=null and p.statut=='ABSENT')   ?'checked':''}/> <span class="text-danger">Absent</span></label>
-                                    </div>
-                                    <span class="print-statut"><c:choose><c:when test="${p!=null and p.statut=='EN_RETARD'}">En retard</c:when><c:when test="${p!=null and p.statut=='ABSENT'}">Absent</c:when><c:otherwise>Présent</c:otherwise></c:choose></span>
-                                </td>
-                                <td>
-                                    <input type="text" name="annotation_${e.id}" value="${p!=null?p.annotation:''}" class="form-control" style="width:220px;" placeholder="Commentaire…"/>
-                                    <span class="print-annot">${p!=null?p.annotation:''}</span>
-                                </td>
-                                <td class="no-print">
-                                    <c:if test="${isPonctuel}">
-                                        <button type="submit"
-                                                formaction="${pageContext.request.contextPath}/appel/etudiant-ponctuel?idSeance=${seance.idSeance}&amp;idEtudiant=${e.id}&amp;actionPonctuelle=retirerPonctuel"
-                                                formmethod="post" class="btn btn-outline-danger btn-sm"
-                                                onclick="return confirm('Retirer ?');"><i class="fas fa-times"></i></button>
-                                    </c:if>
-                                </td>
-                            </tr>
-                        </c:if>
-                    </c:forEach>
-                    <%-- Ponctuels = présences avec annotation 'changement de groupe' --%>
-                    <c:forEach var="pres" items="${presenceDaoAppel.listBySeance(seance)}">
-                        <c:if test="${pres.annotation eq 'changement de groupe'}">
-                            <c:set var="ep" value="${pres.etudiant}"/>
-                            <input type="hidden" name="idEtudiant" value="${ep.id}"/>
-                            <tr class="ponctuel-row ${pres.statut=='ABSENT' ? 'row-absent' : (pres.statut=='EN_RETARD' ? 'row-retard' : '')}">
-                                <td>
-                                    <div class="appel-student">
-                                        <img src="${pageContext.request.contextPath}/userPhoto?idUser=${ep.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/>
-                                        <span class="appel-avatar-fallback" style="display:none;">${fn:substring(ep.prenom,0,1)}${fn:substring(ep.nom,0,1)}</span>
-                                        <span>${ep.prenom} ${ep.nom}</span>
-                                        <span class="ponctuel-badge">Ponctuel</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="radio-group">
-                                        <label><input type="radio" name="statut_${ep.id}" value="PRESENT"   ${pres.statut=='PRESENT'   ?'checked':''}/> <span class="text-success">Présent</span></label>
-                                        <label><input type="radio" name="statut_${ep.id}" value="EN_RETARD" ${pres.statut=='EN_RETARD' ?'checked':''}/> <span class="text-warning">Retard</span></label>
-                                        <label><input type="radio" name="statut_${ep.id}" value="ABSENT"    ${pres.statut=='ABSENT'    ?'checked':''}/> <span class="text-danger">Absent</span></label>
-                                    </div>
-                                    <span class="print-statut"><c:choose><c:when test="${pres.statut=='EN_RETARD'}">En retard</c:when><c:when test="${pres.statut=='ABSENT'}">Absent</c:when><c:otherwise>Présent</c:otherwise></c:choose></span>
-                                </td>
-                                <td>
-                                    <input type="text" name="annotation_${ep.id}" value="${not empty pres.annotation ? pres.annotation : 'changement de groupe'}" class="form-control" style="width:220px;"/>
-                                    <span class="print-annot">${not empty pres.annotation ? pres.annotation : 'changement de groupe'}</span>
-                                </td>
-                                <td class="no-print"><button type="submit"
-                                        formaction="${pageContext.request.contextPath}/appel/etudiant-ponctuel?idSeance=${seance.idSeance}&amp;idEtudiant=${ep.id}&amp;actionPonctuelle=retirerPonctuel"
-                                        formmethod="post" class="btn btn-outline-danger btn-sm"
-                                        onclick="return confirm('Retirer ?');"><i class="fas fa-times"></i></button></td>
-                            </tr>
-                        </c:if>
-                    </c:forEach>
-                    </tbody>
-                </table>
-                </div>
-                <div class="mt-16 no-print">
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Valider l'appel</button>
-                </div>
-            </div>
-        </form>
-
-        <%-- Ajout ponctuel (changement de groupe) — calcul inline pour rester compatible main --%>
-        <div class="card-section appel-ponctuel-section">
-            <div class="section-title"><i class="fas fa-user-plus"></i> Ajouter ponctuellement <small class="text-muted">(changement de groupe)</small></div>
-            <form method="post" action="${pageContext.request.contextPath}/appel/etudiant-ponctuel" class="form-inline">
-                <input type="hidden" name="actionPonctuelle" value="ajouterPonctuel"/>
-                <input type="hidden" name="idSeance" value="${seance.idSeance}"/>
-                <div class="form-group" style="flex:1;max-width:360px;">
-                    <select name="idEtudiant" class="form-control" required>
-                        <option value="">— Sélectionner un étudiant —</option>
-                        <c:forEach var="u" items="${userDaoAppel.list()}">
-                            <c:if test="${u.role.name() eq 'ELEVEFI' or u.role.name() eq 'ELEVEFA'}">
-                                <c:set var="dejaInscrit" value="false"/>
-                                <c:forEach var="officiel" items="${etudiants}">
-                                    <c:if test="${officiel.id == u.id}"><c:set var="dejaInscrit" value="true"/></c:if>
-                                </c:forEach>
-                                <c:set var="dejaPresence" value="${presenceDaoAppel.findBySeanceAndEtudiant(seance.idSeance, u.id)}"/>
-                                <c:if test="${not dejaInscrit and empty dejaPresence}">
-                                    <option value="${u.id}">${fn:toUpperCase(u.nom)} ${u.prenom} (${u.role.name() eq 'ELEVEFI' ? 'FI' : 'FA'})</option>
-                                </c:if>
-                            </c:if>
-                        </c:forEach>
-                    </select>
-                </div>
-                <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter</button>
-            </form>
         </div>
 
-        </c:otherwise>
-    </c:choose>
-</div>
-<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
-</body>
-</html>
-```
+        <c:choose>
+            <c:when test="${empty etudiants}">
+                <div class="card-section">
+                    <p class="empty-state">Aucun étudiant inscrit dans les classes de cette séance.</p>
+                </div>
+            </c:when>
+            <c:otherwise>
 
----
+                <form method="post" action="${pageContext.request.contextPath}/appel">
+                    <input type="hidden" name="idSeance" value="${seance.idSeance}" />
 
-## `src/main/webapp/WEB-INF/jsp/calendrier.jsp`
-<a id="srcmainwebappweb-infjspcalendrierjsp"></a>
+                    <%-- ABJ --%>
+                    <c:if test="${not empty declarationMap}">
+                        <div class="appel-section-abj mb-4">
+                            <h3><i class="fas fa-check-circle"></i> Absences justifiées (ABJ)</h3>
+                            <p class="text-sm text-muted mb-3">Ces étudiants ont une déclaration validée — statut enregistré automatiquement.</p>
+                            <table class="miage-table">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Étudiant</th>
+                                        <th>FI/FA</th>
+                                        <th>Statut</th>
+                                        <th>Motif</th>
+                                        <th>Période</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <c:forEach var="e" items="${etudiants}">
+                                        <c:set var="decl" value="${declarationMap[e.id]}" />
+                                        <c:if test="${not empty decl}">
+                                            <input type="hidden" name="idEtudiant" value="${e.id}" />
+                                            <input type="hidden" name="statut_${e.id}" value="ABSENT" />
+                                            <input type="hidden" name="annotation_${e.id}" value="ABJ" />
+                                            <tr>
+                                                <td>
+                                                    <img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+                                                    <span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
+                                                </td>
+                                                <td class="text-bold">${e.prenom} ${e.nom}</td>
+                                                <td>
+                                                    <c:choose>
+                                                        <c:when test="${e.role.name == 'ELEVEFI'}">
+                                                            <span class="badge badge-fi">FI</span>
+                                                        </c:when>
+                                                        <c:when test="${e.role.name == 'ELEVEFA'}">
+                                                            <span class="badge badge-fa">FA</span>
+                                                        </c:when>
+                                                        <c:otherwise>—</c:otherwise>
+                                                    </c:choose>
+                                                </td>
+                                                <td><span class="badge badge-abj"><i class="fas fa-check"></i> ABJ</span></td>
+                                                <td class="text-sm">${not empty decl.commentaire ? decl.commentaire : '—'}</td>
+												
+                                                <td class="text-sm text-muted">${DateFormatUtil.formatDateTime(decl.dateDebut)} → ${DateFormatUtil.formatDateTime(decl.dateFin)}</td>
+                                            </tr>
+                                        </c:if>
+                                    </c:forEach>
+                                </tbody>
+                            </table>
+                        </div>
+                    </c:if>
 
-```jsp
-<%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <title>Calendrier — IPM Scolarité</title>
-    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
-</head>
-<body>
-<jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
+                    <%-- Appel normal --%>
+                    <div class="card-section">
+                        <div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><i class="fas fa-list-ul"></i> Appel</span>
+                            <div class="btn-group no-print" style="gap: 10px;">
+                                <button type="button" class="btn btn-sm btn-outline-success" onclick="marquerTous('PRESENT')">
+                                    <i class="fas fa-check"></i> Tous Présents
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="marquerTous('ABSENT')">
+                                    <i class="fas fa-times"></i> Tous Absents
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="miage-table">
+                                <thead>
+                                    <tr>
+										<th></th>
+                                        <th>Étudiant</th>
+										<th>FI/FA</th>
+                                        <th>Statut</th>
+                                        <th>Annotation</th>
+                                        <th class="no-print"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <c:forEach var="e" items="${etudiants}">
+                                        <c:set var="decl" value="${declarationMap[e.id]}" />
+                                        <c:if test="${empty decl}">
+                                            <c:set var="p" value="${presenceMap[e.id]}" />
+                                            <c:set var="isPonctuel" value="${p != null and p.annotation == 'changement de groupe'}" />
+                                            <input type="hidden" name="idEtudiant" value="${e.id}" />
+                                            <tr class="${isPonctuel ? 'ponctuel-row' : ''} ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                                                <td>
+													<img src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+													<span class="appel-avatar-fallback" style="display:none;">${fn:substring(e.prenom,0,1)}${fn:substring(e.nom,0,1)}</span>
+												</td>
+												<td>
+                                                    <div class="appel-student">
+                                                        <div class="appel-student-text">
+                                                            <span class="appel-student-name">${e.prenom} ${e.nom}</span>
+                                                            <c:set var="history" value="${historyMap[e.id]}" />
+                                                            <c:if test="${not empty history and history.total > 0}">
+                                                                <span class="appel-history ${history.levelCss}">
+                                                                    <span class="appel-history-gauge" aria-hidden="true">
+                                                                        <i class="${history.level >= 1 ? 'filled' : ''}"></i>
+                                                                        <i class="${history.level >= 2 ? 'filled' : ''}"></i>
+                                                                        <i class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                                    </span>
+                                                                    <span class="appel-history-label">${history.absences} abs. / ${history.retards} ret.</span>
+                                                                </span>
+                                                            </c:if>
+                                                        </div>
+                                                        <c:if test="${isPonctuel}"><span class="ponctuel-badge">Ponctuel</span></c:if>
+                                                    </div>
+                                                </td>
+												<td>
+                                                    <c:choose>
+                                                        <c:when test="${e.role.name == 'ELEVEFI'}">
+                                                            <span class="badge badge-fi">FI</span>
+                                                        </c:when>
+                                                        <c:when test="${e.role.name == 'ELEVEFA'}">
+                                                            <span class="badge badge-fa">FA</span>
+                                                        </c:when>
+                                                        <c:otherwise>—</c:otherwise>
+                                                    </c:choose>
+                                                </td>
+                                                <td>
+                                                    <div class="btn-group-toggle-appel no-print">
+                                                        <label class="btn-status btn-status-present ${(p==null or p.statut=='PRESENT') ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${e.id}" value="PRESENT" ${(p==null or p.statut=='PRESENT') ?'checked':''} hidden/>
+                                                            Présent
+                                                        </label>
+                                                        <label class="btn-status btn-status-retard ${(p!=null and p.statut=='EN_RETARD') ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${e.id}" value="EN_RETARD" ${(p!=null and p.statut=='EN_RETARD')?'checked':''} hidden/>
+                                                            Retard
+                                                        </label>
+                                                        <label class="btn-status btn-status-absent ${(p!=null and p.statut=='ABSENT') ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${e.id}" value="ABSENT" ${(p!=null and p.statut=='ABSENT') ?'checked':''} hidden/>
+                                                            Absent
+                                                        </label>
+                                                    </div>
+                                                    <span class="print-statut">
+                                                        <c:choose>
+                                                            <c:when test="${p!=null and p.statut=='EN_RETARD'}">En retard</c:when>
+                                                            <c:when test="${p!=null and p.statut=='ABSENT'}">Absent</c:when>
+                                                            <c:otherwise>Présent</c:otherwise>
+                                                        </c:choose>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <input type="text" name="annotation_${e.id}" value="${p!=null?p.annotation:''}" class="form-control" style="width:220px;" placeholder="Commentaire…" />
+                                                    <span class="print-annot">${p!=null?p.annotation:''}</span>
+                                                </td>
+                                                <td class="no-print">
+                                                    <c:if test="${isPonctuel}">
+                                                        <button type="submit" formaction="${pageContext.request.contextPath}/appel/etudiant-ponctuel?idSeance=${seance.idSeance}&amp;idEtudiant=${e.id}&amp;actionPonctuelle=retirerPonctuel" formmethod="post" class="btn btn-outline-danger btn-sm" onclick="return confirm('Retirer ?');"><i class="fas fa-times"></i></button>
+                                                    </c:if>
+                                                </td>
+                                            </tr>
+                                        </c:if>
+                                    </c:forEach>
+                                    <%-- Ponctuels=présences avec annotation 'changement de groupe' --%>
+                                    <c:forEach var="pres" items="${presenceDaoAppel.listBySeance(seance)}">
+                                        <c:if test="${pres.annotation eq 'changement de groupe'}">
+                                            <c:set var="ep" value="${pres.etudiant}" />
+                                            <input type="hidden" name="idEtudiant" value="${ep.id}" />
+                                            <tr class="ponctuel-row ${pres.statut=='ABSENT' ? 'row-absent' : (pres.statut=='EN_RETARD' ? 'row-retard' : '')}">
+												<td>
+													<img src="${pageContext.request.contextPath}/userPhoto?idUser=${ep.id}" alt="" class="appel-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+													<span class="appel-avatar-fallback" style="display:none;">${fn:substring(ep.prenom,0,1)}${fn:substring(ep.nom,0,1)}</span>
+												</td>
+												<td>
+                                                    <div class="appel-student">
+                                                        <div class="appel-student-text">
+                                                            <span class="appel-student-name">${ep.prenom} ${ep.nom}</span>
+                                                            <c:set var="history" value="${historyMap[ep.id]}" />
+                                                            <c:if test="${not empty history and history.total > 0}">
+                                                                <span class="appel-history ${history.levelCss}">
+                                                                    <span class="appel-history-gauge" aria-hidden="true">
+                                                                        <i class="${history.level >= 1 ? 'filled' : ''}"></i>
+                                                                        <i class="${history.level >= 2 ? 'filled' : ''}"></i>
+                                                                        <i class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                                    </span>
+                                                                    <span class="appel-history-label">${history.absences} abs. / ${history.retards} ret.</span>
+                                                                </span>
+                                                            </c:if>
+                                                        </div>
+                                                        <span class="ponctuel-badge">Ponctuel</span>
+                                                    </div>
+                                                </td>
+												<td>
+                                                    <c:choose>
+                                                        <c:when test="${ep.role.name == 'ELEVEFI'}">
+                                                            <span class="badge badge-fi">FI</span>
+                                                        </c:when>
+                                                        <c:when test="${ep.role.name == 'ELEVEFA'}">
+                                                            <span class="badge badge-fa">FA</span>
+                                                        </c:when>
+                                                        <c:otherwise>—</c:otherwise>
+                                                    </c:choose>
+                                                </td>
+                                                <td>
+                                                    <div class="btn-group-toggle-appel no-print">
+                                                        <label class="btn-status btn-status-present ${pres.statut=='PRESENT' ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${ep.id}" value="PRESENT" ${pres.statut=='PRESENT' ?'checked':''} hidden/>
+                                                            Présent
+                                                        </label>
+                                                        <label class="btn-status btn-status-retard ${pres.statut=='EN_RETARD' ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${ep.id}" value="EN_RETARD" ${pres.statut=='EN_RETARD' ?'checked':''} hidden/>
+                                                            Retard
+                                                        </label>
+                                                        <label class="btn-status btn-status-absent ${pres.statut=='ABSENT' ? 'active' : ''}">
+                                                            <input type="radio" name="statut_${ep.id}" value="ABSENT" ${pres.statut=='ABSENT' ?'checked':''} hidden/>
+                                                            Absent
+                                                        </label>
+                                                    </div>
+                                                    <span class="print-statut">
+                                                        <c:choose>
+                                                            <c:when test="${pres.statut=='EN_RETARD'}">En retard</c:when>
+                                                            <c:when test="${pres.statut=='ABSENT'}">Absent</c:when>
+                                                            <c:otherwise>Présent</c:otherwise>
+                                                        </c:choose>
+                                                    </span>
+                                                </td>
+                                                <td>
+													<c:set var="resolvedAnnotation" value="${not empty pres.annotation ? pres.annotation : 'changement de groupe'}" />
 
-<%-- Padding dédié calendrier (variable --cal-page-side dans miage.css) --%>
-<div class="page-wrapper-cal">
-
-    <div class="page-header">
-        <h1 class="page-title"><i class="fas fa-calendar-alt"></i> Calendrier des séances</h1>
-    </div>
-
-    <%-- Layout : grille | panneau latéral --%>
-    <div class="cal-layout">
-
-        <%-- ══ Grille calendrier ══════════════════════════════════════════ --%>
-        <div class="card-section">
-            <div class="cal-nav">
-                <a href="?semaine=${semainePrev}" class="btn btn-outline-primary btn-sm">
-                    <i class="fas fa-chevron-left"></i> Préc.
-                </a>
-                <span class="cal-nav-title">
-                    Semaine du ${lundi.dayOfMonth}/${lundi.monthValue}
-                    au ${vendredi.dayOfMonth}/${vendredi.monthValue}/${vendredi.year}
-                </span>
-                <a href="?semaine=${semaineNext}" class="btn btn-outline-primary btn-sm">
-                    Suiv. <i class="fas fa-chevron-right"></i>
-                </a>
-            </div>
-
-            <div class="cal-outer">
-                <div id="cal-container"
-                     data-week-start="${lundi}"
-                     data-week-end="${vendredi}"
-                     style="display:flex;flex-direction:column;width:100%;">
-
-                    <%-- En-tête jours --%>
-                    <div style="display:flex;">
-                        <div style="width:52px;flex-shrink:0;border:1px solid #eee;border-right:none;border-bottom:none;background:#f5f5f5;"></div>
-                        <div class="cal-day-header">Lun ${jour1.dayOfMonth}/${jour1.monthValue}</div>
-                        <div class="cal-day-header">Mar ${jour2.dayOfMonth}/${jour2.monthValue}</div>
-                        <div class="cal-day-header">Mer ${jour3.dayOfMonth}/${jour3.monthValue}</div>
-                        <div class="cal-day-header">Jeu ${jour4.dayOfMonth}/${jour4.monthValue}</div>
-                        <div class="cal-day-header">Ven ${jour5.dayOfMonth}/${jour5.monthValue}</div>
+													<input type="text" 
+													           name="annotation_${ep.id}" 
+													           value="${resolvedAnnotation}" 
+													           class="form-control" 
+													           style="width:220px;" 
+													           ${resolvedAnnotation == 'changement de groupe' ? 'readonly' : ''} />
+													           
+													<span class="print-annot">${resolvedAnnotation}</span>
+                                                </td>
+                                                <td class="no-print"><button type="submit" formaction="${pageContext.request.contextPath}/appel/etudiant-ponctuel?idSeance=${seance.idSeance}&amp;idEtudiant=${ep.id}&amp;actionPonctuelle=retirerPonctuel" formmethod="post" class="btn btn-outline-danger btn-sm" onclick="return confirm('Retirer ?');"><i class="fas fa-times"></i></button>
+                                                </td>
+                                            </tr>
+                                        </c:if>
+                                    </c:forEach>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-16 no-print">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Valider l'appel</button>
+                        </div>
                     </div>
+                </form>
 
-                    <%-- Corps --%>
-                    <div class="cal-grid">
-
-                        <div class="cal-time-col">
-                            <c:forEach var="h" begin="8" end="18">
-                                <div class="cal-hour-label" style="top:${(h-8)*60}px">${h}h</div>
-                                <div class="cal-grid-line"  style="top:${(h-8)*60}px"></div>
-                            </c:forEach>
-                        </div>
-
-                        <%-- Macro : colonne de jour 1 --%>
-                        <div class="cal-day-col">
-                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
-                            <c:forEach var="seance" items="${day1}">
-                                <div class="cal-seance ${seance.appelFait?'done':''}"
-                                     data-id-seance="${seance.idSeance}"
-                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
-                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
-                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
-                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
-                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
+                <%-- Ajout ponctuel (changement de groupe) — calcul inline pour rester compatible main --%>
+                <div class="card-section appel-ponctuel-section">
+                    <div class="section-title"><i class="fas fa-user-plus"></i> Ajouter ponctuellement <small class="text-muted">(changement de groupe)</small>
+                    </div>
+                    <form method="post" action="${pageContext.request.contextPath}/appel/etudiant-ponctuel" class="form-inline">
+                        <input type="hidden" name="actionPonctuelle" value="ajouterPonctuel" />
+                        <input type="hidden" name="idSeance" value="${seance.idSeance}" />
+                        <div class="form-group" style="flex:1;max-width:400px;">
+                            <div class="ms-wrapper ms-dropup" id="ms-ponctuel"
+                                 data-single="true" data-name="idEtudiant"
+                                 data-placeholder="Sélectionner un étudiant…">
+                                <div class="ms-control" onclick="msToggle('ms-ponctuel')">
+                                    <div class="ms-tags" id="ms-ponctuel-tags">
+                                        <span class="ms-placeholder" id="ms-ponctuel-placeholder">Sélectionner un étudiant…</span>
+                                    </div>
+                                    <span class="ms-chevron">&#9660;</span>
                                 </div>
-                            </c:forEach>
-                        </div>
-
-                        <%-- Colonne de jour 2 --%>
-                        <div class="cal-day-col">
-                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
-                            <c:forEach var="seance" items="${day2}">
-                                <div class="cal-seance ${seance.appelFait?'done':''}"
-                                     data-id-seance="${seance.idSeance}"
-                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
-                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
-                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
-                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
-                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
+                                <div class="ms-dropdown">
+                                    <div class="ms-search-wrap">
+                                        <input type="text" class="ms-search" placeholder="Rechercher…"
+                                               oninput="msFilter('ms-ponctuel', this.value)"
+                                               onclick="event.stopPropagation()"/>
+                                    </div>
+                                    <ul class="ms-list" id="ms-ponctuel-list">
+                                        <c:forEach var="u" items="${tousEtudiants}">
+                                            <li data-value="${u.id}"
+                                                data-label="${u.nom} ${u.prenom}"
+                                                data-search="${u.nom} ${u.prenom}"
+                                                onclick="msToggleItem('ms-ponctuel', this)">
+                                                ${fn:toUpperCase(u.nom)} ${u.prenom}
+                                                <small class="text-muted">(${u.role.name() eq 'ELEVEFI' ? 'FI' : 'FA'})</small>
+                                            </li>
+                                        </c:forEach>
+                                    </ul>
                                 </div>
-                            </c:forEach>
+                            </div>
+                            <div id="ms-ponctuel-inputs"></div>
                         </div>
-
-                        <%-- Colonne de jour 3 --%>
-                        <div class="cal-day-col">
-                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
-                            <c:forEach var="seance" items="${day3}">
-                                <div class="cal-seance ${seance.appelFait?'done':''}"
-                                     data-id-seance="${seance.idSeance}"
-                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
-                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
-                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
-                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
-                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
-                                </div>
-                            </c:forEach>
-                        </div>
-
-                        <%-- Colonne de jour 4 --%>
-                        <div class="cal-day-col">
-                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
-                            <c:forEach var="seance" items="${day4}">
-                                <div class="cal-seance ${seance.appelFait?'done':''}"
-                                     data-id-seance="${seance.idSeance}"
-                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
-                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
-                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
-                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
-                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
-                                </div>
-                            </c:forEach>
-                        </div>
-
-                        <%-- Colonne de jour 5 --%>
-                        <div class="cal-day-col">
-                            <c:forEach var="h" begin="8" end="18"><div class="cal-grid-line" style="top:${(h-8)*60}px"></div></c:forEach>
-                            <c:forEach var="seance" items="${day5}">
-                                <div class="cal-seance ${seance.appelFait?'done':''}"
-                                     data-id-seance="${seance.idSeance}"
-                                     data-nom-seance="<c:out value='${not empty seance.cours ? seance.cours.nomCours : "—"}'/>"
-                                     data-date-seance="${seance.heureDebut.dayOfMonth}/${seance.heureDebut.monthValue}/${seance.heureDebut.year} à ${seance.heureDebut.hour}h${seance.heureDebut.minute < 10 ? '0' : ''}${seance.heureDebut.minute}"
-                                     style="top:${(seance.heureDebut.hour-8)*60+seance.heureDebut.minute}px;height:${seance.heureFin.hour*60+seance.heureFin.minute-seance.heureDebut.hour*60-seance.heureDebut.minute-2}px;">
-                                    <div class="cal-seance-name">${not empty seance.cours ? seance.cours.nomCours : '—'}</div>
-                                    <div class="cal-seance-time">${seance.heureDebut.hour}h–${seance.heureFin.hour}h</div>
-                                    <c:if test="${seance.appelFait}"><div style="color:var(--color-success);font-size:0.7rem;"><i class="fas fa-check"></i> fait</div></c:if>
-                                </div>
-                            </c:forEach>
-                        </div>
-
-                    </div><%-- end cal-grid --%>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter</button>
+                    </form>
                 </div>
-            </div>
 
-            <div class="cal-legend mt-3">
-                <span><span class="cal-legend-dot" style="background:var(--cal-seance-bg);border:1px solid var(--cal-seance-border);"></span> Appel à faire / Cours à venir</span>
-                <span><span class="cal-legend-dot" style="background:var(--cal-done-bg);border:1px solid var(--cal-done-border);"></span> Appel effectué</span>
-            </div>
-        </div><%-- end .card-section calendrier --%>
-
-        <%-- ══ Panneau latéral ════════════════════════════════════════════ --%>
-        <div class="cal-side-panel" id="side-panel">
-            <div class="cal-side-panel-header">
-                <span class="cal-side-panel-title" id="panel-title">
-                    <i class="fas fa-clipboard-list"></i> Détail de la séance
-                </span>
-                <button class="btn btn-link btn-sm" id="close-panel"
-                        style="color:var(--color-muted);padding:0;">
-                    <i class="fas fa-times fa-lg"></i>
-                </button>
-            </div>
-            <div class="cal-side-panel-body" id="side-panel-body">
-                <p class="empty-state">Cliquez sur une séance pour afficher les détails.</p>
-            </div>
-        </div>
-
-    </div><%-- end .cal-layout --%>
-</div><%-- end .page-wrapper-cal --%>
-
-<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
-<script>
-var CTX = '${pageContext.request.contextPath}';
-var USER_ROLE = '${sessionScope.user.role.name}'; // Récupération du rôle
-
-/* ── Ligne rouge heure courante ───────────────────────────────── */
-(function() {
-    var container = document.getElementById('cal-container');
-    if (!container) return;
-    function localDate(s) { var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
-    var ws = localDate(container.dataset.weekStart);
-    var we = localDate(container.dataset.weekEnd);
-    we.setHours(23,59,59,999);
-    var now = new Date();
-    if (now < ws || now > we) return;
-    var h = now.getHours(), m = now.getMinutes();
-    if (h < 8 || h >= 18) return;
-    var top = (h - 8) * 60 + m;
-    var jd  = now.getDay();
-    if (jd < 1 || jd > 5) return;
-    var cols = document.querySelectorAll('.cal-day-col');
-    if (jd - 1 >= cols.length) return;
-    var line = document.createElement('div');
-    line.className = 'cal-time-now';
-    line.style.top  = top + 'px';
-    cols[jd - 1].appendChild(line);
-})();
-
-/* ── Panneau latéral de détail ───────────────────────────────── */
-document.querySelectorAll('.cal-seance').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-        e.stopPropagation();
-        var id   = this.dataset.idSeance;
-        var name = this.dataset.nomSeance || (this.querySelector('.cal-seance-name') ? this.querySelector('.cal-seance-name').textContent.trim() : 'Séance');
-        var date = this.dataset.dateSeance || '';
-        openPanel(id, name, date);
-    });
-});
-
-document.getElementById('close-panel').addEventListener('click', function() {
-    document.getElementById('side-panel').classList.remove('open');
-});
-
-function openPanel(idSeance, nomSeance, dateSeance) {
-    var panel = document.getElementById('side-panel');
-    var body  = document.getElementById('side-panel-body');
-    var title = document.getElementById('panel-title');
-
-    // Comportement ÉTUDIANT (Déclaration d'absence)
-    if (USER_ROLE === 'ELEVEFI' || USER_ROLE === 'ELEVEFA') {
-        title.innerHTML = '<i class="fas fa-calendar-plus"></i> Déclarer une absence';
-        panel.classList.add('open');
-        
-        var htmlForm = '<div style="padding:16px;">' +
-            '<p class="text-muted text-sm mb-3">Sélectionnez le motif pour déclarer votre absence à ce cours. Votre demande sera envoyée à la scolarité et l\'enseignant sera notifié.</p>' +
-            '<div class="alert alert-info" style="font-size:0.95rem; padding:10px 14px; margin-bottom:20px; background-color:#e8f4fd; border-left:4px solid #0056b3; border-radius:4px;">' +
-                '<strong style="color:#0056b3;">' + nomSeance + '</strong><br/>' +
-                '<i class="far fa-clock" style="color:#0056b3; margin-top:6px;"></i> ' + dateSeance +
-            '</div>' +
-            '<form method="post" action="' + CTX + '/justificatif" enctype="multipart/form-data">' +
-                '<input type="hidden" name="action" value="demande_seance"/>' +
-                '<input type="hidden" name="idSeance" value="' + idSeance + '"/>' +
-                '<div class="form-group">' +
-                    '<label class="form-label">Motif de l\'absence <span class="text-danger">*</span></label>' +
-                    '<input type="text" name="motif" class="form-control" placeholder="Ex : Maladie, Transport, Convocation..." required/>' +
-                '</div>' +
-                '<div class="form-group">' +
-                    '<label class="form-label">Justificatif PDF <small class="text-muted">(Optionnel)</small></label>' +
-                    '<input type="file" name="fichierPdf" class="form-control" accept=".pdf"/>' +
-                '</div>' +
-                '<button type="submit" class="btn btn-primary btn-block mt-4"><i class="fas fa-paper-plane"></i> Envoyer la demande</button>' +
-            '</form>' +
-        '</div>';
-        
-        body.innerHTML = htmlForm;
-        return;
-    }
-
-    // Comportement STAFF & ENSEIGNANT (Faire l'appel)
-    title.innerHTML = '<i class="fas fa-clipboard-list"></i> ' +
-        nomSeance.replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    panel.classList.add('open');
-    body.innerHTML  = '<div style="text-align:center;padding:40px 16px;color:#aaa;">' +
-        '<i class="fas fa-spinner fa-spin fa-2x"></i>' +
-        '<p style="margin-top:12px;">Chargement…</p></div>';
-
-    /* Récupère la page /appel et extrait .page-wrapper (réutilisation totale) */
-    fetch(CTX + '/appel?idSeance=' + encodeURIComponent(idSeance), { credentials: 'same-origin' })
-        .then(function(r) {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            /* Détecte un redirect vers /home ou /connection (rôle non autorisé) */
-            var finalPath = new URL(r.url).pathname;
-            if (finalPath === CTX + '/home' || finalPath === '/home' ||
-                finalPath === CTX + '/connection' || finalPath === '/connection') {
-                body.innerHTML =
-                    '<div style="text-align:center;padding:32px 16px;color:var(--color-muted);">' +
-                    '<i class="fas fa-eye-slash fa-2x"></i>' +
-                    '<p style="margin-top:12px;">Vous n\'avez pas accès à la fiche d\'appel.</p>' +
-                    '<a href="' + CTX + '/appel?idSeance=' + idSeance + '" class="btn btn-outline-primary btn-sm mt-8">' +
-                    '<i class="fas fa-external-link-alt"></i> Ouvrir en plein écran</a>' +
-                    '</div>';
-                return Promise.resolve(null);
+            </c:otherwise>
+        </c:choose>
+    </div>
+    <script>
+        /**
+         * Coche automatiquement les boutons radios correspondants au statut sélectionné
+         * pour tous les étudiants de la liste d'appel.
+         * @param {string} statut - 'PRESENT', 'ABSENT' ou 'EN_RETARD'
+         */
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio' && e.target.closest('.btn-group-toggle-appel')) {
+                const group = e.target.closest('.btn-group-toggle-appel');
+                group.querySelectorAll('.btn-status').forEach(b => b.classList.remove('active'));
+                e.target.closest('.btn-status').classList.add('active');
             }
-            return r.text();
-        })
-        .then(function(html) {
-            if (!html) return;
-            var doc     = new DOMParser().parseFromString(html, 'text/html');
-            var wrapper = doc.querySelector('.page-wrapper');
-            body.innerHTML = wrapper
-                ? wrapper.innerHTML
-                : '<p class="text-danger">Contenu non disponible.</p>';
-        })
-        .catch(function(err) {
-            body.innerHTML = '<p class="text-danger"><i class="fas fa-exclamation-triangle"></i> ' +
-                'Erreur : ' + err.message + '</p>';
         });
-}
-</script>
+
+        function marquerTous(statut) {
+            document.querySelectorAll('.btn-group-toggle-appel').forEach(function(group) {
+                group.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+                    radio.checked = (radio.value === statut);
+                });
+                group.querySelectorAll('.btn-status').forEach(function(btn) {
+                    btn.classList.remove('active');
+                });
+                const target = group.querySelector('input[value="' + statut + '"]');
+                if (target) target.closest('.btn-status').classList.add('active');
+            });
+        }
+    </script>
+    <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp" />
 </body>
 </html>
 ```
@@ -6687,7 +7616,7 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>${classe.nomClasse} — IPM Scolarité</title>
+    <title>${classe.nomClasse} — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -6710,14 +7639,38 @@ function openPanel(idSeance, nomSeance, dateSeance) {
         <form method="post" action="${pageContext.request.contextPath}/classe" class="form-inline mb-4">
             <input type="hidden" name="action" value="add-eleve"/>
             <input type="hidden" name="idClasse" value="${classe.idClasse}"/>
-            <div class="form-group" style="flex:1;max-width:320px;">
-                <select name="idUser" class="form-control" required>
-                    <option value="">— Choisir un étudiant à ajouter —</option>
-                    <%-- CORRECTION ICI : On utilise notEnrolled (envoyé par le Controller) --%>
-                    <c:forEach var="u" items="${notEnrolled}">
-                        <option value="${u.id}">${u.prenom} ${u.nom} (${u.role.name})</option>
-                    </c:forEach>
-                </select>
+            <div class="form-group" style="flex:1;max-width:360px;">
+                <div class="ms-wrapper" id="ms-classe-eleve"
+                     data-single="true" data-name="idUser"
+                     data-placeholder="— Choisir un étudiant à ajouter —">
+                    <div class="ms-control" onclick="msToggle('ms-classe-eleve')">
+                        <div class="ms-tags" id="ms-classe-eleve-tags">
+                            <span class="ms-placeholder" id="ms-classe-eleve-placeholder">— Choisir un étudiant à ajouter —</span>
+                        </div>
+                        <span class="ms-chevron">&#9660;</span>
+                    </div>
+                    <div class="ms-dropdown">
+                        <div class="ms-search-wrap">
+                            <input type="text" class="ms-search" placeholder="Rechercher…"
+                                   oninput="msFilter('ms-classe-eleve', this.value)"
+                                   onclick="event.stopPropagation()"/>
+                        </div>
+                        <ul class="ms-list" id="ms-classe-eleve-list">
+                            <c:forEach var="u" items="${notEnrolled}">
+                                <c:if test="${u.role == 'ELEVEFI' or u.role == 'ELEVEFA'}">
+                                    <li data-value="${u.id}"
+                                        data-label="${u.prenom} ${u.nom}"
+                                        data-search="${u.prenom} ${u.nom}"
+                                        onclick="msToggleItem('ms-classe-eleve', this)">
+                                        ${u.prenom} ${u.nom}
+                                        <small class="text-muted">(${u.role.name})</small>
+                                    </li>
+                                </c:if>
+                            </c:forEach>
+                        </ul>
+                    </div>
+                </div>
+                <div id="ms-classe-eleve-inputs"></div>
             </div>
             <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> Ajouter</button>
         </form>
@@ -6810,7 +7763,7 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Élèves de la classe — IPM Scolarité</title>
+    <title>Élèves de la classe — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -6881,7 +7834,7 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Classes — IPM Scolarité</title>
+    <title>Classes — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -6915,12 +7868,14 @@ function openPanel(idSeance, nomSeance, dateSeance) {
                         <td class="text-bold">${cl.nomClasse}</td>
                         <td class="text-center"><span class="badge badge-abj">${cl.eleves.size()}</span></td>
                         <td><a href="${pageContext.request.contextPath}/classe?idClasse=${cl.idClasse}" class="btn btn-outline-primary btn-sm"><i class="fas fa-users"></i> Gérer</a></td>
-                        <c:if test="${not readOnly}">
-                        <td><form method="post" action="${pageContext.request.contextPath}/classes">
+						<!--
+						<c:if test="${not readOnly}">
+							<td><form method="post" action="${pageContext.request.contextPath}/classes">
                             <input type="hidden" name="action" value="delete"/><input type="hidden" name="id" value="${cl.idClasse}"/>
                             <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></button>
                         </form></td>
                         </c:if>
+						-->
                     </tr>
                 </c:forEach>
                 </tbody>
@@ -6946,7 +7901,7 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Connexion — IPM Scolarité</title>
+    <title>Connexion — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">
@@ -6954,7 +7909,7 @@ function openPanel(idSeance, nomSeance, dateSeance) {
     <div class="auth-card">
         <div class="text-center mb-4">
             <i class="fas fa-university fa-2x text-primary"></i>
-            <h1 class="auth-title mt-2">IPM Scolarité</h1>
+            <h1 class="auth-title mt-2">UT Capitole</h1>
             <p class="auth-subtitle">Connectez-vous à votre espace</p>
         </div>
 
@@ -6999,142 +7954,163 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 
 ```jsp
 <%@ page contentType="text/html;charset=UTF-8" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Gestion des cours</title>
-    <style>
-        details > summary { cursor: pointer; user-select: none; }
-        details[open] > summary { font-weight: bold; }
-        .seances-list { margin: 6px 0 0 16px; padding: 0; list-style: disc; }
-        .seances-list li { padding: 2px 0; font-size: 0.92em; color: #333; }
-        .btn-edit-toggle { background: none; border: none; cursor: pointer; color: #2980b9; text-decoration: underline; font-size: 0.95em; }
-        .edit-form { display: none; margin-top: 4px; }
-        .edit-form.active { display: flex; gap: 6px; align-items: center; }
-        .edit-form input[type=text] { padding: 3px 6px; font-size: 0.95em; border: 1px solid #aaa; border-radius: 3px; }
-        .edit-form button { padding: 3px 10px; font-size: 0.9em; border-radius: 3px; cursor: pointer; }
-        tr.inactif td { opacity: 0.55; }
-    </style>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp" />
 </head>
-<body style="padding: 24px;">
 
-    <nav>
-        <a href="${pageContext.request.contextPath}/home">← Accueil</a> |
-        <a href="${pageContext.request.contextPath}/classes">Classes</a> |
-        <a href="${pageContext.request.contextPath}/groupes">Groupes</a> |
-        <a href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a> |
-        <a href="${pageContext.request.contextPath}/seances">Séances</a>
-    </nav>
+<body>
+    <jsp:include page="/WEB-INF/jsp/partials/navbar.jsp" />
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1 class="page-title"><i class="fas fa-book"></i> Gestion des cours</h1>
+        </div>
 
-    <h2>Gestion des cours</h2>
+        <div class="card-section">
+            <div class="section-title"><i class="fas fa-plus-circle"></i> Nouveau cours</div>
+            <form method="post" action="${pageContext.request.contextPath}/cours" class="form-inline mb-4">
+                <input type="hidden" name="action" value="create" />
+                <div class="form-group" style="flex:1; max-width:420px;">
+                    <input type="text" name="nomCours" class="form-control" placeholder="ex: Algorithmique"
+                        required />
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter</button>
+            </form>
 
-    <%-- ===== Formulaire de création ===== --%>
-    <form method="post" action="${pageContext.request.contextPath}/cours">
-        <input type="hidden" name="action" value="create"/>
-        <p>
-            <label>Nom du cours<br/>
-                <input type="text" name="nomCours" placeholder="ex: Algorithmique" required/>
-            </label>
-            &nbsp;
-            <button type="submit">Ajouter le cours</button>
-        </p>
-    </form>
+            <div class="section-title"><i class="fas fa-list"></i> Cours existants</div>
 
-    <%-- ===== Tableau des cours ===== --%>
-    <h3>Cours existants</h3>
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>Séances associées</th>
-                <th>Statut</th>
-            </tr>
-        </thead>
-        <tbody>
-            <c:forEach var="c" items="${cours}">
-                <tr class="${c.actif ? '' : 'inactif'}">
+            <c:choose>
+                <c:when test="${empty cours}">
+                    <p class="empty-state">Aucun cours créé.</p>
+                </c:when>
+                <c:otherwise>
+                    <div class="table-responsive">
+                        <table class="miage-table">
+                            <thead>
+                                <tr>
+                                    <th>Nom du cours</th>
+                                    <th>Séances associées</th>
+                                    <th class="col-actions">Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <c:forEach var="c" items="${cours}">
+                                    <tr class="${c.actif ? '' : 'inactif'}">
+                                        <td class="text-bold">
+                                            <span id="label-${c.idCours}">${c.nomCours}</span>
+                                            <br />
+                                            <button class="btn btn-outline-primary btn-sm mt-2"
+                                                onclick="toggleEdit('${c.idCours}')">✏ Modifier</button>
 
-                    <%-- ===== Nom + formulaire de modification inline ===== --%>
-                    <td>
-                        <span id="label-${c.idCours}">${c.nomCours}</span>
-                        <br/>
-                        <button class="btn-edit-toggle" onclick="toggleEdit(${c.idCours})">✏ Modifier</button>
+                                            <form method="post"
+                                                action="${pageContext.request.contextPath}/cours"
+                                                class="edit-form" id="edit-form-${c.idCours}"
+                                                style="display:none;margin-top:8px;">
+                                                <input type="hidden" name="action" value="update" />
+                                                <input type="hidden" name="idCours" value="${c.idCours}" />
+                                                <input type="text" name="nomCours" class="form-control"
+                                                    value="${c.nomCours}" required />
+                                                <div style="margin-top:8px; display:flex; gap:8px;">
+                                                    <button type="submit"
+                                                        class="btn btn-primary btn-sm">Valider</button>
+                                                    <button type="button"
+                                                        class="btn btn-outline-danger btn-sm"
+                                                        onclick="toggleEdit('${c.idCours}')">Annuler</button>
+                                                </div>
+                                            </form>
+                                        </td>
 
-                        <form method="post" action="${pageContext.request.contextPath}/cours"
-                              class="edit-form" id="edit-form-${c.idCours}">
-                            <input type="hidden" name="action"  value="update"/>
-                            <input type="hidden" name="idCours" value="${c.idCours}"/>
-                            <input type="text"   name="nomCours" value="${c.nomCours}" required/>
-                            <button type="submit">Valider</button>
-                            <button type="button" onclick="toggleEdit(${c.idCours})">Annuler</button>
-                        </form>
-                    </td>
+                                        <td>
+                                            <c:choose>
+                                                <c:when test="${not empty c.seances}">
+                                                    <details>
+                                                        <summary>${fn:length(c.seances)} séance(s) — cliquer
+                                                            pour afficher</summary>
+                                                        <ul class="seances-list">
+                                                            <c:forEach var="s" items="${c.seances}">
+                                                                <li>
+                                                                    ${DateFormatUtil.formatDateTime(s.heureDebut)} → ${DateFormatUtil.formatDateTime(s.heureFin)}
+                                                                    <c:if test="${not empty s.enseignant}">
+                                                                        (${s.enseignant.prenom}
+                                                                        ${s.enseignant.nom})</c:if>
+                                                                </li>
+                                                            </c:forEach>
+                                                        </ul>
+                                                    </details>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <em class="text-muted">Aucune séance</em>
+                                                </c:otherwise>
+                                            </c:choose>
+                                        </td>
 
-                    <%-- ===== Liste déroulante des séances ===== --%>
-                    <td>
-                        <c:choose>
-                            <c:when test="${not empty c.seances}">
-                                <details>
-                                    <summary>${fn:length(c.seances)} séance(s) — cliquer pour afficher</summary>
-                                    <ul class="seances-list">
-                                        <c:forEach var="s" items="${c.seances}">
-                                            <li>
-                                                ${s.heureDebut} → ${s.heureFin}
-                                                <c:if test="${not empty s.enseignant}">
-                                                    (${s.enseignant.prenom} ${s.enseignant.nom})
-                                                </c:if>
-                                            </li>
-                                        </c:forEach>
-                                    </ul>
-                                </details>
-                            </c:when>
-                            <c:otherwise>
-                                <em style="color: #999;">Aucune séance</em>
-                            </c:otherwise>
-                        </c:choose>
-                    </td>
+                                        <td class="actions">
+                                            <div class="status-cell">
+                                                <c:choose>
+                                                    <c:when test="${c.actif}">
+                                                        <span class="text-success">✔ Actif</span>
+                                                        <form method="post"
+                                                            action="${pageContext.request.contextPath}/cours"
+                                                            style="display:inline;margin-left:8px;">
+                                                            <input type="hidden" name="action"
+                                                                value="desactiver" />
+                                                            <input type="hidden" name="idCours"
+                                                                value="${c.idCours}" />
+                                                            <button type="submit"
+                                                                class="btn btn-outline-danger btn-sm">Désactiver</button>
+                                                        </form>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <span class="text-muted">✘ Inactif</span>
+                                                        <form method="post"
+                                                            action="${pageContext.request.contextPath}/cours"
+                                                            style="display:inline;margin-left:8px;">
+                                                            <input type="hidden" name="action"
+                                                                value="activer" />
+                                                            <input type="hidden" name="idCours"
+                                                                value="${c.idCours}" />
+                                                            <button type="submit"
+                                                                class="btn btn-success btn-sm">Activer</button>
+                                                        </form>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </c:forEach>
+                            </tbody>
+                        </table>
+                    </div>
+                </c:otherwise>
+            </c:choose>
 
-                    <%-- ===== Activation / Désactivation ===== --%>
-                    <td>
-                        <c:choose>
-                            <c:when test="${c.actif}">
-                                <span style="color: green;">✔ Actif</span>
-                                &nbsp;
-                                <form method="post" action="${pageContext.request.contextPath}/cours" style="display:inline;">
-                                    <input type="hidden" name="action"  value="desactiver"/>
-                                    <input type="hidden" name="idCours" value="${c.idCours}"/>
-                                    <button type="submit" style="color: #c0392b; cursor: pointer;">Désactiver</button>
-                                </form>
-                            </c:when>
-                            <c:otherwise>
-                                <span style="color: #999;">✘ Inactif</span>
-                                &nbsp;
-                                <form method="post" action="${pageContext.request.contextPath}/cours" style="display:inline;">
-                                    <input type="hidden" name="action"  value="activer"/>
-                                    <input type="hidden" name="idCours" value="${c.idCours}"/>
-                                    <button type="submit" style="color: green; cursor: pointer;">Activer</button>
-                                </form>
-                            </c:otherwise>
-                        </c:choose>
-                    </td>
+        </div>
+    </div>
 
-                </tr>
-            </c:forEach>
-            <c:if test="${empty cours}">
-                <tr><td colspan="3">Aucun cours créé.</td></tr>
-            </c:if>
-        </tbody>
-    </table>
-
+    <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp" />
     <script>
         function toggleEdit(id) {
             var form = document.getElementById('edit-form-' + id);
-            form.classList.toggle('active');
+            if (!form) return;
+            var isActive = form.style.display === 'block' || form.classList.contains('active');
+            if (isActive) {
+                form.style.display = 'none';
+                form.classList.remove('active');
+            } else {
+                form.style.display = 'block';
+                form.classList.add('active');
+            }
         }
     </script>
 </body>
+
 </html>
 ```
 
@@ -7149,7 +8125,7 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Inscription — IPM Scolarité</title>
+    <title>Inscription — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">
@@ -7158,7 +8134,7 @@ function openPanel(idSeance, nomSeance, dateSeance) {
         <div class="text-center mb-4">
             <i class="fas fa-user-plus fa-2x text-primary"></i>
             <h1 class="auth-title mt-2">Créer un compte</h1>
-            <p class="auth-subtitle">Rejoignez la plateforme IPM Scolarité</p>
+            <p class="auth-subtitle">Rejoignez la plateforme UT Capitole</p>
         </div>
 
         <c:if test="${not empty sessionScope.error_msg}">
@@ -7187,7 +8163,11 @@ function openPanel(idSeance, nomSeance, dateSeance) {
                 </div>
                 <div class="form-group">
                     <label class="form-label"><i class="fas fa-calendar text-primary"></i> Date de naissance</label>
-                    <input type="date" name="birthdate" class="form-control" required/>
+					
+					<jsp:useBean id="now" class="java.util.Date" />
+										<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" var="todayString" />
+
+                    <input type="date" name="birthdate" class="form-control" max="${todayString}" required/>
                 </div>
             </div>
             <div class="form-row form-row-2">
@@ -7231,75 +8211,119 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 
 ```jsp
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-    <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-        <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
-            <!DOCTYPE html>
-            <html lang="fr">
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<!DOCTYPE html>
+<html lang="fr">
 
-            <head>
-                <meta charset="UTF-8" />
-                <title>Statistiques d'Absences</title>
-            </head>
+<head>
+    <title>Statistiques d'Absences</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp" />
+</head>
 
-            <body style="padding:24px; font-family:Arial,sans-serif; max-width:800px;">
-                <h2>Statistiques d'Absences d'un Étudiant</h2>
+<body>
+    <jsp:include page="/WEB-INF/jsp/partials/navbar.jsp" />
 
-                <form action="${pageContext.request.contextPath}/enseignant/statistiques-absences" method="GET"
-                    style="margin-bottom: 24px; padding: 12px; border: 1px solid #ccc;">
-                    <div style="margin-bottom: 12px;">
-                        <label for="etudiantId">Étudiant :</label><br>
-                        <select name="etudiantId" id="etudiantId" style="width: 100%; padding: 4px;" required>
-                            <option value="">-- Sélectionner un étudiant --</option>
-                            <c:forEach var="etudiant" items="${etudiants}">
-                                <option value="${etudiant.id}" ${etudiant.id==selectedEtudiantId ? 'selected' : '' }>
-                                    ${etudiant.nom} ${etudiant.prenom}</option>
-                            </c:forEach>
-                        </select>
+    <div class="page-wrapper stats-page">
+        <div class="card-section stats-hero">
+            <div>
+                <div class="section-title"><i class="fas fa-chart-line"></i> Statistiques d'Absences</div>
+                <p class="stats-lead">Sélectionnez un étudiant, un cours, ou les deux pour analyser les
+                    absences et retards.</p>
+            </div>
+        </div>
+
+        <form action="${pageContext.request.contextPath}/enseignant/statistiques-absences" method="GET"
+            class="card-section card-section-sm stats-filter-form">
+            <div class="stats-filter-grid">
+                <div class="form-group">
+                    <label for="etudiantId" class="form-label">Étudiant</label>
+                    <div class="ms-wrapper" id="ms-stats-etudiant"
+                         data-single="true" data-name="etudiantId"
+                         data-placeholder="-- Sélectionner un étudiant --">
+                        <div class="ms-control" onclick="msToggle('ms-stats-etudiant')">
+                            <div class="ms-tags" id="ms-stats-etudiant-tags">
+                                <span class="ms-placeholder" id="ms-stats-etudiant-placeholder">-- Sélectionner un étudiant --</span>
+                            </div>
+                            <span class="ms-chevron">&#9660;</span>
+                        </div>
+                        <div class="ms-dropdown">
+                            <div class="ms-search-wrap">
+                                <input type="text" class="ms-search" placeholder="Rechercher…"
+                                       oninput="msFilter('ms-stats-etudiant', this.value)"
+                                       onclick="event.stopPropagation()"/>
+                            </div>
+                            <ul class="ms-list" id="ms-stats-etudiant-list">
+                                <c:forEach var="etudiant" items="${etudiants}">
+                                    <li data-value="${etudiant.id}"
+                                        data-label="${etudiant.nom} ${etudiant.prenom}"
+                                        data-search="${etudiant.nom} ${etudiant.prenom}"
+                                        onclick="msToggleItem('ms-stats-etudiant', this)">
+                                        ${etudiant.nom} ${etudiant.prenom}
+                                    </li>
+                                </c:forEach>
+                            </ul>
+                        </div>
                     </div>
-
-                    <div style="margin-bottom: 12px;">
-                        <label for="cours">Cours :</label><br>
-                        <select name="cours" id="cours" style="width: 100%; padding: 4px;">
-                            <option value="">-- Tous les cours --</option>
-                            <c:forEach var="c" items="${cours}">
-                                <option value="${c}" ${c==selectedCours ? 'selected' : '' }>${c}</option>
-                            </c:forEach>
-                        </select>
+                    <div id="ms-stats-etudiant-inputs">
+                        <c:if test="${not empty selectedEtudiantId}">
+                            <input type="hidden" name="etudiantId" data-ms-val="${selectedEtudiantId}" value="${selectedEtudiantId}"/>
+                        </c:if>
                     </div>
+                </div>
 
-                    <button type="submit"
-                        style="padding: 8px 16px; background-color: #007bff; color: white; border: none; cursor: pointer;">
-                        Rechercher
-                    </button>
-                    <a href="${pageContext.request.contextPath}/"
-                        style="margin-left: 12px; text-decoration: none;">Retour au tableau de bord</a>
-                </form>
+                <div class="form-group">
+                    <label for="cours" class="form-label">Cours</label>
+                    <select name="cours" id="cours" class="form-control">
+                        <option value="">-- Sélectionner un cours --</option>
+                        <c:forEach var="c" items="${cours}">
+                            <option value="${c}" ${c==selectedCours ? 'selected' : '' }>${c}</option>
+                        </c:forEach>
+                    </select>
+                </div>
+            </div>
 
-                <c:if test="${not empty selectedEtudiant}">
-                    <h3>Résultats pour ${selectedEtudiant.nom} ${selectedEtudiant.prenom}
-                        <c:if test="${not empty selectedCours}"> en ${selectedCours}</c:if>
-                    </h3>
+            <div class="stats-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i>
+                    Rechercher</button>
+            </div>
+        </form>
 
-                    <div style="background-color: #f8f9fa; padding: 16px; margin-bottom: 24px; border-radius: 4px;">
-                        <p><strong>Taux d'absence : </strong>
-                            <fmt:formatNumber value="${tauxAbsence}" maxFractionDigits="2" /> %
-                        </p>
-                        <p style="font-size: 0.9em; color: #555;">(Basé sur ${totalAbsences} absence(s) sur
-                            ${totalAppels} appel(s) effectué(s))</p>
-                        <p><strong>Taux de retard : </strong>
-                            <fmt:formatNumber value="${tauxRetard}" maxFractionDigits="2" /> %
-                        </p>
-                        <p style="font-size: 0.9em; color: #555;">(Basé sur ${totalRetards} retard(s) sur ${totalAppels}
-                            appel(s) effectué(s))</p>
+        <c:if test="${not empty selectedEtudiant}">
+            <div class="card-section stats-results-header">
+                <div class="section-title">Résultats pour ${selectedEtudiant.nom} ${selectedEtudiant.prenom}
+                    <c:if test="${not empty selectedCours}"> en ${selectedCours}</c:if>
+                </div>
+            </div>
+
+            <div class="stats-summary-grid">
+                <div class="card-section stats-metric">
+                    <div class="stats-metric-label">Taux d'absence</div>
+                    <div class="stats-metric-value text-danger">
+                        <fmt:formatNumber value="${tauxAbsence}" maxFractionDigits="2" /> %
                     </div>
+                    <div class="stats-metric-hint">Basé sur ${totalAbsences} absence(s) sur ${totalAppels}
+                        appel(s)</div>
+                </div>
+                <div class="card-section stats-metric">
+                    <div class="stats-metric-label">Taux de retard</div>
+                    <div class="stats-metric-value text-warning">
+                        <fmt:formatNumber value="${tauxRetard}" maxFractionDigits="2" /> %
+                    </div>
+                    <div class="stats-metric-hint">Basé sur ${totalRetards} retard(s) sur ${totalAppels}
+                        appel(s)</div>
+                </div>
+            </div>
 
-                    <h4>Liste des Absences et Retards</h4>
-                    <c:choose>
-                        <c:when test="${empty infractions}">
-                            <p>Aucune absence ou retard pour cet étudiant.</p>
-                        </c:when>
-                        <c:otherwise>
-                            <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+            <div class="card-section">
+                <div class="section-title"><i class="fas fa-list"></i> Liste des absences et retards</div>
+                <c:choose>
+                    <c:when test="${empty infractions}">
+                        <p class="empty-state stats-empty">Aucune absence ou retard pour cet étudiant.</p>
+                    </c:when>
+                    <c:otherwise>
+                        <div class="table-responsive">
+                            <table class="miage-table">
                                 <thead>
                                     <tr>
                                         <th>Séance</th>
@@ -7327,12 +8351,125 @@ function openPanel(idSeance, nomSeance, dateSeance) {
                                     </c:forEach>
                                 </tbody>
                             </table>
-                        </c:otherwise>
-                    </c:choose>
-                </c:if>
-            </body>
+                        </div>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+        </c:if>
 
-            </html>
+        <c:if test="${bilanCours}">
+            <div class="card-section stats-course-section">
+                <div class="section-title"><i class="fas fa-book"></i> Bilan du cours : ${selectedCours}
+                </div>
+
+                <div class="stats-summary-grid">
+                    <div class="card-section stats-metric stats-metric-wide">
+                        <div class="stats-metric-label">Nombre moyen d'absences par étudiant</div>
+                        <div class="stats-metric-value">
+                            <fmt:formatNumber value="${averageAbsencesCours}" maxFractionDigits="2" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title section-title-sm">Étudiants avec plus de 3 absences injustifiées
+                </div>
+                <c:choose>
+                    <c:when test="${empty etudiantsAProblem}">
+                        <p class="empty-state stats-empty">Aucun étudiant ne dépasse 3 absences injustifiées
+                            pour ce cours.</p>
+                    </c:when>
+                    <c:otherwise>
+                        <div class="table-responsive stats-table-spacer">
+                            <table class="miage-table">
+                                <thead>
+                                    <tr>
+                                        <th>Étudiant</th>
+                                        <th>Email</th>
+                                        <th>Nombre d'absences injustifiées</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <c:forEach var="entry" items="${etudiantsAProblem}">
+                                        <tr>
+                                            <td>${entry.key.nom} ${entry.key.prenom}</td>
+                                            <td>${entry.key.mail}</td>
+                                            <td class="text-danger text-bold">${entry.value}</td>
+                                        </tr>
+                                    </c:forEach>
+                                </tbody>
+                            </table>
+                        </div>
+                    </c:otherwise>
+                </c:choose>
+
+                <div class="section-title section-title-sm">Taux d'absence dans le temps</div>
+                <div class="stats-chart-wrap">
+                    <canvas id="tauxAbsenceChart"></canvas>
+                </div>
+            </div>
+
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    var labels = [];
+                    var dataRates = [];
+
+                    <c:forEach var="entry" items="${tauxAbsenceParDate}">
+                        labels.push("${entry.key}");
+                        dataRates.push(parseFloat("${entry.value}".replace(',', '.')));
+                    </c:forEach>
+
+                    if (labels.length > 0) {
+                        var ctx = document.getElementById('tauxAbsenceChart').getContext('2d');
+                        new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    label: 'Taux d\'absence (%)',
+                                    data: dataRates,
+                                    borderColor: 'rgba(121, 31, 31, 1)',
+                                    backgroundColor: 'rgba(121, 31, 31, 0.12)',
+                                    borderWidth: 2,
+                                    tension: 0.1,
+                                    fill: true,
+                                    pointBackgroundColor: 'rgba(121, 31, 31, 1)'
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        max: 100,
+                                        title: {
+                                            display: true,
+                                            text: 'Taux (%)'
+                                        }
+                                    },
+                                    x: {
+                                        title: {
+                                            display: true,
+                                            text: 'Dates des séances'
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                });
+            </script>
+        </c:if>
+    </div>
+    <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
+    <c:if test="${not empty selectedEtudiantId}">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() { msRefreshTags('ms-stats-etudiant'); });
+    </script>
+    </c:if>
+</body>
+</html>
 ```
 
 ---
@@ -7345,7 +8482,7 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Erreur — IPM Scolarité</title>
+    <title>Erreur — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">
@@ -7377,7 +8514,7 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Mot de passe oublié — IPM Scolarité</title>
+    <title>Mot de passe oublié — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">
@@ -7420,20 +8557,12 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 ```jsp
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Gestion des justificatifs — IPM Scolarité</title>
+    <title>Gestion des justificatifs — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
-    <style>
-        .filter-panel {
-            background: #fafafa;
-            border: 1px solid #e3e3e3;
-            border-radius: 4px;
-            padding: 15px;
-            margin-bottom: 20px;
-        }
-    </style>
 </head>
 <body>
 <jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
@@ -7442,100 +8571,153 @@ function openPanel(idSeance, nomSeance, dateSeance) {
         <h1 class="page-title"><i class="fas fa-file-contract"></i> Traitement des Justificatifs</h1>
     </div>
 
-    <%-- Section 1 : Filtres Avancés --%>
+    <%-- Filtre --%>
     <div class="card-section mb-4">
-        <div class="section-title"><i class="fas fa-search"></i> Filtres de Recherche Dynamiques</div>
-        <div class="filter-panel">
-            <div class="form-row form-row-3">
-                <div class="form-group">
-                    <label class="form-label">Étudiant ou Motif</label>
-                    <input type="text" id="justifSearch" class="form-control" placeholder="Rechercher étudiant, motif..." onkeyup="filterJustificatifs()"/>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Statut Validation (Enum)</label>
-                    <select id="justifStatus" class="form-control" onchange="filterJustificatifs()">
-                        <option value="ALL">Tous les statuts</option>
-                        <option value="EN_ATTENTE">En attente</option>
-                        <option value="VALIDE">Validé</option>
-                        <option value="REFUSE">Refusé</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Date Début Absence</label>
-                    <input type="date" id="justifDate" class="form-control" onchange="filterJustificatifs()"/>
-                </div>
-            </div>
+        <div class="section-title"><i class="fas fa-filter"></i> Filtrer par statut</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="?filtre=en_cours" class="btn ${filtre == 'en_cours' ? 'btn-primary' : 'btn-secondary'} btn-sm">
+                <i class="fas fa-hourglass-half"></i> En attente
+            </a>
+            <a href="?filtre=all" class="btn ${filtre == 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm">
+                <i class="fas fa-list"></i> Tous
+            </a>
+            <a href="?filtre=valide" class="btn ${filtre == 'valide' ? 'btn-primary' : 'btn-secondary'} btn-sm">
+                <i class="fas fa-check"></i> Validés
+            </a>
+            <a href="?filtre=refuse" class="btn ${filtre == 'refuse' ? 'btn-primary' : 'btn-secondary'} btn-sm">
+                <i class="fas fa-times"></i> Refusés
+            </a>
         </div>
     </div>
 
-    <%-- Section 2 : Tableau Principal --%>
-    <div class="card-section">
-        <div class="section-title"><i class="fas fa-list-ul"></i> Demandes reçues</div>
+    <%-- Tableau unifié --%>
+    <div class="card-section mb-4">
+        <div class="section-title"><i class="fas fa-file-medical"></i> Justificatifs reçus</div>
+        <c:set var="filtreVal" value="${filtre}"/>
+        <c:set var="hasRows" value="${not empty presences}"/>
+        <c:if test="${not hasRows}">
+            <c:forEach var="d" items="${declarations}">
+                <c:if test="${filtreVal == 'all'
+                           or (filtreVal == 'en_cours' and d.validation == 'EN_COURS_DE_VALIDATION')
+                           or (filtreVal == 'valide'   and d.validation == 'VALIDE')
+                           or (filtreVal == 'refuse'   and d.validation == 'REFUSE')}">
+                    <c:set var="hasRows" value="true"/>
+                </c:if>
+            </c:forEach>
+        </c:if>
         <c:choose>
-            <c:when test="${empty justificatifs}">
-                <p class="empty-state">Aucun justificatif déposé pour le moment.</p>
+            <c:when test="${not hasRows}">
+                <p class="empty-state">Aucun justificatif dans cette catégorie.</p>
             </c:when>
             <c:otherwise>
                 <div class="table-responsive">
-                    <table class="miage-table" id="justifTable">
+                    <table class="miage-table">
                         <thead>
-                        <tr>
-                            <th>Étudiant</th>
-                            <th>Période / Séance</th>
-                            <th>Motif</th>
-                            <th>Fichier</th>
-                            <th>Validation</th>
-                            <th>Actions</th>
-                        </tr>
+                            <tr>
+                                <th>Étudiant</th>
+                                <th>Type</th>
+                                <th>Période / Séance</th>
+                                <th>Motif</th>
+                                <th>Fichier</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <c:forEach var="d" items="${justificatifs}">
-                            <tr class="justif-row" data-student="${d.etudiant.prenom} ${d.etudiant.nom}" data-motif="${d.motif}" data-status="${d.validation}" data-start="${d.dateDebut}">
+
+                        <%-- Justificatifs liés à des absences enregistrées --%>
+                        <c:forEach var="p" items="${presences}">
+                            <tr>
                                 <td>
-                                    <span class="text-bold">${d.etudiant.nom} ${d.etudiant.prenom}</span><br/>
-                                    <small class="text-muted">${d.etudiant.role}</small>
+                                    <span class="text-bold">${p.etudiant.nom} ${p.etudiant.prenom}</span><br/>
+                                    <small class="text-muted">${p.etudiant.mail}</small>
                                 </td>
+                                <td><span class="badge badge-pending">Séance</span></td>
                                 <td class="text-sm">
-                                    <c:choose>
-                                        <c:when test="${not empty d.seance}">
-                                            <span class="badge badge-pending">Séance unique</span><br/>
-                                            ${d.seance.cours.nomCours} du ${d.seance.heureDebut}
-                                        </c:when>
-                                        <c:otherwise>
-                                            <span class="badge badge-valide">Période libre</span><br/>
-                                            Du : ${d.dateDebut}<br/>Au : ${d.dateFin}
-                                        </c:otherwise>
-                                    </c:choose>
+                                    <c:if test="${not empty p.seance}">
+                                        <strong>${not empty p.seance.cours ? p.seance.cours.nomCours : '—'}</strong><br/>
+                                        <small class="text-muted">${DateFormatUtil.formatDateTime(p.seance.heureDebut)}</small>
+                                    </c:if>
                                 </td>
-                                <td><i class="text-muted">"${d.motif}"</i></td>
+                                <td class="text-sm">${not empty p.justificatif.commentaire ? p.justificatif.commentaire : '—'}</td>
                                 <td>
-                                    <c:choose>
-                                        <c:when test="${d.hasFichier}">
-                                            <a href="${pageContext.request.contextPath}/justificatif/pdf?id=${d.idJustificatif}" target="_blank" class="btn btn-outline-secondary btn-sm">
-                                                <i class="fas fa-file-pdf text-danger"></i> Voir le PDF
-                                            </a>
-                                        </c:when>
-                                        <c:otherwise><span class="text-muted">Aucun fichier</span></c:otherwise>
-                                    </c:choose>
+                                    <c:if test="${not empty p.justificatif.nomFichier}">
+                                        <a href="${pageContext.request.contextPath}/justificatif-pdf?id=${p.justificatif.idJustificatif}"
+                                           target="_blank" class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-file-pdf text-danger"></i> Voir
+                                        </a>
+                                    </c:if>
                                 </td>
                                 <td>
-                                    <span class="badge ${d.validation == 'VALIDE' ? 'badge-valide' : (d.validation == 'REFUSE' ? 'badge-danger' : 'badge-pending')}">
-                                        ${d.validation}
+                                    <span class="badge ${p.justificatif.validation == 'VALIDE' ? 'badge-valide' : (p.justificatif.validation == 'REFUSE' ? 'badge-danger' : 'badge-pending')}">
+                                        <c:choose>
+                                            <c:when test="${p.justificatif.validation == 'VALIDE'}">Validé</c:when>
+                                            <c:when test="${p.justificatif.validation == 'REFUSE'}">Refusé</c:when>
+                                            <c:otherwise>En attente</c:otherwise>
+                                        </c:choose>
                                     </span>
                                 </td>
                                 <td>
-                                    <div style="display:flex; gap:4px;">
-                                        <form method="post" action="${pageContext.request.contextPath}/justificatifs/gestion" style="margin:0;">
+                                    <div style="display:flex;gap:4px;">
+                                        <form method="post" action="${pageContext.request.contextPath}/gestion-justificatifs" style="margin:0;">
+                                            <input type="hidden" name="idJustificatif" value="${p.justificatif.idJustificatif}"/>
+                                            <input type="hidden" name="action" value="valider"/>
+                                            <button type="submit" class="btn btn-success btn-sm" title="Valider"><i class="fas fa-check"></i></button>
+                                        </form>
+                                        <form method="post" action="${pageContext.request.contextPath}/gestion-justificatifs" style="margin:0;">
+                                            <input type="hidden" name="idJustificatif" value="${p.justificatif.idJustificatif}"/>
+                                            <input type="hidden" name="action" value="refuser"/>
+                                            <button type="submit" class="btn btn-danger btn-sm" title="Refuser"><i class="fas fa-times"></i></button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        </c:forEach>
+
+                        <%-- Déclarations (par séance ou période) --%>
+                        <c:forEach var="d" items="${declarations}">
+                            <c:if test="${filtreVal == 'all'
+                                       or (filtreVal == 'en_cours' and d.validation == 'EN_COURS_DE_VALIDATION')
+                                       or (filtreVal == 'valide'   and d.validation == 'VALIDE')
+                                       or (filtreVal == 'refuse'   and d.validation == 'REFUSE')}">
+                            <tr>
+                                <td>
+                                    <span class="text-bold">${d.etudiant.nom} ${d.etudiant.prenom}</span><br/>
+                                    <small class="text-muted">${d.etudiant.mail}</small>
+                                </td>
+                                <td><span class="badge badge-abj">Période</span></td>
+                                <td class="text-sm">Du : ${DateFormatUtil.formatDateTime(d.dateDebut)}<br/>Au : ${DateFormatUtil.formatDateTime(d.dateFin)}</td>
+                                <td class="text-sm">${not empty d.commentaire ? d.commentaire : '—'}</td>
+                                <td>
+                                    <c:if test="${not empty d.nomFichier}">
+                                        <a href="${pageContext.request.contextPath}/justificatif-pdf?id=${d.idJustificatif}"
+                                           target="_blank" class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-file-pdf text-danger"></i> Voir
+                                        </a>
+                                    </c:if>
+                                </td>
+                                <td>
+                                    <span class="badge ${d.validation == 'VALIDE' ? 'badge-valide' : (d.validation == 'REFUSE' ? 'badge-danger' : 'badge-pending')}">
+                                        <c:choose>
+                                            <c:when test="${d.validation == 'VALIDE'}">Validé</c:when>
+                                            <c:when test="${d.validation == 'REFUSE'}">Refusé</c:when>
+                                            <c:otherwise>En attente</c:otherwise>
+                                        </c:choose>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div style="display:flex;gap:4px;">
+                                        <form method="post" action="${pageContext.request.contextPath}/gestion-justificatifs" style="margin:0;">
                                             <input type="hidden" name="idJustificatif" value="${d.idJustificatif}"/>
                                             <input type="hidden" name="action" value="valider"/>
                                             <button type="submit" class="btn btn-success btn-sm" title="Valider"><i class="fas fa-check"></i></button>
                                         </form>
-                                        <form method="post" action="${pageContext.request.contextPath}/justificatifs/gestion" style="margin:0;">
+                                        <form method="post" action="${pageContext.request.contextPath}/gestion-justificatifs" style="margin:0;">
                                             <input type="hidden" name="idJustificatif" value="${d.idJustificatif}"/>
                                             <input type="hidden" name="action" value="refuser"/>
                                             <button type="submit" class="btn btn-danger btn-sm" title="Refuser"><i class="fas fa-times"></i></button>
                                         </form>
-                                        <form method="post" action="${pageContext.request.contextPath}/justificatifs/gestion" style="margin:0;" onclick="return confirm('Supprimer cette demande ?');">
+                                        <form method="post" action="${pageContext.request.contextPath}/gestion-justificatifs" style="margin:0;" onsubmit="return confirm('Supprimer ?');">
                                             <input type="hidden" name="idJustificatif" value="${d.idJustificatif}"/>
                                             <input type="hidden" name="action" value="supprimer_declaration"/>
                                             <button type="submit" class="btn btn-outline-danger btn-sm" title="Supprimer"><i class="fas fa-trash"></i></button>
@@ -7543,7 +8725,9 @@ function openPanel(idSeance, nomSeance, dateSeance) {
                                     </div>
                                 </td>
                             </tr>
+                            </c:if>
                         </c:forEach>
+
                         </tbody>
                     </table>
                 </div>
@@ -7551,21 +8735,51 @@ function openPanel(idSeance, nomSeance, dateSeance) {
         </c:choose>
     </div>
 
-    <%-- Section 3 : Création manuelle par l'administration --%>
+    <%-- Section 3 : Créer une absence justifiée d'office --%>
     <div class="card-section mt-4">
         <div class="section-title"><i class="fas fa-plus-circle"></i> Créer une absence justifiée d'office</div>
         <div class="justif-demande-form">
-            <form method="post" action="${pageContext.request.contextPath}/justificatifs/gestion" enctype="multipart/form-data">
-                <input type="hidden" name="action" value="creer_d_office"/>
+            <form method="post" action="${pageContext.request.contextPath}/gestion-justificatifs" enctype="multipart/form-data">
+                <input type="hidden" name="action" value="creer_declaration"/>
                 <div class="form-row form-row-2">
                     <div class="form-group">
                         <label class="form-label">Sélectionner l'Étudiant *</label>
-                        <select name="idEtudiant" class="form-control" required>
-                            <option value="">— Choisir —</option>
-                            <c:forEach var="e" items="${tousEtudiants}">
-                                <option value="${e.id}">${e.nom} ${e.prenom} (${e.role})</option>
-                            </c:forEach>
-                        </select>
+                        <c:choose>
+                            <c:when test="${empty tousEtudiants}">
+                                <p class="text-muted">Aucun étudiant disponible.</p>
+                            </c:when>
+                            <c:otherwise>
+                                <div class="ms-wrapper" id="ms-justif-etudiant"
+                                     data-single="true" data-name="idEtudiant"
+                                     data-placeholder="Sélectionner un étudiant…">
+                                    <div class="ms-control" onclick="msToggle('ms-justif-etudiant')">
+                                        <div class="ms-tags" id="ms-justif-etudiant-tags">
+                                            <span class="ms-placeholder" id="ms-justif-etudiant-placeholder">Sélectionner un étudiant…</span>
+                                        </div>
+                                        <span class="ms-chevron">&#9660;</span>
+                                    </div>
+                                    <div class="ms-dropdown">
+                                        <div class="ms-search-wrap">
+                                            <input type="text" class="ms-search" placeholder="Rechercher par nom…"
+                                                   oninput="msFilter('ms-justif-etudiant', this.value)"
+                                                   onclick="event.stopPropagation()"/>
+                                        </div>
+                                        <ul class="ms-list" id="ms-justif-etudiant-list">
+                                            <c:forEach var="e" items="${tousEtudiants}">
+                                                <li data-value="${e.id}"
+                                                    data-label="${e.nom} ${e.prenom}"
+                                                    data-search="${e.nom} ${e.prenom}"
+                                                    onclick="msToggleItem('ms-justif-etudiant', this)">
+                                                    ${e.nom} ${e.prenom}
+                                                    <small class="text-muted">(${e.role == 'ELEVEFI' ? 'FI' : 'FA'})</small>
+                                                </li>
+                                            </c:forEach>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div id="ms-justif-etudiant-inputs"></div>
+                            </c:otherwise>
+                        </c:choose>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Motif de l'absence *</label>
@@ -7593,35 +8807,6 @@ function openPanel(idSeance, nomSeance, dateSeance) {
 </div>
 
 <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
-<script>
-function filterJustificatifs() {
-    const textQuery = document.getElementById('justifSearch').value.toLowerCase();
-    const statusQuery = document.getElementById('justifStatus').value;
-    const dateQuery = document.getElementById('justifDate').value; // Format: YYYY-MM-DD
-
-    const rows = document.querySelectorAll('.justif-row');
-    rows.forEach(row => {
-        const student = row.getAttribute('data-student').toLowerCase();
-        const motif = row.getAttribute('data-motif').toLowerCase();
-        const status = row.getAttribute('data-status');
-        const startStr = row.getAttribute('data-start'); // Chaîne de date complète ou partielle
-
-        const matchesText = student.includes(textQuery) || motif.includes(textQuery);
-        const matchesStatus = (statusQuery === 'ALL') || (status === statusQuery);
-        
-        let matchesDate = true;
-        if (dateQuery && startStr) {
-            matchesDate = startStr.startsWith(dateQuery);
-        }
-
-        if (matchesText && matchesStatus && matchesDate) {
-            row.style.display = '';
-        } else {
-            row.style.display = 'none';
-        }
-    });
-}
-</script>
 </body>
 </html>
 ```
@@ -7637,7 +8822,7 @@ function filterJustificatifs() {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>${groupe.nomGroupe} — IPM Scolarité</title>
+    <title>${groupe.nomGroupe} — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -7664,33 +8849,52 @@ function filterJustificatifs() {
             <tbody>
             <c:forEach var="e" items="${classeEleves}">
                 <c:set var="dansGroupe" value="false"/>
-                <c:forEach var="ge" items="${groupe.eleves}">
-                    <c:if test="${ge.id == e.id}"><c:set var="dansGroupe" value="true"/></c:if>
+                <c:forEach var="gp_e" items="${groupe.eleves}">
+                    <c:if test="${gp_e.id == e.id}"><c:set var="dansGroupe" value="true"/></c:if>
                 </c:forEach>
                 <tr>
                     <td>${e.prenom}</td><td>${e.nom}</td><td class="text-sm text-muted">${e.mail}</td>
                     <td class="text-center">
                         <c:choose>
-                            <c:when test="${dansGroupe}"><span class="badge badge-valide">Dans le groupe</span></c:when>
-                            <c:otherwise><span class="badge badge-pending">Non assigné</span></c:otherwise>
+                            <c:when test="${dansGroupe}">
+                                <span class="badge badge-valide">Dans le groupe</span>
+                            </c:when>
+                            <c:when test="${dejaAssignesIds.contains(e.id)}">
+                                <span class="badge badge-danger">Autre groupe</span>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="badge badge-pending">Non assigné</span>
+                            </c:otherwise>
                         </c:choose>
                     </td>
                     <td class="text-center">
                         <c:choose>
+                            <%-- Élève dans CE groupe --%>
                             <c:when test="${dansGroupe}">
                                 <form method="post" action="${pageContext.request.contextPath}/groupe-eleves">
                                     <input type="hidden" name="action" value="remove"/>
                                     <input type="hidden" name="idGroupe" value="${groupe.idGroupe}"/>
                                     <input type="hidden" name="idUser" value="${e.id}"/>
-                                    <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fas fa-times"></i> Retirer</button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-times"></i> Retirer
+                                    </button>
                                 </form>
                             </c:when>
+                            <%-- Élève déjà dans un AUTRE groupe --%>
+                            <c:when test="${dejaAssignesIds.contains(e.id)}">
+                                <button class="btn btn-secondary btn-sm" disabled title="Déjà dans un autre groupe">
+                                    <i class="fas fa-ban"></i> Indisponible
+                                </button>
+                            </c:when>
+                            <%-- Élève libre --%>
                             <c:otherwise>
                                 <form method="post" action="${pageContext.request.contextPath}/groupe-eleves">
                                     <input type="hidden" name="action" value="add"/>
                                     <input type="hidden" name="idGroupe" value="${groupe.idGroupe}"/>
                                     <input type="hidden" name="idUser" value="${e.id}"/>
-                                    <button type="submit" class="btn btn-success btn-sm"><i class="fas fa-plus"></i> Ajouter</button>
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        <i class="fas fa-plus"></i> Ajouter
+                                    </button>
                                 </form>
                             </c:otherwise>
                         </c:choose>
@@ -7718,7 +8922,7 @@ function filterJustificatifs() {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Groupes — IPM Scolarité</title>
+    <title>Groupes — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -7801,10 +9005,11 @@ function filterJustificatifs() {
 ```jsp
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Accueil — IPM Scolarité</title>
+    <title>Accueil — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -7819,7 +9024,7 @@ function filterJustificatifs() {
         <div class="col-md-8 text-center">
             <div class="card-section py-5">
                 <i class="fas fa-university fa-3x text-primary mb-3"></i>
-                <h1 style="font-size:2rem; font-weight:700;">IPM Scolarité</h1>
+                <h1 style="font-size:2rem; font-weight:700;">UT Capitole</h1>
                 <p class="text-muted mb-4">Plateforme de gestion de la scolarité, des absences et des justificatifs.</p>
                 <a href="${pageContext.request.contextPath}/connection"   class="btn btn-primary mr-2"><i class="fas fa-sign-in-alt"></i> Se connecter</a>
                 <a href="${pageContext.request.contextPath}/registration" class="btn btn-outline-primary"><i class="fas fa-user-plus"></i> S'inscrire</a>
@@ -7927,7 +9132,7 @@ function filterJustificatifs() {
                 <c:forEach var="s" items="${appelAFaire}">
                     <tr>
                         <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
-                        <td>${s.heureDebut}</td>
+                        <td>${DateFormatUtil.formatDateTime(s.heureDebut)}</td>
                         <td class="text-right">
                             <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}"
                                class="btn btn-primary btn-sm">
@@ -7953,8 +9158,8 @@ function filterJustificatifs() {
                     <c:forEach var="s" items="${seancesAVenir}">
                         <tr>
                             <td class="text-bold">${not empty s.cours ? s.cours.nomCours : '—'}</td>
-                            <td>${s.heureDebut}</td>
-                            <td>${s.heureFin}</td>
+                            <td>${DateFormatUtil.formatDateTime(s.heureDebut)}</td>
+                            <td>${DateFormatUtil.formatDateTime(s.heureFin)}</td>
                         </tr>
                     </c:forEach>
                     </tbody>
@@ -8016,10 +9221,60 @@ function filterJustificatifs() {
     </div>
 </c:if>
 
+<c:if test="${roleName == '' or roleName == null}">
+    <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-user-clock"></i> En attente d'attribution de rôle</h1>
+    </div>
+    <div class="card-section text-center py-5 px-5" style="min-height: 70vh; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <i class="fas fa-user-clock fa-3x text-muted mb-3"></i>
+        <h2>Votre compte est en cours de configuration</h2>
+        <p class="text-muted mb-4">
+            Un administrateur doit encore vous attribuer un rôle avant que vous puissiez accéder à la plateforme.
+        </p>
+        <c:if test="${adminEmail != '' && adminEmail != null}">
+	        <div class="shortcut-card" style="max-width:400px; margin-top:2rem; margin-left:auto; margin-right:auto;">
+	            <i class="fas fa-envelope"></i>
+	            <h4>Besoin d'aide ?</h4>
+	            <p>Contactez votre administrateur pour qu'il vous attribue un rôle.</p>
+	            <a href="mailto:${adminEmail}"><button  class="btn btn-outline-primary btn-sm">Envoyer un mail</button></a>
+	        </div>
+        </c:if>
+    </div>
+</c:if>
+
+
 </c:otherwise>
 </c:choose>
 
 </div><%-- end page-wrapper --%>
+<jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
+</body>
+</html>
+```
+
+---
+
+## `src/main/webapp/WEB-INF/jsp/informations.jsp`
+<a id="srcmainwebappweb-infjspinformationsjsp"></a>
+
+```jsp
+<%@ page contentType="text/html;charset=UTF-8" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>${title} — UT Capitole</title>
+    <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
+</head>
+<body style="padding-top:0;">
+<div class="error-page">
+    <div class="card-section text-center py-5 px-5">
+        <i class="fas fa-3x text-primary mb-3"></i>
+        <p>${titleInfo}<p>
+        <a href="${pageContext.request.contextPath}/connection" class="btn btn-primary">
+            <i class="fas fa-home"></i> Connexion
+        </a>
+    </div>
+</div>
 <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
 </body>
 </html>
@@ -8033,10 +9288,11 @@ function filterJustificatifs() {
 ```jsp
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Mes absences — IPM Scolarité</title>
+    <title>Mes absences — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -8095,13 +9351,9 @@ function filterJustificatifs() {
                 <c:forEach var="p" items="${presences}">
                     <tr>
                         <td class="text-bold">${not empty p.seance.cours ? p.seance.cours.nomCours : '—'}</td>
-                        <td class="text-sm">${p.seance.heureDebut}</td>
+                        <td class="text-sm">${DateFormatUtil.formatDateTime(p.seance.heureDebut)}</td>
                         <td>
-                            <c:choose>
-                                <c:when test="${p.statut=='PRESENT'}"><span class="badge badge-present"><i class="fas fa-check"></i> Présent</span></c:when>
-                                <c:when test="${p.statut=='EN_RETARD'}"><span class="badge badge-retard"><i class="fas fa-clock"></i> En retard</span></c:when>
-                                <c:otherwise><span class="badge badge-absent"><i class="fas fa-times"></i> Absent</span></c:otherwise>
-                            </c:choose>
+							<span class="badge badge-absent"><i class="fas fa-times"></i> Absent</span>
                         </td>
                         <td class="text-sm text-muted">${not empty p.annotation ? p.annotation : '—'}</td>
                         <td>
@@ -8167,10 +9419,10 @@ function filterJustificatifs() {
                 <tbody>
                 <c:forEach var="d" items="${declarations}">
                     <tr>
-                        <td class="text-sm">${d.dateDebut}</td>
-                        <td class="text-sm">${d.dateFin}</td>
+                        <td class="text-sm">${DateFormatUtil.formatDateTime(d.dateDebut)}</td>
+                        <td class="text-sm">${DateFormatUtil.formatDateTime(d.dateFin)}</td>
                         <td class="text-sm">${not empty d.commentaire ? d.commentaire : '—'}</td>
-                        <td class="text-sm text-muted">${d.dateDepot}</td>
+                        <td class="text-sm text-muted">${DateFormatUtil.formatDateTime(d.dateDepot)}</td>
                         <td>
                             <c:if test="${not empty d.nomFichier}">
                                 <a href="${pageContext.request.contextPath}/justificatif-pdf?id=${d.idJustificatif}" target="_blank" class="btn btn-link btn-sm"><i class="fas fa-file-pdf text-danger"></i> ${d.nomFichier}</a>
@@ -8201,7 +9453,6 @@ function filterJustificatifs() {
             </c:when>
             <c:otherwise>
             <div class="justif-demande-form">
-                <p class="text-sm text-muted mb-3"><i class="fas fa-info-circle"></i> L'enseignant sera notifié par e-mail.</p>
                 <form method="post" action="${pageContext.request.contextPath}/justificatif" enctype="multipart/form-data">
                     <input type="hidden" name="action" value="demande_seance"/>
                     <div class="form-group">
@@ -8209,7 +9460,7 @@ function filterJustificatifs() {
                         <select name="idSeance" class="form-control" required>
                             <option value="">— Choisir —</option>
                             <c:forEach var="s" items="${seancesAVenir}">
-                                <option value="${s.idSeance}">${not empty s.cours ? s.cours.nomCours : '—'} — ${s.heureDebut}</option>
+                                <option value="${s.idSeance}">${not empty s.cours ? s.cours.nomCours : '—'} — ${DateFormatUtil.formatDateTime(s.heureDebut)}</option>
                             </c:forEach>
                         </select>
                     </div>
@@ -8218,8 +9469,8 @@ function filterJustificatifs() {
                         <input type="text" name="motif" class="form-control" placeholder="Ex : rendez-vous médical…" required/>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Justificatif PDF (optionnel)</label>
-                        <input type="file" name="fichierPdf" class="form-control" accept=".pdf"/>
+                        <label class="form-label">Justificatif PDF *</label>
+                        <input type="file" name="fichierPdf" class="form-control" accept=".pdf" required/>
                     </div>
                     <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Envoyer</button>
                 </form>
@@ -8240,7 +9491,7 @@ function filterJustificatifs() {
                     <div class="form-group"><label class="form-label">Date et heure de fin *</label><input type="datetime-local" name="dateFin" class="form-control" required/></div>
                 </div>
                 <div class="form-group"><label class="form-label">Motif</label><input type="text" name="motif" class="form-control" placeholder="Ex : hospitalisation…"/></div>
-                <div class="form-group"><label class="form-label">Justificatif PDF (optionnel)</label><input type="file" name="fichierPdf" class="form-control" accept=".pdf"/></div>
+                <div class="form-group"><label class="form-label">Justificatif PDF *</label><input type="file" name="fichierPdf" class="form-control" accept=".pdf" required/></div>
                 <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Soumettre</button>
             </form>
         </div>
@@ -8263,7 +9514,7 @@ function filterJustificatifs() {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Nouveau mot de passe — IPM Scolarité</title>
+    <title>Nouveau mot de passe — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">
@@ -8318,6 +9569,8 @@ function filterJustificatifs() {
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/miage.css">
+<link href="https://sso.ut-capitole.fr/static/ut-capitole/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" sizes="16x16 32x32 48x48 64x64 128x128">
+<link href="https://sso.ut-capitole.fr/static/ut-capitole/favicon.ico" rel="icon" type="image/vnd.microsoft.icon" sizes="16x16 32x32 48x48 64x64 128x128">
 ```
 
 ---
@@ -8332,31 +9585,33 @@ function filterJustificatifs() {
 <nav class="miage-navbar">
 
     <a href="${pageContext.request.contextPath}/home" class="miage-brand">
-        <i class="fas fa-university"></i> IPM Scolarité
+        <i class="fas fa-university"></i>UT Capitole
     </a>
 
     <c:choose>
         <c:when test="${not empty sessionScope.user}">
 
             <div class="miage-nav">
-                <a href="${pageContext.request.contextPath}/calendrier" class="miage-nav-item">
-                    <i class="fas fa-calendar-alt"></i> Calendrier
-                </a>
-
                 <c:choose>
                     <c:when test="${sessionScope.user.role.name == 'ADMIN'}">
-                        <a href="${pageContext.request.contextPath}/seances"            class="miage-nav-item"><i class="fas fa-clock"></i> Séances</a>
-                        <a href="${pageContext.request.contextPath}/classes"             class="miage-nav-item"><i class="fas fa-chalkboard"></i> Classes</a>
-                        <a href="${pageContext.request.contextPath}/groupes"             class="miage-nav-item"><i class="fas fa-users"></i> Groupes</a>
-                        <a href="${pageContext.request.contextPath}/utilisateurs"        class="miage-nav-item"><i class="fas fa-user-cog"></i> Utilisateurs</a>
+                        <a href="${pageContext.request.contextPath}/seances" class="miage-nav-item"><i class="fas fa-clock"></i> Séances</a>
+                        <a href="${pageContext.request.contextPath}/classes" class="miage-nav-item"><i class="fas fa-chalkboard"></i> Classes</a>
+                        <a href="${pageContext.request.contextPath}/groupes" class="miage-nav-item"><i class="fas fa-users"></i> Groupes</a>
+                        <a href="${pageContext.request.contextPath}/utilisateurs" class="miage-nav-item"><i class="fas fa-user-cog"></i> Utilisateurs</a>
                         <a href="${pageContext.request.contextPath}/gestion-justificatifs" class="miage-nav-item"><i class="fas fa-file-medical"></i> Justificatifs</a>
+                        <a href="${pageContext.request.contextPath}/cours" class="miage-nav-item"><i class="fas fa-chalkboard"></i> Cours</a>
                     </c:when>
                     <c:when test="${sessionScope.user.role.name == 'SCOLARITE'}">
+                    	<a href="${pageContext.request.contextPath}/seances" class="miage-nav-item"><i class="fas fa-clock"></i> Séances</a>
+                        <a href="${pageContext.request.contextPath}/classes" class="miage-nav-item"><i class="fas fa-chalkboard"></i> Classes</a>
+                        <a href="${pageContext.request.contextPath}/groupes" class="miage-nav-item"><i class="fas fa-users"></i> Groupes</a>
                         <a href="${pageContext.request.contextPath}/gestion-justificatifs" class="miage-nav-item"><i class="fas fa-file-medical"></i> Justificatifs</a>
-                        <a href="${pageContext.request.contextPath}/scolarite/listing"   class="miage-nav-item"><i class="fas fa-file-pdf"></i> Listing FCV2A</a>
+                        <a href="${pageContext.request.contextPath}/scolarite/listing" class="miage-nav-item"><i class="fas fa-file-pdf"></i> Listing FCV2A</a>
+                        <a href="${pageContext.request.contextPath}/cours" class="miage-nav-item"><i class="fas fa-chalkboard"></i> Cours</a>
                     </c:when>
                     <c:when test="${sessionScope.user.role.name == 'ENSEIGNANT'}">
                         <a href="${pageContext.request.contextPath}/seances" class="miage-nav-item"><i class="fas fa-clock"></i> Mes séances</a>
+                        <a href="${pageContext.request.contextPath}/enseignant/statistiques-absences" class="miage-nav-item"><i class="fas fa-chart-line"></i> Statistiques d'absences</a>
                     </c:when>
                     <c:when test="${sessionScope.user.role.name == 'ELEVEFI' or sessionScope.user.role.name == 'ELEVEFA'}">
                         <a href="${pageContext.request.contextPath}/justificatif" class="miage-nav-item"><i class="fas fa-file-alt"></i> Mes absences</a>
@@ -8367,9 +9622,8 @@ function filterJustificatifs() {
             <div class="miage-nav-user">
                 <span>
                     <i class="fas fa-user-circle"></i>
-                    <strong>${sessionScope.user.prenom} ${sessionScope.user.nom}</strong>
+                    <a href="${pageContext.request.contextPath}/profil" title="Profil">${sessionScope.user.prenom} ${sessionScope.user.nom}</a>
                 </span>
-                <a href="${pageContext.request.contextPath}/profil" title="Profil"><i class="fas fa-id-card"></i></a>
                 <a href="${pageContext.request.contextPath}/deconnection" title="Déconnexion"><i class="fas fa-sign-out-alt"></i></a>
             </div>
 
@@ -8400,6 +9654,136 @@ function filterJustificatifs() {
 <script src="https://code.jquery.com/jquery-3.6.4.slim.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.6.2/js/bootstrap.min.js"></script>
+<script>
+/* ============================================================
+   COMPOSANT MULTI-SELECT / SINGLE-SELECT CUSTOM
+   Usage HTML :
+     <div class="ms-wrapper" id="ms-xxx" data-single="true|false">
+       <div class="ms-control" onclick="msToggle('ms-xxx')">
+         <div class="ms-tags" id="ms-xxx-tags">
+           <span class="ms-placeholder" id="ms-xxx-placeholder">Texte par défaut</span>
+         </div>
+         <span class="ms-chevron">&#9660;</span>
+       </div>
+       <div class="ms-dropdown">
+         <div class="ms-search-wrap">
+           <input class="ms-search" placeholder="Rechercher…"
+                  oninput="msFilter('ms-xxx', this.value)" onclick="event.stopPropagation()"/>
+         </div>
+         <ul class="ms-list" id="ms-xxx-list">
+           <li data-value="1" data-label="Nom Prénom" data-search="nom prénom"
+               onclick="msToggleItem('ms-xxx', this)">Nom Prénom</li>
+         </ul>
+       </div>
+     </div>
+     <div id="ms-xxx-inputs"></div>   ← hidden inputs injectés ici
+   ============================================================ */
+(function() {
+    function msToggle(id) {
+        var w = document.getElementById(id);
+        var isOpen = w.classList.contains('open');
+        document.querySelectorAll('.ms-wrapper.open').forEach(function(el) { el.classList.remove('open'); });
+        if (!isOpen) {
+            w.classList.add('open');
+            var ctrl = w.querySelector('.ms-control');
+            var rect = ctrl.getBoundingClientRect();
+            var dd = w.querySelector('.ms-dropdown');
+            dd.style.top   = (rect.bottom + 2) + 'px';
+            dd.style.left  = rect.left + 'px';
+            dd.style.width = rect.width + 'px';
+            w.querySelector('.ms-search').focus();
+        }
+    }
+
+    function msFilter(id, query) {
+        var q = query.toLowerCase();
+        document.querySelectorAll('#' + id + '-list li').forEach(function(li) {
+            li.classList.toggle('ms-hidden', !li.dataset.search.toLowerCase().includes(q));
+        });
+    }
+
+    function msToggleItem(id, li) {
+        var w = document.getElementById(id);
+        var single = w.dataset.single === 'true';
+        var value = li.dataset.value;
+        var inputsDiv = document.getElementById(id + '-inputs');
+        var existing = inputsDiv.querySelector('input[data-ms-val="' + value + '"]');
+
+        if (existing) {
+            existing.remove();
+            li.classList.remove('ms-selected');
+        } else {
+            if (single) {
+                inputsDiv.querySelectorAll('input').forEach(function(inp) { inp.remove(); });
+                w.querySelectorAll('.ms-list li').forEach(function(el) { el.classList.remove('ms-selected'); });
+                w.classList.remove('open');
+            }
+            var inp = document.createElement('input');
+            inp.type = 'hidden';
+            inp.name = w.dataset.name || 'idEtudiant';
+            inp.value = value;
+            inp.setAttribute('data-ms-val', value);
+            inputsDiv.appendChild(inp);
+            li.classList.add('ms-selected');
+        }
+        msRefreshTags(id);
+    }
+
+    function msRemoveItem(id, value, e) {
+        if (e) e.stopPropagation();
+        var inputsDiv = document.getElementById(id + '-inputs');
+        var inp = inputsDiv.querySelector('input[data-ms-val="' + value + '"]');
+        if (inp) inp.remove();
+        var li = document.querySelector('#' + id + '-list li[data-value="' + value + '"]');
+        if (li) li.classList.remove('ms-selected');
+        msRefreshTags(id);
+    }
+
+    function msRefreshTags(id) {
+        var w = document.getElementById(id);
+        var tagsDiv = document.getElementById(id + '-tags');
+        var inputs = document.querySelectorAll('#' + id + '-inputs input');
+        tagsDiv.innerHTML = '';
+
+        if (inputs.length === 0) {
+            var ph = document.getElementById(id + '-placeholder');
+            if (!ph) { ph = document.createElement('span'); ph.className = 'ms-placeholder'; ph.id = id + '-placeholder'; ph.textContent = w.dataset.placeholder || 'Sélectionner…'; }
+            tagsDiv.appendChild(ph);
+            return;
+        }
+
+        inputs.forEach(function(inp) {
+            var li = document.querySelector('#' + id + '-list li[data-value="' + inp.getAttribute('data-ms-val') + '"]');
+            var label = li ? li.dataset.label : inp.value;
+            var tag = document.createElement('span');
+            tag.className = 'ms-tag';
+            tag.innerHTML = label + ' <button type="button" class="ms-tag-remove" onclick="msRemoveItem(\'' + id + '\',\'' + inp.getAttribute('data-ms-val') + '\',event)">&#10005;</button>';
+            tagsDiv.appendChild(tag);
+        });
+    }
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.ms-wrapper')) {
+            document.querySelectorAll('.ms-wrapper.open').forEach(function(el) { el.classList.remove('open'); });
+        }
+    });
+
+    window.msToggle      = msToggle;
+    window.msFilter      = msFilter;
+    window.msToggleItem  = msToggleItem;
+    window.msRemoveItem  = msRemoveItem;
+    window.msRefreshTags = msRefreshTags;
+})();
+</script>
+```
+
+---
+
+## `src/main/webapp/WEB-INF/jsp/password-updated.jsp`
+<a id="srcmainwebappweb-infjsppassword-updatedjsp"></a>
+
+```jsp
+
 ```
 
 ---
@@ -8413,7 +9797,7 @@ function filterJustificatifs() {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Listing FCV2A — IPM Scolarité</title>
+    <title>Listing FCV2A — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -8424,23 +9808,113 @@ function filterJustificatifs() {
         <h1 class="page-title"><i class="fas fa-file-pdf"></i> Listing mensuel FCV2A</h1>
     </div>
 
-    <div class="card-section" style="max-width:520px;">
+    <div class="card-section" style="max-width:700px;">
         <div class="section-title"><i class="fas fa-filter"></i> Paramètres du listing</div>
         <form method="get" action="${pageContext.request.contextPath}/scolarite/listing-pdf">
+
+            <%-- Période --%>
             <div class="form-row form-row-2">
                 <div class="form-group">
-                    <label class="form-label">Année</label>
-                    <input type="number" name="year"  class="form-control" value="<%=java.time.LocalDateTime.now().getYear()%>"  min="2020" max="2099" required/>
+                    <label class="form-label">Date début *</label>
+                    <input type="date" name="dateDebut" class="form-control" required/>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Mois</label>
-                    <input type="number" name="month" class="form-control" value="<%=java.time.LocalDateTime.now().getMonthValue()%>" min="1" max="12" required/>
+                    <label class="form-label">Date fin *</label>
+                    <input type="date" name="dateFin" class="form-control" required/>
                 </div>
             </div>
+
+            <%-- Filtres optionnels --%>
+            <div class="form-row form-row-2">
+                <div class="form-group">
+                    <label class="form-label">Étudiants <small class="text-muted">(optionnel — aucune sélection = tous)</small></label>
+                    <div class="ms-wrapper" id="ms-etudiants" data-single="false" data-name="idEtudiant" data-placeholder="Tous les étudiants">
+                        <div class="ms-control" onclick="msToggle('ms-etudiants')">
+                            <div class="ms-tags" id="ms-etudiants-tags">
+                                <span class="ms-placeholder" id="ms-etudiants-placeholder">Tous les étudiants</span>
+                            </div>
+                            <span class="ms-chevron">&#9660;</span>
+                        </div>
+                        <div class="ms-dropdown">
+                            <div class="ms-search-wrap">
+                                <input type="text" class="ms-search" placeholder="Rechercher…"
+                                       oninput="msFilter('ms-etudiants', this.value)"
+                                       onclick="event.stopPropagation()"/>
+                            </div>
+                            <ul class="ms-list" id="ms-etudiants-list">
+                                <c:forEach var="e" items="${etudiants}">
+                                    <li data-value="${e.id}"
+                                        data-label="${e.nom} ${e.prenom}"
+                                        data-search="${e.nom} ${e.prenom}"
+                                        onclick="msToggleItem('ms-etudiants', this)">
+                                        ${e.nom} ${e.prenom}
+                                        <small class="text-muted">(${e.role == 'ELEVEFI' ? 'FI' : 'FA'})</small>
+                                    </li>
+                                </c:forEach>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="ms-etudiants-inputs"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Classe</label>
+                    <div class="ms-wrapper" id="ms-classe"
+                         data-single="true" data-name="idClasse"
+                         data-placeholder="Toutes les classes">
+                        <div class="ms-control" onclick="msToggle('ms-classe')">
+                            <div class="ms-tags" id="ms-classe-tags">
+                                <span class="ms-placeholder" id="ms-classe-placeholder">Toutes les classes</span>
+                            </div>
+                            <span class="ms-chevron">&#9660;</span>
+                        </div>
+                        <div class="ms-dropdown">
+                            <div class="ms-search-wrap">
+                                <input type="text" class="ms-search" placeholder="Rechercher…"
+                                       oninput="msFilter('ms-classe', this.value)"
+                                       onclick="event.stopPropagation()"/>
+                            </div>
+                            <ul class="ms-list" id="ms-classe-list">
+                                <c:forEach var="cl" items="${classes}">
+                                    <li data-value="${cl.nomClasse}"
+                                        data-label="${cl.nomClasse}"
+                                        data-search="${cl.nomClasse}"
+                                        onclick="msToggleItem('ms-classe', this)">
+                                        ${cl.nomClasse}
+                                    </li>
+                                </c:forEach>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="ms-classe-inputs"></div>
+                </div>
+            </div>
+
+            <div class="form-row form-row-2">
+                <div class="form-group">
+                    <label class="form-label">Groupe</label>
+                    <select name="idGroupe" class="form-control">
+                        <option value="">— Tous les groupes —</option>
+                        <c:forEach var="g" items="${groupes}">
+                            <option value="${g.idGroupe}">${g.nomGroupe} <c:if test="${not empty g.classe}">(${g.classe.nomClasse})</c:if></option>
+                        </c:forEach>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Cours</label>
+                    <select name="nomCours" class="form-control">
+                        <option value="">— Tous les cours —</option>
+                        <c:forEach var="c" items="${cours}">
+                            <option value="${c}">${c}</option>
+                        </c:forEach>
+                    </select>
+                </div>
+            </div>
+
             <p class="text-muted text-sm mb-4">
                 <i class="fas fa-info-circle"></i>
-                Ce listing génère la liste de présence des alternants (ELEVEFA) pour le mois sélectionné, au format PDF.
+                Génère la liste de présence des alternants (ELEVEFA) pour la période sélectionnée. Les filtres sont optionnels et insensibles à la casse.
             </p>
+
             <div class="d-flex gap-8">
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-download"></i> Générer le PDF
@@ -8466,10 +9940,13 @@ function filterJustificatifs() {
 ```jsp
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ page import="miage.utils.DateFormatUtil" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Séances — IPM Scolarité</title>
+    <title>Séances — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
     <style>
         .filter-panel {
@@ -8508,7 +9985,11 @@ function filterJustificatifs() {
                 <div class="form-group"><label class="form-label">Enseignant</label>
                     <select name="idEnseignant" class="form-control">
                         <option value="">— Aucun —</option>
-                        <c:forEach var="u" items="${utilisateurs}"><option value="${u.id}">${u.prenom} ${u.nom}</option></c:forEach>
+                        <c:forEach var="u" items="${utilisateurs}">
+                            <c:if test="${u.role == 'ENSEIGNANT'}">
+                                <option value="${u.id}">${u.prenom} ${u.nom}</option>
+                            </c:if>
+                        </c:forEach>
                     </select>
                 </div>
                 <div class="form-group"><label class="form-label">Classes</label>
@@ -8523,12 +10004,20 @@ function filterJustificatifs() {
                 </div>
                 <div class="form-group"><label class="form-label">Groupes <small class="text-muted">(filtrés par classe)</small></label>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    
+                    <%-- Déduplication propre utilisant fn:contains de la JSTL standard --%>
+                    <c:set var="idsAffiches" value="," />
                     <c:forEach var="g" items="${groupes}">
-                        <label class="groupe-item" data-classe-id="${g.classe.idClasse}" style="display:flex;align-items:center;gap:4px;font-weight:normal;">
-                            <input type="checkbox" name="idGroupes" value="${g.idGroupe}" data-classe-id="${g.classe.idClasse}" class="groupe-cb" onchange="syncClasses(this)"/>
-                            ${g.nomGroupe} <small class="text-muted">(${g.classe.nomClasse})</small>
-                        </label>
+                        <c:set var="rechercheId" value=",${g.idGroupe}," />
+                        <c:if test="${not fn:contains(idsAffiches, rechercheId)}">
+                            <c:set var="idsAffiches" value="${idsAffiches}${g.idGroupe}," />
+                            <label class="groupe-item" data-classe-id="${g.classe.idClasse}" style="display:flex;align-items:center;gap:4px;font-weight:normal;">
+                                <input type="checkbox" name="idGroupes" value="${g.idGroupe}" data-classe-id="${g.classe.idClasse}" class="groupe-cb" onchange="syncClasses(this)"/>
+                                ${g.nomGroupe} <small class="text-muted">(${g.classe.nomClasse})</small>
+                            </label>
+                        </c:if>
                     </c:forEach>
+                    
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-save"></i> Créer la séance</button>
@@ -8572,8 +10061,12 @@ function filterJustificatifs() {
                     <c:forEach var="s" items="${seances}">
                         <tr class="seance-row" data-cours="${not empty s.cours ? s.cours.nomCours : ''}" data-enseignant="${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : ''}" data-date="${s.heureDebut}" data-status="${s.appelFait ? 'FAIT' : 'AFAIRE'}">
                             <td class="text-bold row-cours">${not empty s.cours ? s.cours.nomCours : '—'}</td>
-                            <td class="text-sm row-debut">${s.heureDebut}</td>
-                            <td class="text-sm row-fin">${s.heureFin}</td>
+                            <td class="text-sm row-debut">
+								${DateFormatUtil.formatDateTime(s.heureDebut)}
+							</td>
+                            <td class="text-sm row-fin">
+								${DateFormatUtil.formatDateTime(s.heureFin)}
+							</td>
                             <td class="text-sm row-enseignant">${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : '—'}</td>
                             <td class="text-sm">
                                 <c:forEach var="cl" items="${s.classes}" varStatus="st">${cl.nomClasse}<c:if test="${!st.last}">, </c:if></c:forEach>
@@ -8585,15 +10078,24 @@ function filterJustificatifs() {
                                 </c:choose>
                             </td>
                             <td class="actions">
-                                <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}" class="btn btn-outline-primary btn-sm">
-                                    <i class="fas fa-clipboard-list"></i> ${s.appelFait ? 'Modifier' : 'Appel'}
-                                </a>
+                                <c:choose>
+                                    <c:when test="${s.appelFait}">
+                                        <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}&readOnly=true" class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-eye"></i> Visualiser
+                                        </a>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <a href="${pageContext.request.contextPath}/appel?idSeance=${s.idSeance}" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-clipboard-list"></i> Appel
+                                        </a>
+                                    </c:otherwise>
+                                </c:choose>
                                 <c:if test="${not readOnly}">
-                                <form method="post" action="${pageContext.request.contextPath}/seances" style="display:inline;">
-                                    <input type="hidden" name="action" value="delete"/>
-                                    <input type="hidden" name="id" value="${s.idSeance}"/>
-                                    <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></button>
-                                </form>
+                                    <form method="post" action="${pageContext.request.contextPath}/seances" style="display:inline;">
+                                        <input type="hidden" name="action" value="delete"/>
+                                        <input type="hidden" name="id" value="${s.idSeance}"/>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></button>
+                                    </form>
                                 </c:if>
                             </td>
                         </tr>
@@ -8616,13 +10118,13 @@ function syncClasses(cb){if(cb.checked){const c=document.querySelector('.classe-
 function filterSeances() {
     const textValue = document.getElementById('searchBar').value.toLowerCase();
     const statusValue = document.getElementById('statusFilter').value;
-    const dateValue = document.getElementById('dateFilter').value; // YYYY-MM-DD
+    const dateValue = document.getElementById('dateFilter').value;
 
     const rows = document.querySelectorAll('.seance-row');
     rows.forEach(row => {
         const cours = row.getAttribute('data-cours').toLowerCase();
         const enseignant = row.getAttribute('data-enseignant').toLowerCase();
-        const fullDateStr = row.getAttribute('data-date'); // Souvent YYYY-MM-DD HH:MM ou similaire
+        const fullDateStr = row.getAttribute('data-date');
         const status = row.getAttribute('data-status');
 
         const matchesText = cours.includes(textValue) || enseignant.includes(textValue);
@@ -8716,7 +10218,7 @@ function filterSeances() {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Accès interdit — IPM Scolarité</title>
+    <title>Accès interdit — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body style="padding-top:0;">
@@ -8747,10 +10249,11 @@ function filterSeances() {
 <%@ page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8" %>
 <%@ page import="miage.metier.User, java.text.SimpleDateFormat" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Mon profil — IPM Scolarité</title>
+    <title>Mon profil — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
 </head>
 <body>
@@ -8818,8 +10321,12 @@ function filterSeances() {
                 </div>
                 <div class="form-group">
                     <label class="form-label">Date de naissance</label>
+					
+					<jsp:useBean id="now" class="java.util.Date" />
+					<fmt:formatDate value="${now}" pattern="yyyy-MM-dd" var="todayString" />
+					
                     <input type="date" id="dateNaissance" name="dateNaissance" value="<%= dateVal %>"
-                           class="form-control" disabled/>
+                           class="form-control" max="${todayString}" disabled/>
                 </div>
             </div>
             <div class="form-group">
@@ -8926,88 +10433,78 @@ function togglePasswordSection() {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Utilisateurs — IPM Scolarité</title>
+    <title>Utilisateurs — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp"/>
-    <style>
-        .filter-panel {
-            background: #fafafa;
-            border: 1px solid #e3e3e3;
-            border-radius: 4px;
-            padding: 15px;
-            margin-bottom: 20px;
-        }
-    </style>
 </head>
 <body>
 <jsp:include page="/WEB-INF/jsp/partials/navbar.jsp"/>
 <div class="page-wrapper">
     <div class="page-header">
-        <h1 class="page-title"><i class="fas fa-users"></i> Gestion des Utilisateurs</h1>
+        <h1 class="page-title"><i class="fas fa-user-cog"></i> Gestion des utilisateurs</h1>
     </div>
 
+    <%-- Formulaire de création --%>
     <div class="card-section mb-4">
-        <div class="section-title"><i class="fas fa-filter"></i> Filtres et Recherche</div>
-        <div class="filter-panel">
-            <div class="form-row form-row-2">
-                <div class="form-group">
-                    <label class="form-label">Recherche par texte</label>
-                    <input type="text" id="userSearchInput" class="form-control" placeholder="Rechercher par nom, prénom, email..." onkeyup="filterUsers()"/>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Filtrer par Rôle (Enum)</label>
-                    <select id="userRoleFilter" class="form-control" onchange="filterUsers()">
-                        <option value="ALL">Tous les rôles</option>
-                        <option value="ADMIN">Administrateur</option>
-                        <option value="SECRETARIAT">Secrétariat</option>
-                        <option value="ENSEIGNANT">Enseignant</option>
-                        <option value="ELEVEFI">Élève Formation Initiale</option>
-                        <option value="ELEVEFA">Élève Formation Alternance</option>
+        <div class="section-title"><i class="fas fa-user-plus"></i> Nouvel utilisateur</div>
+        <form method="post" action="${pageContext.request.contextPath}/utilisateurs">
+            <input type="hidden" name="action" value="create"/>
+            <div class="form-row form-row-3">
+                <div class="form-group"><label class="form-label">Prénom</label><input type="text" name="prenom" class="form-control" required/></div>
+                <div class="form-group"><label class="form-label">Nom</label><input type="text" name="nom" class="form-control" required/></div>
+                <div class="form-group"><label class="form-label">E-mail</label><input type="email" name="mail" class="form-control" required/></div>
+                <div class="form-group"><label class="form-label">Mot de passe</label><input type="password" name="mdp" class="form-control" placeholder="Laisser vide = changeme"/></div>
+                <div class="form-group"><label class="form-label">Rôle</label>
+                    <select name="role" class="form-control">
+                        <option value="">— Aucun —</option>
+                        <c:forEach var="r" items="${roles}"><option value="${r.name}">${r.name}</option></c:forEach>
                     </select>
                 </div>
             </div>
-        </div>
+            <button type="submit" class="btn btn-primary mt-2"><i class="fas fa-plus"></i> Créer</button>
+        </form>
     </div>
 
+    <%-- Tableau des utilisateurs --%>
     <div class="card-section">
-        <div class="section-title"><i class="fas fa-list"></i> Liste des utilisateurs</div>
+        <div class="section-title" style="display:flex; justify-content:space-between; align-items:center;">
+            <span><i class="fas fa-list"></i> Utilisateurs existants</span>
+            <div class="table-filter-container mb-0">
+                <i class="fas fa-search"></i>
+                <input type="text" id="filterUsers" class="form-control table-filter-input" placeholder="Rechercher...">
+            </div>
+        </div>
         <div class="table-responsive">
         <table class="miage-table" id="usersTable">
-            <thead>
-            <tr>
-                <th>Photo</th>
-                <th>Nom & Prénom</th>
-                <th>Identifiant / Email</th>
-                <th>Rôle</th>
-                <th>Nouveau mdp</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
+            <thead><tr><th>#</th><th>Détails de l'utilisateur</th><th></th></tr></thead>
             <tbody>
             <c:forEach var="u" items="${utilisateurs}">
-            <tr class="user-row" data-name="${u.prenom} ${u.nom}" data-email="${u.login}" data-role="${u.role}">
-                <td style="width:50px; text-align:center;">
-                    <img src="${pageContext.request.contextPath}/user/photo?id=${u.id}" alt="Avatar" style="width:35px; height:35px; border-radius:50%; object-fit:cover; border:1px solid #ccc;"/>
-                </td>
-                <td class="text-bold">${u.nom} ${u.prenom}</td>
-                <td><span class="text-muted">${u.login}</span></td>
+            <tr class="searchable-row">
+                <td class="text-muted text-sm">${u.id}</td>
                 <td>
-                    <span class="badge ${u.role == 'ADMIN' ? 'badge-valide' : 'badge-pending'}">${u.role}</span>
-                </td>
-                <td>
-                <form method="post" action="${pageContext.request.contextPath}/utilisateurs" style="margin:0;">
-                    <input type="hidden" name="action" value="update_password"/>
+                <form method="post" action="${pageContext.request.contextPath}/utilisateurs" style="display:contents;">
+                    <input type="hidden" name="action" value="edit"/>
                     <input type="hidden" name="id" value="${u.id}"/>
-                    <div style="display:flex; gap:5px;">
-                        <input type="password" name="newPassword" class="form-control form-control-sm" style="max-width:120px;" placeholder="Nouveau mdp" required/>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <input type="text"  name="prenom" value="${u.prenom}" class="form-control" style="width:110px;" required/>
+                        <input type="text"  name="nom"    value="${u.nom}"    class="form-control" style="width:110px;" required/>
+                        <%-- Remplacé login par mail pour correspondre à votre classe User --%>
+                        <input type="email" name="mail"   value="${u.mail}"   class="form-control" style="width:200px;" required/>
+                        <select name="role" class="form-control" style="width:130px;">
+                            <option value="">— Aucun —</option>
+                            <c:forEach var="r" items="${roles}">
+                                <option value="${r.name}" ${u.role != null and u.role.name == r.name ? 'selected' : ''}>${r.name}</option>
+                            </c:forEach>
+                        </select>
+                        <input type="password" name="mdp" class="form-control" style="width:120px;" placeholder="Mdp"/>
                         <button type="submit" class="btn btn-secondary btn-sm"><i class="fas fa-save"></i></button>
                     </div>
                 </form>
                 </td>
                 <td>
-                    <form method="post" action="${pageContext.request.contextPath}/utilisateurs" style="margin:0;">
+                    <form method="post" action="${pageContext.request.contextPath}/utilisateurs">
                         <input type="hidden" name="action" value="delete"/>
                         <input type="hidden" name="id" value="${u.id}"/>
-                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer définitivement cet utilisateur ?');"><i class="fas fa-trash"></i></button>
+                        <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></button>
                     </form>
                 </td>
             </tr>
@@ -9019,26 +10516,14 @@ function togglePasswordSection() {
 </div>
 <jsp:include page="/WEB-INF/jsp/partials/scripts.jsp"/>
 <script>
-function filterUsers() {
-    const textQuery = document.getElementById('userSearchInput').value.toLowerCase();
-    const roleQuery = document.getElementById('userRoleFilter').value;
-
-    const rows = document.querySelectorAll('.user-row');
-    rows.forEach(row => {
-        const name = row.getAttribute('data-name').toLowerCase();
-        const email = row.getAttribute('data-email').toLowerCase();
-        const role = row.getAttribute('data-role');
-
-        const matchesText = name.includes(textQuery) || email.includes(textQuery);
-        const matchesRole = (roleQuery === 'ALL') || (role === roleQuery);
-
-        if (matchesText && matchesRole) {
-            row.style.display = '';
-        } else {
-            row.style.display = 'none';
-        }
+    document.getElementById('filterUsers').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#usersTable tbody tr.searchable-row');
+        rows.forEach(row => {
+            let rowText = row.textContent.toLowerCase();
+            row.style.display = rowText.includes(filter) ? '' : 'none';
+        });
     });
-}
 </script>
 </body>
 </html>
@@ -9060,6 +10545,7 @@ function filterUsers() {
     <welcome-file-list>
         <welcome-file>home</welcome-file>
     </welcome-file-list>
+
 </web-app>
 ```
 
