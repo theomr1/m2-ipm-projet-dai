@@ -30,8 +30,9 @@ public class ResetPasswordController extends HttpServlet {
 
     	if (resetToken == null || resetToken.isUsed() 
     	        || resetToken.getExpiresAt().isBefore(LocalDateTime.now())) {
-    	    request.setAttribute("error", "Lien invalide ou expiré.");
-    	    request.getRequestDispatcher("/WEB-INF/jsp/error.jsp").forward(request, response);
+    	    RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/informations.jsp");
+            request.setAttribute("title", "Modification du Mot de Passe");
+            request.setAttribute("titleInfo", "Erreur lors de la modification du mot de passe. Votre lien n'est plus valide.");
     	    return;
     	}
 
@@ -72,7 +73,10 @@ public class ResetPasswordController extends HttpServlet {
 
         if (resetToken == null || resetToken.isUsed()
                 || resetToken.getExpiresAt().isBefore(LocalDateTime.now())) {
-            response.sendRedirect("/error.jsp");
+        	// New password 
+            RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/informations.jsp");
+            request.setAttribute("title", "Modification du Mot de Passe");
+            request.setAttribute("titleInfo", "Erreur lors de la modification du mot de passe. Votre lien n'est plus valide.");
             return;
         }
 
@@ -83,9 +87,10 @@ public class ResetPasswordController extends HttpServlet {
         resetToken.setUsed(true); // token invalid
         tokenDao.update(resetToken);
         
-        response.setContentType("text/html");
-        response.getWriter().write(
-            "<h3>Mot de passe modifié!</h3>"
-        );
+        // New password 
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/informations.jsp");
+        request.setAttribute("title", "Modification du Mot de Passe");
+        request.setAttribute("titleInfo", "Mot de Passe modifié avec succès!");
+        dispatcher.forward(request, response);
     }
 }
