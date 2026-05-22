@@ -45,7 +45,18 @@ public class HomeController extends HttpServlet {
         
         Role role = user.getRole();
         request.setAttribute("roleName", role != null ? role.getName() : "");
-
+        
+        if (role == null) {
+        	User admin = userDao.getByRole(Role.ADMIN.getId());
+        	
+        	if (admin != null) {
+	        	String mailAdmin = admin.getMail();
+	        	
+	        	request.setAttribute("adminEmail", mailAdmin);
+        	} 
+        }
+        
+        
         // Enseignant connecté pendant une séance en cours donc rediriger directement vers l'appel
         if (role == Role.ENSEIGNANT && !"true".equals(request.getParameter("noredirect"))) {
             try {
