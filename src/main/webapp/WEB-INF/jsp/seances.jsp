@@ -116,7 +116,7 @@
                 <c:otherwise>
                 <div class="table-responsive">
                 <table class="miage-table" id="seancesTable">
-                    <thead><tr><th>Cours</th><th>Début</th><th>Fin</th><th>Enseignant</th><th>Classes</th><th class="text-center">Appel</th><th></th></tr></thead>
+                    <thead><tr><th>Cours</th><th>Début</th><th>Fin</th><th>Enseignant</th><th>Classes / Groupes</th><th class="text-center">Appel</th><th></th></tr></thead>
                     <tbody>
                     <c:forEach var="s" items="${seances}">
                         <tr class="seance-row" data-cours="${not empty s.cours ? s.cours.nomCours : ''}" data-enseignant="${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : ''}" data-date="${s.heureDebut}" data-status="${s.appelFait ? 'FAIT' : 'AFAIRE'}">
@@ -129,7 +129,14 @@
 							</td>
                             <td class="text-sm row-enseignant">${not empty s.enseignant ? s.enseignant.prenom.concat(' ').concat(s.enseignant.nom) : '—'}</td>
                             <td class="text-sm">
-                                <c:forEach var="cl" items="${s.classes}" varStatus="st">${cl.nomClasse}<c:if test="${!st.last}">, </c:if></c:forEach>
+                                <div>
+                                    <c:forEach var="cl" items="${s.classes}" varStatus="st">${cl.nomClasse}<c:if test="${!st.last}">, </c:if></c:forEach>
+                                </div>
+                                <c:if test="${not empty s.groupes}">
+                                    <div class="text-muted" style="font-size: 0.85em; margin-top: 2px;">
+                                        <i class="fas fa-users"></i> <c:forEach var="g" items="${s.groupes}" varStatus="st">${g.nomGroupe}<c:if test="${!st.last}">, </c:if></c:forEach>
+                                    </div>
+                                </c:if>
                             </td>
                             <td class="text-center">
                                 <c:choose>

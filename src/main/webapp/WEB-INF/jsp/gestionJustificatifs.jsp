@@ -192,7 +192,7 @@
                                 <p class="text-muted">Aucun étudiant disponible.</p>
                             </c:when>
                             <c:otherwise>
-                                <div class="ms-wrapper" id="ms-justif-etudiant"
+                                <div class="ms-wrapper ms-dropup" id="ms-justif-etudiant"
                                      data-single="true" data-name="idEtudiant"
                                      data-placeholder="Sélectionner un étudiant…">
                                     <div class="ms-control" onclick="msToggle('ms-justif-etudiant')">

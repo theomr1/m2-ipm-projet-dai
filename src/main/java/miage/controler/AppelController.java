@@ -27,6 +27,7 @@ import miage.dao.PresenceDao;
 import miage.dao.SeanceDao;
 import miage.dao.UserDao;
 import miage.metier.Classe;
+import miage.metier.Groupe;
 import miage.metier.Justificatif;
 import miage.metier.Presence;
 import miage.metier.Role;
@@ -67,11 +68,21 @@ public class AppelController extends HttpServlet {
         	    Comparator.comparing(User::getNom, String.CASE_INSENSITIVE_ORDER)
         	              .thenComparing(User::getPrenom, String.CASE_INSENSITIVE_ORDER)
         	);
-        
         Set<String> nomClasses = new HashSet<>();
-        for (Classe c : seance.getClasses()) {
-            etudiants.addAll(c.getEleves());
-            nomClasses.add(c.getNomClasse());
+        
+        if (seance.getGroupes().size() > 0) {
+	        for (Groupe g : seance.getGroupes()) {
+	            etudiants.addAll(g.getEleves());
+	            
+	            Classe c = g.getClasse();
+	            
+	            if (c != null) nomClasses.add(c.getNomClasse());
+	        }
+        } else {
+	        for (Classe c : seance.getClasses()) {
+	            etudiants.addAll(c.getEleves());
+	            nomClasses.add(c.getNomClasse());
+	        }
         }
 
         List<Presence> existantes = presenceDao.listBySeance(seance);

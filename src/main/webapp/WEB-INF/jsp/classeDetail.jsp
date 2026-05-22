@@ -27,7 +27,7 @@
             <input type="hidden" name="action" value="add-eleve"/>
             <input type="hidden" name="idClasse" value="${classe.idClasse}"/>
             <div class="form-group" style="flex:1;max-width:360px;">
-                <div class="ms-wrapper" id="ms-classe-eleve"
+                <div class="ms-wrapper ms-dropup" id="ms-classe-eleve"
                      data-single="true" data-name="idUser"
                      data-placeholder="— Choisir un étudiant à ajouter —">
                     <div class="ms-control" onclick="msToggle('ms-classe-eleve')">
