@@ -216,6 +216,28 @@
     </div>
 </c:if>
 
+<c:if test="${roleName == '' or roleName == null}">
+    <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-user-clock"></i> En attente d'attribution de rôle</h1>
+    </div>
+    <div class="card-section text-center py-5 px-5" style="min-height: 70vh; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <i class="fas fa-user-clock fa-3x text-muted mb-3"></i>
+        <h2>Votre compte est en cours de configuration</h2>
+        <p class="text-muted mb-4">
+            Un administrateur doit encore vous attribuer un rôle avant que vous puissiez accéder à la plateforme.
+        </p>
+        <c:if test="${adminEmail != '' && adminEmail != null}">
+	        <div class="shortcut-card" style="max-width:400px; margin-top:2rem; margin-left:auto; margin-right:auto;">
+	            <i class="fas fa-envelope"></i>
+	            <h4>Besoin d'aide ?</h4>
+	            <p>Contactez votre administrateur pour qu'il vous attribue un rôle.</p>
+	            <a href="mailto:${adminEmail}"><button  class="btn btn-outline-primary btn-sm">Envoyer un mail</button></a>
+	        </div>
+        </c:if>
+    </div>
+</c:if>
+
+
 </c:otherwise>
 </c:choose>
 
