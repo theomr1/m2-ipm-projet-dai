@@ -6,7 +6,7 @@
 <html lang="fr">
 
 <head>
-    <title>Appel (Visualisation) — IPM Scolarité</title>
+    <title>Appel (Visualisation) — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp" />
 </head>
 
