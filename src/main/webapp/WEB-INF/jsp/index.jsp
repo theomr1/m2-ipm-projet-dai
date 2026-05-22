@@ -104,12 +104,6 @@
             <p>Valider ou refuser les justificatifs déposés</p>
             <a href="${pageContext.request.contextPath}/gestion-justificatifs" class="btn btn-outline-primary btn-sm">Accéder</a>
         </div>
-        <div class="shortcut-card">
-            <i class="fas fa-calendar-alt"></i>
-            <h4>Calendrier</h4>
-            <p>Voir le calendrier hebdomadaire des séances</p>
-            <a href="${pageContext.request.contextPath}/calendrier" class="btn btn-outline-primary btn-sm">Accéder</a>
-        </div>
     </div>
 </c:if>
 
@@ -206,12 +200,6 @@
             <h4>Mes absences</h4>
             <p>Consulter vos absences et déposer des justificatifs</p>
             <a href="${pageContext.request.contextPath}/justificatif" class="btn btn-outline-primary btn-sm">Accéder</a>
-        </div>
-        <div class="shortcut-card">
-            <i class="fas fa-calendar-alt"></i>
-            <h4>Calendrier</h4>
-            <p>Voir le calendrier des séances</p>
-            <a href="${pageContext.request.contextPath}/calendrier" class="btn btn-outline-primary btn-sm">Accéder</a>
         </div>
     </div>
 </c:if>
