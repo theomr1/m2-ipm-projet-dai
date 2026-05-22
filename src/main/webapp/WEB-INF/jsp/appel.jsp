@@ -8,7 +8,7 @@
 <html lang="fr">
 
 <head>
-    <title>Appel — IPM Scolarité</title>
+    <title>Appel — UT Capitole</title>
     <jsp:include page="/WEB-INF/jsp/partials/head.jsp" />
 </head>
 
