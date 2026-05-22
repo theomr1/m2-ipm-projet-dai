@@ -403,11 +403,15 @@
                                             </span>
                                         </div>
                                         <div class="info-row">
-                                            <span class="info-label">Classe(s) :</span>
+                                            <span class="info-label">Classe(s) / Grp :</span>
                                             <span class="info-value">
                                                 <c:forEach var="cl" items="${seance.classes}" varStatus="s">
                                                     ${cl.nomClasse}<c:if test="${!s.last}">, </c:if>
                                                 </c:forEach>
+                                                <c:if test="${not empty seance.groupes}">
+                                                    &nbsp;|&nbsp;
+                                                    <c:forEach var="g" items="${seance.groupes}" varStatus="st">${g.nomGroupe}<c:if test="${!st.last}">, </c:if></c:forEach>
+                                                </c:if>
                                             </span>
                                         </div>
                                         <div class="info-row">
@@ -488,14 +492,52 @@
         
         <%-- Élèves de la classe sans ABJ --%>
         <c:forEach var="e" items="${etudiants}">
-            <c:set var="decl" value="${declarationMap[e.id]}"/>
-            <c:if test="${empty decl}">
+            <c:if test="${not (seance.appelFait and empty presenceMap[e.id] and empty declarationMap[e.id])}">
+                <c:set var="decl" value="${declarationMap[e.id]}"/>
+                <c:if test="${empty decl}">
+                    <c:set var="mainCount" value="${mainCount + 1}"/>
+                    <c:set var="p" value="${presenceMap[e.id]}"/>
+                    <tr class="${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                        <td class="td-num">${mainCount}</td>
+                        <td class="td-photo"><img class="print-avatar" src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt=""/></td>
+                        <td class="td-nom">${fn:toUpperCase(e.nom)}</td>
+                        <td class="td-prenom">${e.prenom}</td>
+                        <td class="td-type">
+                            <c:choose>
+                                <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
+                                <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
+                                <c:otherwise>—</c:otherwise>
+                            </c:choose>
+                        </td>
+                        <td class="td-check">
+                            <c:if test="${p == null or p.statut == 'PRESENT'}"><span class="mark-p">&#10003;</span></c:if>
+                        </td>
+                        <td class="td-check">
+                            <c:if test="${p != null and p.statut == 'ABSENT'}"><span class="mark-a">&#10007;</span></c:if>
+                        </td>
+                        <td class="td-check">
+                            <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span class="mark-r">R</span></c:if>
+                        </td>
+                        <td class="td-sign" style="font-size:8pt;">
+                            <c:if test="${p != null and not empty p.annotation}">${p.annotation}</c:if>
+                        </td>
+                    </tr>
+                </c:if>
+            </c:if>
+        </c:forEach>
+        
+        <%-- Élèves ponctuels (A l'aide d'un dedoublonneur string pour eviter l'impression en double d'erreurs session Hibernate) --%>
+        <c:set var="printedPonctuels1" value="," />
+        <c:forEach var="e" items="${ponctuels}">
+            <c:set var="searchStr" value=",${e.id}," />
+            <c:if test="${not fn:contains(printedPonctuels1, searchStr)}">
+                <c:set var="printedPonctuels1" value="${printedPonctuels1}${e.id}," />
                 <c:set var="mainCount" value="${mainCount + 1}"/>
                 <c:set var="p" value="${presenceMap[e.id]}"/>
-                <tr class="${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                <tr class="row-ponctuel ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
                     <td class="td-num">${mainCount}</td>
                     <td class="td-photo"><img class="print-avatar" src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt=""/></td>
-                    <td class="td-nom">${fn:toUpperCase(e.nom)}</td>
+                    <td class="td-nom">${fn:toUpperCase(e.nom)} <span class="ponctuel-tag">PONCTUEL</span></td>
                     <td class="td-prenom">${e.prenom}</td>
                     <td class="td-type">
                         <c:choose>
@@ -519,36 +561,6 @@
                 </tr>
             </c:if>
         </c:forEach>
-        
-        <%-- Élèves ponctuels --%>
-        <c:forEach var="e" items="${ponctuels}" varStatus="st">
-            <c:set var="p" value="${presenceMap[e.id]}"/>
-            <tr class="row-ponctuel ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
-                <td class="td-num">${mainCount + st.count}</td>
-                <td class="td-photo"><img class="print-avatar" src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}" alt=""/></td>
-                <td class="td-nom">${fn:toUpperCase(e.nom)} <span class="ponctuel-tag">PONCTUEL</span></td>
-                <td class="td-prenom">${e.prenom}</td>
-                <td class="td-type">
-                    <c:choose>
-                        <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
-                        <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
-                        <c:otherwise>—</c:otherwise>
-                    </c:choose>
-                </td>
-                <td class="td-check">
-                    <c:if test="${p == null or p.statut == 'PRESENT'}"><span class="mark-p">&#10003;</span></c:if>
-                </td>
-                <td class="td-check">
-                    <c:if test="${p != null and p.statut == 'ABSENT'}"><span class="mark-a">&#10007;</span></c:if>
-                </td>
-                <td class="td-check">
-                    <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span class="mark-r">R</span></c:if>
-                </td>
-                <td class="td-sign" style="font-size:8pt;">
-                    <c:if test="${p != null and not empty p.annotation}">${p.annotation}</c:if>
-                </td>
-            </tr>
-        </c:forEach>
     </tbody>
 </table>
                                     <%-- Tableau d'émargement --%>
@@ -568,121 +580,128 @@
                                             </thead>
                                             <tbody>
                                                 <c:set var="rowCount" value="0" />
-                                                <c:forEach var="e" items="${etudiants}" varStatus="st">
-                                                    <c:set var="p" value="${presenceMap[e.id]}" />
-                                                    <c:set var="rowCount" value="${st.count}" />
-                                                    <tr
-                                                        class="${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
-                                                        <td class="td-num">${st.count}</td>
-                                                        <td class="td-photo"><img class="print-avatar"
-                                                                src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}"
-                                                                alt="" /></td>
-                                                        <td class="td-nom">
-                                                            <div class="td-name-content">
-                                                                <span>${fn:toUpperCase(e.nom)}</span>
-                                                                <c:set var="history" value="${historyMap[e.id]}" />
-                                                                <c:if test="${not empty history and history.total > 0}">
-                                                                    <span class="print-history ${history.levelCss}">
-                                                                        <span class="print-history-gauge"
-                                                                            aria-hidden="true">
-                                                                            <i
-                                                                                class="${history.level >= 1 ? 'filled' : ''}"></i>
-                                                                            <i
-                                                                                class="${history.level >= 2 ? 'filled' : ''}"></i>
-                                                                            <i
-                                                                                class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                <c:forEach var="e" items="${etudiants}">
+                                                    <c:if test="${not (seance.appelFait and empty presenceMap[e.id] and empty declarationMap[e.id])}">
+                                                        <c:set var="rowCount" value="${rowCount + 1}" />
+                                                        <c:set var="p" value="${presenceMap[e.id]}" />
+                                                        <tr class="${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                                                            <td class="td-num">${rowCount}</td>
+                                                            <td class="td-photo"><img class="print-avatar"
+                                                                    src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}"
+                                                                    alt="" /></td>
+                                                            <td class="td-nom">
+                                                                <div class="td-name-content">
+                                                                    <span>${fn:toUpperCase(e.nom)}</span>
+                                                                    <c:set var="history" value="${historyMap[e.id]}" />
+                                                                    <c:if test="${not empty history and history.total > 0}">
+                                                                        <span class="print-history ${history.levelCss}">
+                                                                            <span class="print-history-gauge"
+                                                                                aria-hidden="true">
+                                                                                <i
+                                                                                    class="${history.level >= 1 ? 'filled' : ''}"></i>
+                                                                                <i
+                                                                                    class="${history.level >= 2 ? 'filled' : ''}"></i>
+                                                                                <i
+                                                                                    class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                                            </span>
+                                                                            <span
+                                                                                class="print-history-label">${history.absences}
+                                                                                abs. / ${history.retards} ret. -
+                                                                                ${history.label}</span>
                                                                         </span>
-                                                                        <span
-                                                                            class="print-history-label">${history.absences}
-                                                                            abs. / ${history.retards} ret. -
-                                                                            ${history.label}</span>
-                                                                    </span>
-                                                                </c:if>
-                                                            </div>
-                                                        </td>
-                                                        <td class="td-prenom">${e.prenom}</td>
-                                                        <td class="td-type">
-                                                            <c:choose>
-                                                                <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
-                                                                <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
-                                                                <c:otherwise>—</c:otherwise>
-                                                            </c:choose>
-                                                        </td>
-                                                        <td class="td-check">
-                                                            <c:if test="${p == null or p.statut == 'PRESENT'}"><span
-                                                                    class="mark-p">&#10003;</span></c:if>
-                                                        </td>
-                                                        <td class="td-check">
-                                                            <c:if test="${p != null and p.statut == 'ABSENT'}"><span
-                                                                    class="mark-a">&#10007;</span></c:if>
-                                                        </td>
-                                                        <td class="td-check">
-                                                            <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span
-                                                                    class="mark-r">R</span></c:if>
-                                                        </td>
-                                                        <td class="td-sign" style="font-size:8pt;">
-                                                            <c:if test="${p != null and not empty p.annotation}">
-                                                                ${p.annotation}</c:if>
-                                                        </td>
-                                                    </tr>
+                                                                    </c:if>
+                                                                </div>
+                                                            </td>
+                                                            <td class="td-prenom">${e.prenom}</td>
+                                                            <td class="td-type">
+                                                                <c:choose>
+                                                                    <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
+                                                                    <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
+                                                                    <c:otherwise>—</c:otherwise>
+                                                                </c:choose>
+                                                            </td>
+                                                            <td class="td-check">
+                                                                <c:if test="${p == null or p.statut == 'PRESENT'}"><span
+                                                                        class="mark-p">&#10003;</span></c:if>
+                                                            </td>
+                                                            <td class="td-check">
+                                                                <c:if test="${p != null and p.statut == 'ABSENT'}"><span
+                                                                        class="mark-a">&#10007;</span></c:if>
+                                                            </td>
+                                                            <td class="td-check">
+                                                                <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span
+                                                                        class="mark-r">R</span></c:if>
+                                                            </td>
+                                                            <td class="td-sign" style="font-size:8pt;">
+                                                                <c:if test="${p != null and not empty p.annotation}">
+                                                                    ${p.annotation}</c:if>
+                                                            </td>
+                                                        </tr>
+                                                    </c:if>
                                                 </c:forEach>
-                                                <c:forEach var="e" items="${ponctuels}" varStatus="st">
-                                                    <c:set var="p" value="${presenceMap[e.id]}" />
-                                                    <tr
-                                                        class="row-ponctuel ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
-                                                        <td class="td-num">${rowCount + st.count}</td>
-                                                        <td class="td-photo"><img class="print-avatar"
-                                                                src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}"
-                                                                alt="" /></td>
-                                                        <td class="td-nom">
-                                                            <div class="td-name-content">
-                                                                <span>${fn:toUpperCase(e.nom)} <span
-                                                                        class="ponctuel-tag">PONCTUEL</span></span>
-                                                                <c:set var="history" value="${historyMap[e.id]}" />
-                                                                <c:if test="${not empty history and history.total > 0}">
-                                                                    <span class="print-history ${history.levelCss}">
-                                                                        <span class="print-history-gauge"
-                                                                            aria-hidden="true">
-                                                                            <i
-                                                                                class="${history.level >= 1 ? 'filled' : ''}"></i>
-                                                                            <i
-                                                                                class="${history.level >= 2 ? 'filled' : ''}"></i>
-                                                                            <i
-                                                                                class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                
+                                                <c:set var="printedPonctuels2" value="," />
+                                                <c:forEach var="e" items="${ponctuels}">
+                                                    <c:set var="searchStr" value=",${e.id}," />
+                                                    <c:if test="${not fn:contains(printedPonctuels2, searchStr)}">
+                                                        <c:set var="printedPonctuels2" value="${printedPonctuels2}${e.id}," />
+                                                        <c:set var="rowCount" value="${rowCount + 1}" />
+                                                        <c:set var="p" value="${presenceMap[e.id]}" />
+                                                        <tr class="row-ponctuel ${p!=null and p.statut=='ABSENT' ? 'row-absent' : (p!=null and p.statut=='EN_RETARD' ? 'row-retard' : '')}">
+                                                            <td class="td-num">${rowCount}</td>
+                                                            <td class="td-photo"><img class="print-avatar"
+                                                                    src="${pageContext.request.contextPath}/userPhoto?idUser=${e.id}"
+                                                                    alt="" /></td>
+                                                            <td class="td-nom">
+                                                                <div class="td-name-content">
+                                                                    <span>${fn:toUpperCase(e.nom)} <span
+                                                                            class="ponctuel-tag">PONCTUEL</span></span>
+                                                                    <c:set var="history" value="${historyMap[e.id]}" />
+                                                                    <c:if test="${not empty history and history.total > 0}">
+                                                                        <span class="print-history ${history.levelCss}">
+                                                                            <span class="print-history-gauge"
+                                                                                aria-hidden="true">
+                                                                                <i
+                                                                                    class="${history.level >= 1 ? 'filled' : ''}"></i>
+                                                                                <i
+                                                                                    class="${history.level >= 2 ? 'filled' : ''}"></i>
+                                                                                <i
+                                                                                    class="${history.level >= 3 ? 'filled' : ''}"></i>
+                                                                            </span>
+                                                                            <span
+                                                                                class="print-history-label">${history.absences}
+                                                                                abs. / ${history.retards} ret. -
+                                                                                ${history.label}</span>
                                                                         </span>
-                                                                        <span
-                                                                            class="print-history-label">${history.absences}
-                                                                            abs. / ${history.retards} ret. -
-                                                                            ${history.label}</span>
-                                                                    </span>
-                                                                </c:if>
-                                                            </div>
-                                                        </td>
-                                                        <td class="td-prenom">${e.prenom}</td>
-                                                        <td class="td-type">
-                                                            <c:choose>
-                                                                <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
-                                                                <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
-                                                                <c:otherwise>—</c:otherwise>
-                                                            </c:choose>
-                                                        </td>
-                                                        <td class="td-check">
-                                                            <c:if test="${p == null or p.statut == 'PRESENT'}"><span
-                                                                    class="mark-p">&#10003;</span></c:if>
-                                                        </td>
-                                                        <td class="td-check">
-                                                            <c:if test="${p != null and p.statut == 'ABSENT'}"><span
-                                                                    class="mark-a">&#10007;</span></c:if>
-                                                        </td>
-                                                        <td class="td-check">
-                                                            <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span
-                                                                    class="mark-r">R</span></c:if>
-                                                        </td>
-                                                        <td class="td-sign" style="font-size:8pt;">
-                                                            <c:if test="${p != null and not empty p.annotation}">
-                                                                ${p.annotation}</c:if>
-                                                        </td>
-                                                    </tr>
+                                                                    </c:if>
+                                                                </div>
+                                                            </td>
+                                                            <td class="td-prenom">${e.prenom}</td>
+                                                            <td class="td-type">
+                                                                <c:choose>
+                                                                    <c:when test="${e.role.name == 'ELEVEFI'}">FI</c:when>
+                                                                    <c:when test="${e.role.name == 'ELEVEFA'}">FA</c:when>
+                                                                    <c:otherwise>—</c:otherwise>
+                                                                </c:choose>
+                                                            </td>
+                                                            <td class="td-check">
+                                                                <c:if test="${p == null or p.statut == 'PRESENT'}"><span
+                                                                        class="mark-p">&#10003;</span></c:if>
+                                                            </td>
+                                                            <td class="td-check">
+                                                                <c:if test="${p != null and p.statut == 'ABSENT'}"><span
+                                                                        class="mark-a">&#10007;</span></c:if>
+                                                            </td>
+                                                            <td class="td-check">
+                                                                <c:if test="${p != null and p.statut == 'EN_RETARD'}"><span
+                                                                        class="mark-r">R</span></c:if>
+                                                            </td>
+                                                            <td class="td-sign" style="font-size:8pt;">
+                                                                <c:if test="${p != null and not empty p.annotation}">
+                                                                    ${p.annotation}</c:if>
+                                                            </td>
+                                                        </tr>
+                                                    </c:if>
                                                 </c:forEach>
                                             </tbody>
                                         </table>
