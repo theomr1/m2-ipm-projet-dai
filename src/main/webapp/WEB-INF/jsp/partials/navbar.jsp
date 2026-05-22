@@ -29,16 +29,10 @@
                         <a href="${pageContext.request.contextPath}/cours" class="miage-nav-item"><i class="fas fa-chalkboard"></i> Cours</a>
                     </c:when>
                     <c:when test="${sessionScope.user.role.name == 'ENSEIGNANT'}">
-                        <a href="${pageContext.request.contextPath}/calendrier" class="miage-nav-item">
-                    			<i class="fas fa-calendar-alt"></i> Calendrier
-                		</a>
                         <a href="${pageContext.request.contextPath}/seances" class="miage-nav-item"><i class="fas fa-clock"></i> Mes séances</a>
                         <a href="${pageContext.request.contextPath}/enseignant/statistiques-absences" class="miage-nav-item"><i class="fas fa-chart-line"></i> Statistiques d'absences</a>
                     </c:when>
                     <c:when test="${sessionScope.user.role.name == 'ELEVEFI' or sessionScope.user.role.name == 'ELEVEFA'}">
-                        <a href="${pageContext.request.contextPath}/calendrier" class="miage-nav-item">
-                    			<i class="fas fa-calendar-alt"></i> Calendrier
-                		</a>
                         <a href="${pageContext.request.contextPath}/justificatif" class="miage-nav-item"><i class="fas fa-file-alt"></i> Mes absences</a>
                     </c:when>
                 </c:choose>
